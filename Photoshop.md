@@ -1,5 +1,3 @@
-# Photoshop 2026 - Conceitos Básicos
-
 ## Ideia principal
 
 Conceitos básicos do Photoshop 2026, principalmente sobre:
