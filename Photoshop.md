@@ -969,3 +969,599 @@ Aprendi a usar texto no Photoshop, criar efeitos com FX, organizar camadas usand
 As camadas são importantes porque permitem editar cada parte do projeto separadamente.
 
 O Photoshop funciona melhor quando o arquivo está organizado e dividido em partes.
+
+---
+
+# Formas, Cartão de Viagem, Opacidade e Caixa de Texto no Photoshop
+
+---
+
+## Ideia Principal
+
+O objetivo da aula foi entender que o Photoshop não serve apenas para editar imagens.
+
+Ele também pode ser usado para criar:
+
+- Banners
+- Cartões
+- Anúncios
+- Posts
+- Layouts profissionais
+
+A ideia principal é aprender a organizar elementos visuais como:
+
+- Imagens
+- Textos
+- Formas
+- Cores
+- Efeitos
+
+---
+
+# Criando um Novo Documento
+
+Antes de iniciar qualquer projeto, é necessário criar uma área de trabalho.
+
+Caminho:
+
+Arquivo → Novo
+
+Configurações usadas:
+
+- Largura: 1000 pixels
+- Altura: 700 pixels
+- Resolução: 118 pixels/polegada
+
+Depois:
+
+Criar
+
+---
+
+## Por que usar 1000 x 700 pixels?
+
+Esse tamanho cria uma área adequada para:
+
+- Cartões promocionais
+- Banners simples
+- Posts para redes sociais
+- Exercícios de design
+
+O tamanho pode mudar dependendo do projeto.
+
+O importante é entender como configurar corretamente o documento.
+
+---
+
+# Ferramenta Formas
+
+A ferramenta Formas permite criar objetos geométricos dentro do Photoshop.
+
+Ela fica na barra lateral de ferramentas.
+
+Normalmente aparece como:
+
+Retângulo
+
+Ao clicar, aparecem outras opções.
+
+---
+
+## Tipos de formas
+
+Exemplos:
+
+- Retângulo
+- Elipse
+- Triângulo
+- Polígono
+- Linha
+- Forma personalizada
+
+---
+
+# O que são Formas?
+
+Formas são objetos vetoriais.
+
+Isso significa que são criadas matematicamente pelo Photoshop.
+
+Vantagens:
+
+- Podem aumentar ou diminuir sem perder qualidade
+- Possuem preenchimento
+- Podem possuir bordas
+- Podem ser editadas depois
+
+---
+
+## Diferença entre Forma e Imagem
+
+Imagem:
+
+- Feita de pixels
+- Pode perder qualidade ao aumentar
+
+Forma:
+
+- Criada por cálculos matemáticos
+- Mantém qualidade em qualquer tamanho
+
+Exemplo:
+
+Uma foto pequena pode ficar borrada ao aumentar.
+
+Um círculo feito com forma continua perfeito.
+
+---
+
+# Personalizando Formas
+
+Uma forma pode ter:
+
+- Cor de preenchimento
+- Cor da borda
+- Espessura da borda
+- Tamanho
+- Posição
+- Cantos arredondados
+
+---
+
+# Arredondando Cantos
+
+Um retângulo comum possui cantos retos.
+
+Com arredondamento:
+
+Antes:
+
+Cantos quadrados
+
+Depois:
+
+Cantos suaves
+
+Esse estilo é muito usado em aplicativos e sites modernos.
+
+---
+
+# Preenchimento e Borda
+
+Toda forma pode ter:
+
+## Preenchimento
+
+Parte interna da forma.
+
+Exemplo:
+
+Retângulo azul preenchido.
+
+## Borda
+
+Contorno externo.
+
+Exemplo:
+
+Retângulo branco com borda preta.
+
+Também pode existir:
+
+- Preenchimento sem borda
+- Apenas borda sem preenchimento
+
+---
+
+# Usando Shift nas Formas
+
+A tecla Shift mantém as proporções iguais.
+
+---
+
+## Retângulo para Quadrado
+
+Sem Shift:
+
+Retângulo normal.
+
+Com Shift:
+
+Quadrado perfeito.
+
+Isso acontece porque largura e altura aumentam juntas.
+
+---
+
+## Elipse para Círculo
+
+Sem Shift:
+
+Elipse.
+
+Com Shift:
+
+Círculo perfeito.
+
+---
+
+# Forma Personalizada
+
+Permite usar modelos prontos.
+
+Exemplos:
+
+- Setas
+- Estrelas
+- Corações
+- Símbolos
+- Elementos decorativos
+
+Vantagem:
+
+Economiza tempo.
+
+---
+
+# Projeto Prático: Cartão de Viagem
+
+O objetivo foi criar um cartão com:
+
+- Imagem
+- Nome do destino
+- Preço
+- Organização dos elementos
+
+---
+
+# Criando o Fundo
+
+Primeiro:
+
+1. Selecionar o fundo
+2. Escolher uma cor
+3. Pintar a área
+
+O fundo cria a base do design.
+
+---
+
+# Criando Moldura da Imagem
+
+Foi criado:
+
+- Retângulo branco
+- Sem borda
+
+Esse retângulo funciona como uma moldura.
+
+---
+
+## Por que usar branco?
+
+Porque cria contraste.
+
+Exemplo:
+
+Fundo escuro + moldura branca = imagem mais destacada.
+
+---
+
+# Inserindo uma Imagem
+
+Passos:
+
+1. Arrastar uma imagem para o Photoshop
+2. Criar uma nova camada
+3. Diminuir o tamanho
+4. Posicionar dentro do retângulo
+
+Resultado:
+
+A imagem parece estar em uma moldura.
+
+---
+
+# Adicionando Texto
+
+Usar:
+
+Ferramenta Texto
+
+Criar um texto independente.
+
+Exemplo:
+
+Paris
+
+Rio de Janeiro
+
+Tóquio
+
+---
+
+# Adicionando Preço
+
+Criar outro texto:
+
+Exemplo:
+
+Paris
+
+R$ 4.500
+
+---
+
+# Ajustando Elementos
+
+Podemos alterar:
+
+- Altura
+- Largura
+- Posição
+- Tamanho
+
+O objetivo é deixar o layout equilibrado.
+
+---
+
+# Duplicando Grupos
+
+Atalho:
+
+Ctrl + J
+
+Ele cria uma cópia exata.
+
+---
+
+## Exemplo
+
+Cartão pronto:
+
+- Foto
+- Nome
+- Preço
+- Moldura
+
+Ao invés de fazer outro:
+
+Usar Ctrl + J.
+
+Depois alterar:
+
+- Foto
+- Nome
+- Preço
+
+---
+
+# Criando vários destinos
+
+Exemplo:
+
+Destino 1:
+
+Paris
+R$ 4.500
+
+Destino 2:
+
+Tóquio
+R$ 7.900
+
+Destino 3:
+
+Nova York
+R$ 5.800
+
+A estrutura continua igual.
+
+---
+
+# Inclinação de Imagens
+
+Imagens podem ser rotacionadas.
+
+Objetivo:
+
+Criar um visual mais dinâmico.
+
+---
+
+# Personalização do Cartão
+
+Pode adicionar:
+
+- Cores
+- Fontes
+- Sombras
+- Bordas
+- Ícones
+- Formas
+- Degradês
+
+---
+
+# Opacidade
+
+Opacidade controla a transparência de uma camada.
+
+Local:
+
+Painel de camadas.
+
+---
+
+## Valores
+
+100%:
+
+Totalmente visível.
+
+50%:
+
+Parcialmente transparente.
+
+0%:
+
+Invisível.
+
+---
+
+## Para que serve?
+
+Usada em:
+
+- Marcas d’água
+- Fundos suaves
+- Sobreposição de imagens
+- Efeitos visuais
+
+---
+
+# Caixa de Texto
+
+A ferramenta Texto possui dois modos.
+
+---
+
+## Texto Simples
+
+Clicar uma vez.
+
+Cria uma linha de texto.
+
+Exemplo:
+
+Photoshop
+
+---
+
+## Caixa de Texto
+
+Clicar e arrastar.
+
+Cria uma área limitada.
+
+O texto quebra automaticamente quando chega ao limite.
+
+---
+
+## Vantagens da Caixa de Texto
+
+Ideal para:
+
+- Parágrafos
+- Descrições
+- Anúncios
+- Banners
+- Cartões informativos
+
+---
+
+# Passo a Passo da Atividade
+
+## 1. Criar documento
+
+1000 x 700 pixels
+
+118 ppi
+
+---
+
+## 2. Criar fundo
+
+Escolher uma cor.
+
+---
+
+## 3. Criar retângulo branco
+
+Sem borda.
+
+Função:
+
+Moldura da imagem.
+
+---
+
+## 4. Inserir foto
+
+Arrastar para o Photoshop.
+
+---
+
+## 5. Ajustar foto
+
+Diminuir e posicionar.
+
+---
+
+## 6. Adicionar nome
+
+Usar Texto.
+
+---
+
+## 7. Adicionar preço
+
+Criar outro texto.
+
+---
+
+## 8. Agrupar elementos
+
+Atalho:
+
+Ctrl + G
+
+---
+
+## 9. Duplicar grupo
+
+Atalho:
+
+Ctrl + J
+
+---
+
+## 10. Alterar informações
+
+Trocar:
+
+- Foto
+- Nome
+- Preço
+
+---
+
+# Resumo Final
+
+Nesta aula foi aprendido:
+
+- Criar documentos no Photoshop
+- Usar formas geométricas
+- Trabalhar com preenchimento e bordas
+- Criar quadrados e círculos usando Shift
+- Usar formas personalizadas
+- Montar cartões de viagem
+- Inserir imagens e textos
+- Organizar camadas em grupos
+- Duplicar estruturas
+- Controlar transparência com opacidade
+- Criar caixas de texto
+
+---
+
+# Resumo Relâmpago
+
+- Formas são objetos vetoriais editáveis
+- Imagens são feitas de pixels
+- Shift cria formas perfeitas
+- Retângulos podem servir como molduras
+- Ctrl + G agrupa elementos
+- Ctrl + J duplica grupos
+- Opacidade controla transparência
+- Caixa de texto organiza textos grandes
+- Photoshop também serve para criar layouts profissionais
