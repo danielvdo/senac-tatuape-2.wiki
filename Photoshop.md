@@ -1563,3 +1563,504 @@ Nesta aula foi aprendido:
 - Opacidade controla transparência
 - Caixa de texto organiza textos grandes
 - Photoshop também serve para criar layouts profissionais
+
+---
+
+# Máscaras Visuais e Ferramenta Caneta no Photoshop
+
+---
+
+# Ideia Principal
+
+O objetivo da aula foi aprender a criar uma composição visual mais profissional utilizando várias imagens juntas.
+
+Foram trabalhados conceitos como:
+
+- Remoção de fundo
+- Seleção automática de objetos
+- Mistura de imagens
+- Organização de camadas
+- Transparência
+- Efeitos de profundidade
+- Ferramenta Caneta (Pen Tool)
+
+A ideia principal é combinar várias imagens em uma única arte, criando um resultado mais elaborado do que apenas colocar imagens lado a lado.
+
+---
+
+# Projeto: Cartão de Cafeteria
+
+## Objetivo do projeto
+
+Criar um cartão promocional de cafeteria utilizando:
+
+- Imagem de grãos de café
+- Imagem de uma xícara de café
+- Imagem de pôr do sol
+- Textos e elementos decorativos
+
+O resultado final é uma composição visual com profundidade e aparência profissional.
+
+---
+
+# Organização das Imagens
+
+Foram utilizadas três imagens:
+
+## Grãos de café
+
+Usado como textura principal da composição.
+
+## Xícara de café
+
+Será o objeto principal da arte.
+
+## Pôr do sol
+
+Será utilizado como plano de fundo.
+
+---
+
+# Organização das Camadas
+
+No Photoshop, as camadas funcionam como folhas empilhadas.
+
+Exemplo:
+
+Xícara de café
+↓
+Grãos de café
+↓
+Pôr do sol
+
+A camada que está acima aparece na frente.
+
+A camada que está abaixo aparece atrás.
+
+---
+
+# Ferramenta Seleção de Objeto
+
+A Ferramenta Seleção de Objeto utiliza inteligência artificial para identificar objetos dentro da imagem.
+
+Ela reconhece:
+
+- Pessoas
+- Animais
+- Carros
+- Copos
+- Xícaras
+- Objetos em geral
+
+Ela economiza tempo comparada a uma seleção feita manualmente.
+
+---
+
+# Selecionando a Xícara
+
+Passos:
+
+1. Selecionar a Ferramenta Seleção de Objeto.
+2. Clicar na xícara.
+3. Esperar o Photoshop identificar o objeto.
+
+O Photoshop cria uma seleção ao redor da xícara.
+
+---
+
+# Invertendo a Seleção
+
+Atalho:
+
+Ctrl + Shift + I
+
+Esse comando inverte a seleção.
+
+Antes:
+
+Selecionado:
+
+Xícara
+
+Depois:
+
+Selecionado:
+
+Fundo
+
+---
+
+# Por que inverter?
+
+Porque o objetivo é remover o fundo.
+
+A xícara deve permanecer.
+
+O fundo deve ser apagado.
+
+---
+
+# Removendo o Fundo
+
+Depois de inverter:
+
+Pressionar:
+
+Delete
+
+Resultado:
+
+O fundo desaparece.
+
+Fica apenas:
+
+- Xícara de café
+- Transparência ao redor
+
+O padrão quadriculado representa transparência.
+
+---
+
+# Trabalhando os Grãos de Café
+
+Foi selecionada a camada:
+
+Grãos de café
+
+Objetivo:
+
+Criar uma transição suave entre os elementos.
+
+---
+
+# Ferramenta Borracha
+
+Configuração:
+
+Dureza: 0%
+
+---
+
+# O que significa dureza 0%?
+
+A borracha fica com bordas extremamente suaves.
+
+Ela não cria cortes secos.
+
+Comparação:
+
+Borracha comum:
+
+Borda dura.
+
+Borracha com dureza 0%:
+
+Borda suave e esfumaçada.
+
+---
+
+# Criando uma Transição Suave
+
+O objetivo não é apagar completamente.
+
+É criar uma mistura gradual.
+
+Resultado:
+
+Grãos
+↓
+Transição suave
+↓
+Fundo
+
+Isso deixa a composição mais natural.
+
+---
+
+# Opacidade da Borracha
+
+A opacidade controla a intensidade do apagamento.
+
+Exemplo:
+
+100%:
+
+Apaga completamente.
+
+50%:
+
+Apaga parcialmente.
+
+0%:
+
+Quase não apaga.
+
+---
+
+# Adicionando o Pôr do Sol
+
+O pôr do sol deve ficar atrás dos outros elementos.
+
+Ordem:
+
+Xícara
+
+↓  
+
+Grãos de café
+
+↓  
+
+Pôr do sol
+
+---
+
+# Por que colocar o pôr do sol atrás?
+
+Porque ele funciona como plano de fundo.
+
+Se ficar acima:
+
+- Esconde os grãos
+- Esconde a xícara
+
+A ordem das camadas cria profundidade.
+
+---
+
+# Personalizando o Cartão
+
+A arte pode receber:
+
+- Nome da cafeteria
+- Slogan
+- Preços
+- Ícones
+- Formas
+- Bordas
+- Sombras
+- Gradientes
+- Logotipo
+
+Exemplo:
+
+CAFÉ PREMIUM
+
+Sabores que aquecem seu dia
+
+A partir de R$ 9,90
+
+---
+
+# Composição Visual
+
+Composição visual é a maneira como os elementos são organizados dentro da arte.
+
+Ela define:
+
+- Equilíbrio
+- Hierarquia
+- Destaque
+- Harmonia
+
+Uma boa composição faz o olhar seguir a arte naturalmente.
+
+---
+
+# Ferramenta Caneta (Pen Tool)
+
+A Ferramenta Caneta é uma das ferramentas mais importantes do Photoshop.
+
+Ela permite criar seleções extremamente precisas.
+
+---
+
+# O que a Ferramenta Caneta cria?
+
+Ela cria:
+
+- Linhas
+- Curvas
+- Caminhos vetoriais
+- Contornos precisos
+
+Usada para:
+
+- Recortes profissionais
+- Logos
+- Ilustrações
+- Design gráfico
+- Tratamento de imagens
+
+---
+
+# Modo Caminho
+
+Antes de começar, verificar:
+
+Caminho
+
+Nesse modo a Caneta cria trajetos vetoriais.
+
+Esses trajetos podem ser transformados em seleções.
+
+---
+
+# Criando Linhas Retas
+
+Para criar uma linha reta:
+
+1. Clique em um ponto.
+2. Clique em outro ponto.
+
+O Photoshop cria uma linha entre eles.
+
+Esses pontos são chamados:
+
+Pontos de ancoragem
+
+---
+
+# Criando Curvas
+
+Para criar curvas:
+
+1. Clique.
+2. Segure o mouse.
+3. Arraste.
+
+A Caneta cria alças de controle.
+
+Elas controlam:
+
+- Direção da curva
+- Intensidade
+- Suavidade
+
+---
+
+# Analogia da Caneta
+
+Imagine um arame flexível.
+
+Os pontos de ancoragem seguram o arame.
+
+As alças puxam o arame criando a curva.
+
+---
+
+# Por que usar a Caneta?
+
+Ela é mais precisa que:
+
+- Laço
+- Varinha Mágica
+- Seleção de Objeto
+
+Em imagens difíceis, cria recortes melhores.
+
+---
+
+# Uso Profissional
+
+A Ferramenta Caneta é usada em:
+
+- Recorte de pessoas
+- Produtos para e-commerce
+- Logotipos
+- Embalagens
+- Vetorização
+- Design publicitário
+
+---
+
+# Passo a Passo da Atividade
+
+## Projeto Cafeteria
+
+1. Adicionar imagem dos grãos.
+
+2. Adicionar imagem da xícara.
+
+3. Selecionar a xícara usando Seleção de Objeto.
+
+4. Pressionar:
+
+Ctrl + Shift + I
+
+5. Pressionar:
+
+Delete
+
+6. Remover o fundo.
+
+7. Selecionar a camada dos grãos.
+
+8. Configurar:
+
+Dureza = 0%
+
+9. Apagar suavemente.
+
+10. Diminuir a opacidade da borracha.
+
+11. Adicionar o pôr do sol.
+
+12. Mover o pôr do sol para baixo de todas as camadas.
+
+13. Adicionar textos e personalizar.
+
+---
+
+# Projeto da Caneta
+
+1. Buscar uma imagem com fundo branco.
+
+2. Selecionar Ferramenta Caneta.
+
+3. Verificar:
+
+Caminho
+
+4. Criar linhas retas.
+
+5. Criar curvas.
+
+6. Treinar pontos de ancoragem.
+
+7. Criar contornos precisos.
+
+---
+
+# Resumo Final
+
+Nesta aula aprendi a criar uma composição visual utilizando várias imagens.
+
+Aprendi:
+
+- Remover fundos
+- Usar Seleção de Objeto
+- Inverter seleção
+- Trabalhar transparência
+- Usar borracha com dureza 0%
+- Criar transições suaves
+- Controlar opacidade
+- Organizar camadas
+- Criar profundidade visual
+- Usar a Ferramenta Caneta
+
+---
+
+# Resumo Relâmpago
+
+- Seleção de Objeto identifica objetos automaticamente.
+- Ctrl + Shift + I inverte a seleção.
+- Delete remove o fundo selecionado.
+- Fundo quadriculado representa transparência.
+- Borracha com dureza 0% cria suavidade.
+- Opacidade controla o apagamento.
+- Camadas definem a ordem dos elementos.
+- O fundo deve ficar na última camada.
+- A Caneta cria caminhos vetoriais.
+- Clique cria linhas retas.
+- Clique e arraste cria curvas.
