@@ -1327,534 +1327,239 @@ O VisualG ajuda a transformar a lógica em prática.
 - Todo programa segue entrada, processamento e saída.
 
 ---
+# Exercícios Práticos e Estruturas de Controlo no VisualG
 
-Exercícios Práticos no VisualG
+## Ideia Principal
+A criação de algoritmos no VisualG consolida os conceitos fundamentais da programação através da resolução de problemas do quotidiano. O fluxo evolui de estruturas sequenciais básicas (cálculos aritméticos, áreas e percentagens) para estruturas condicionais simples e encadeadas, capacitando o sistema a tomar decisões automatizadas e processar regras de negócio complexas.
 
-Ideia Principal
+## Conceitos
 
-Pratiquei a criação de algoritmos no VisualG utilizando os conceitos fundamentais de programação:
+### 1. Arquitetura Sequencial de Dados
+Qualquer sistema computacional baseia-se no pilar estrutural: Entrada, Processamento e Saída.
+* **Entrada (`leia`):** Captura dados externos e armazena-os em variáveis.
+* **Processamento (`<-`):** Realiza operações aritméticas e avalia expressões através de atribuições.
+* **Saída (`escreval`):** Exibe os resultados tratados no ecrã do utilizador.
 
-Entrada de dados (leia)
-Saída de dados (escreval)
-Variáveis
-Operações matemáticas
-Atribuição de valores
-Processamento de dados
+### 2. Tipagem e Precedência Matemática
+* **Tipo `real`:** Essencial para dados que requerem precisão decimal (moedas, notas, médias, medições).
+* **Parênteses `()`:** Controlam a ordem de execução das operações, sobrepondo-se à regra padrão de precedência (PEMDAS: Parênteses, Expoentes, Multiplicação/Divisão, Adição/Subtração).
 
-O objetivo desses exercícios foi transformar problemas do cotidiano em algoritmos capazes de realizar cálculos automaticamente.
+### 3. Estruturas Condicionais Simples e Compostas
+O comando `se...entao...senao...fimse` desvia o fluxo linear do código. Se a condição testada for verdadeira, o bloco `entao` é executado; se for falsa, o bloco `senao` entra em ação. Ambas as rotas são mutuamente exclusivas.
 
-Calculadora Simples
+### 4. Estruturas Condicionais Encadeadas
+Quando existem múltiplas faixas de decisão, os blocos condicionais são inseridos uns dentro dos outros. O interpretador avalia as condições de forma descendente (de cima para baixo) e executa estritamente o primeiro bloco cuja condição seja verdadeira, ignorando os restantes.
 
-Objetivo
+---
 
-Criar uma calculadora capaz de realizar as quatro operações matemáticas básicas:
+## Exemplos
 
-Soma
-Subtração
-Multiplicação
-Divisão
-
-Código Completo
-
+### Exemplo 1: Calculadora Simples (Estrutura Sequencial)
+```algoritmo
 algoritmo "Calculadora"
-
 var
-
-num1, num2, resSoma, resSub, resMult, resDiv: real
-
+   num1, num2, resSoma, resSub, resMult, resDiv: real
 inicio
+   escreval("Digite o primeiro número:")
+   leia(num1)
+   escreval("Digite o segundo número:")
+   leia(num2)
 
-escreval("Digite o primeiro número")
-leia(num1)
+   resSoma <- num1 + num2
+   resSub  <- num1 - num2
+   resMult <- num1 * num2
+   resDiv  <- num1 / num2
 
-escreval("Digite o segundo número")
-leia(num2)
-
-resSoma <- num1 + num2
-resSub <- num1 - num2
-resMult <- num1 * num2
-resDiv <- num1 / num2
-
-escreval("A soma dos dois valores é: ", resSoma)
-escreval("A subtração dos dois valores é: ", resSub)
-escreval("A multiplicação dos dois valores é: ", resMult)
-escreval("A divisão dos dois valores é: ", resDiv)
-
+   escreval("A soma dos dois valores é: ", resSoma)
+   escreval("A subtração dos dois valores é: ", resSub)
+   escreval("A multiplicação dos dois valores é: ", resMult)
+   escreval("A divisão dos dois valores é: ", resDiv)
 fimalgoritmo
-
-Explicação
-
-O algoritmo segue:
-
-Entrada → Processamento → Saída
-
-Entrada:
-
-Recebe os valores digitados pelo usuário.
-
-Processamento:
-
-Realiza os cálculos matemáticos.
-
-Saída:
-
-Mostra os resultados.
-
-Declaração das Variáveis
-
-num1, num2, resSoma, resSub, resMult, resDiv: real
-
-Cria variáveis do tipo real.
-
-Variáveis:
-
-num1:
-Primeiro número informado.
-
-num2:
-Segundo número informado.
-
-resSoma:
-Guarda o resultado da soma.
-
-resSub:
-Guarda o resultado da subtração.
-
-resMult:
-Guarda o resultado da multiplicação.
-
-resDiv:
-Guarda o resultado da divisão.
-
-O tipo real permite trabalhar com números decimais.
-
-Exemplo:
-
-10,5
-7,8
-3,14
-
-Entrada de Dados
-
-leia(num1)
-
-Recebe um valor digitado e armazena dentro da variável.
-
-Processamento
-
-resSoma <- num1 + num2
-
-Realiza a operação matemática.
-
-Saída
-
-escreval()
-
-Mostra o resultado na tela.
-
-Expressão Numérica
-
-Objetivo
-
-Resolver uma expressão matemática utilizando variáveis.
-
-O operador:
-
-<-
-
-significa:
-
-Recebe
-
-Exemplo:
-
-num1 <- 2
-
-Lê-se:
-
-num1 recebe 2
-
-A expressão:
-
-((a+b)*(a-b))/4
-
-Com os valores:
-
-a = 2
-b = 3
-
-Fica:
-
-((2+3)*(2-3))/4
-
-Resultado:
-
--1,25
-
-Importância dos Parênteses
-
-Os parênteses definem a ordem dos cálculos.
-
-A programação segue regras matemáticas para evitar resultados incorretos.
-
-PEMDAS:
-
-P = Parênteses
-
-E = Expoentes
-
-M = Multiplicação
-
-D = Divisão
-
-A = Adição
-
-S = Subtração
-
-
-Área do Quadrado
-
-Objetivo:
-
-Calcular a área de um quadrado.
-
-Fórmula:
-
-Área = lado × lado
-
-Exemplo:
-
-Lado = 5
-
-5 × 5 = 25
-
-Resultado:
-
-25 m²
-
-
-Área do Retângulo
-
-Objetivo:
-
-Calcular a área de um retângulo.
-
-Fórmula:
-
-Área = base × altura
-
-Exemplo:
-
-Base = 8
-
-Altura = 4
-
-8 × 4 = 32
-
-Resultado:
-
-32 m²
-
-
-Comissão sobre Vendas
-
-Objetivo:
-
-Calcular comissão de um vendedor.
-
-Comissão:
-
-12%
-
-Conversão:
-
-12 / 100 = 0,12
-
-Exemplo:
-
-Venda:
-
-R$ 5000
-
-Comissão:
-
-5000 × 0,12
-
-Resultado:
-
-R$ 600
-
-
-Desconto para Cliente
-
-Objetivo:
-
-Aplicar desconto em uma compra.
-
-Desconto:
-
-15%
-
-Cálculo:
-
-desconto = valor × 15 / 100
-
-Valor final:
-
-valor - desconto
-
-Exemplo:
-
-Compra:
-
-R$ 1000
-
-Desconto:
-
-R$ 150
-
-Valor final:
-
-R$ 850
-
-
-Conceito Fundamental
-
-Todos os exercícios seguem a mesma lógica:
-
-1. Criar variáveis
-
-2. Receber informações
-
-3. Processar dados
-
-4. Exibir resultados
-
-Essa estrutura é a base da programação.
-
-Estruturas Condicionais
-
-Ideia Principal
-
-As estruturas condicionais permitem que o programa tome decisões.
-
-Antes:
-
-O programa executava tudo em sequência.
-
-Agora:
-
-SE uma condição for verdadeira:
-
-Executa uma ação.
-
-SENÃO:
-
-Executa outra ação.
-
-Sintaxe:
-
-se (condição) entao
-
-comandos
-
-senao
-
-outros comandos
-
-fimse
-
-
-Exemplos:
-
-Se senha estiver correta:
-
-Permitir acesso.
-
-Se saldo for suficiente:
-
-Realizar compra.
-
-Se nota for maior que 5:
-
-Aprovar aluno.
-
-
-Média Final
-
-Objetivo:
-
-Verificar se um aluno foi aprovado.
-
-Cálculo:
-
-(nota1 + nota2 + nota3 + nota4) / 4
-
-Condição:
-
-Se média >= 5:
-
-Aluno aprovado.
-
-Senão:
-
-Aluno reprovado.
-
-
-Hospedagem com Desconto
-
-Regra:
-
-Mais de 8 dias:
-
-Desconto de 15%.
-
-Exemplo:
-
-Valor:
-
-R$ 5000
-
-Desconto:
-
-5000 × 0,15
-
-Resultado:
-
-R$ 750
-
-Valor final:
-
-R$ 4250
-
-
-Reajuste Salarial
-
-Regra:
-
-Salário menor que R$ 2000 recebe aumento de 25%.
-
-Exemplo:
-
-Salário:
-
-R$ 1800
-
-Aumento:
-
-1800 × 0,25
-
-Resultado:
-
-R$ 450
-
-Novo salário:
-
-R$ 2250
-
-
-Estruturas Condicionais Encadeadas
-
-Ideia Principal
-
-Permitem analisar várias possibilidades.
-
-Estrutura:
-
-SE condição 1
-
-faça algo
-
-SENÃO SE condição 2
-
-faça outra coisa
-
-SENÃO
-
-faça outra opção
-
-
-Média Escolar com Recuperação
-
-Classificação:
-
-Média >= 6
-
-Aprovado
-
-Média >= 5
-
-Recuperação
-
-Média < 5
-
-Reprovado
-
-
-Sistema de Frete
-
-Regras:
-
-Compra acima de R$ 300:
-
-Frete grátis
-
-Compra acima de R$ 200:
-
-Frete R$ 15,50
-
-Compra acima de R$ 150:
-
-Frete R$ 25,50
-
-Abaixo disso:
-
-Frete R$ 37,50
-
-
-Reajuste Salarial por Faixa
-
-Faixas:
-
-Acima de R$ 3000:
-
-5%
-
-Entre R$ 2000 e R$ 2999:
-
-10%
-
-Abaixo de R$ 2000:
-
-15%
-
-
-Em Resumo
-
-Nesta aula pratiquei algoritmos no VisualG utilizando variáveis, entrada e saída de dados, cálculos matemáticos e estruturas condicionais.
-
-Aprendi que os programas podem receber informações, realizar processamentos e entregar resultados.
-
-Também entendi como usar SE, SENÃO e estruturas encadeadas para criar programas capazes de tomar decisões.
-
-Resumo Relâmpago
-
-Algoritmo é uma sequência de passos para resolver problemas.
-
-Variáveis armazenam informações temporárias.
-
-Leia recebe dados.
-
-Escreval mostra resultados.
-
-Operações matemáticas permitem realizar cálculos.
-
-SE permite decisões.
-
-SENÃO cria alternativas.
-
-Condicionais encadeadas trabalham com várias possibilidades.
-
-Porcentagens são convertidas dividindo por 100.
-
-Entrada → Processamento → Saída é a base dos programas.
+```
+
+### Exemplo 2: Expressão Numérica com Atribuição Direta
+```algoritmo
+algoritmo "ExpressaoNumerica"
+var
+   num1, num2, result: real
+inicio
+   num1 <- 2
+   num2 <- 3
+
+   result <- ((num1 + num2) * (num1 - num2)) / 4
+
+   escreval("Cálculo da expressão ((a+b)*(a-b))/4")
+   escreval("O resultado da expressão numérica é: ", result)
+fimalgoritmo
+```
+
+### Exemplo 3: Cálculo de Área de Retângulo
+```algoritmo
+algoritmo "AreaDoRetangulo"
+var
+   result, ladoMenor, ladoMaior: real
+inicio
+   escreval("Cálculo da área do retângulo")
+   escreval("Digite o lado maior do retângulo:")
+   leia(ladoMaior)
+   escreval("Digite o lado menor do retângulo:")
+   leia(ladoMenor)
+
+   result <- ladoMaior * ladoMenor
+   escreval("A área do retângulo é: ", result, " m²")
+fimalgoritmo
+```
+
+### Exemplo 4: Tratamento de Percentagem (Desconto de 15%)
+```algoritmo
+algoritmo "DescontoCliente"
+var
+   valCompra, valFinal, desconto: real
+   cliente: caractere
+inicio
+   escreval("Escreva o valor da compra:")
+   leia(valCompra)
+   escreval("Digite o nome do cliente:")
+   leia(cliente)
+
+   desconto <- valCompra * 15 / 100
+   valFinal <- valCompra - desconto
+
+   escreval("O cliente é: ", cliente)
+   escreval("O valor da compra é: ", valCompra)
+   escreval("O valor a ser descontado é: ", desconto)
+   escreval("O valor final é: ", valFinal)
+fimalgoritmo
+```
+
+### Exemplo 5: Consumo do Veículo com Otimização de Variáveis
+```algoritmo
+algoritmo "ConsumoDoVeiculo"
+var
+   valorCombustivel, litrosCombustivel, resultado: real
+   kmPercorrido, consumo: real
+inicio
+   escreval("Digite o valor do combustível:")
+   leia(valorCombustivel)
+   escreval("Digite a quantidade de litros abastecida:")
+   leia(litrosCombustivel)
+   escreval("Informe quantos quilômetros foram percorridos:")
+   leia(kmPercorrido)
+
+   resultado <- valorCombustivel * litrosCombustivel
+   consumo <- kmPercorrido / litrosCombustivel
+
+   escreval("O valor a ser pago será de R$ ", resultado)
+   escreval("O seu consumo será de: ", consumo, " Km/L")
+fimalgoritmo
+```
+
+### Exemplo 6: Condicional Composta (Reajuste Salarial Fixo)
+```algoritmo
+algoritmo "ReajusteSalarial"
+var
+   salario, aumento, valorFinal: real
+   nome: caractere
+inicio
+   escreval("Digite o seu nome:")
+   leia(nome)
+   escreval("Digite o seu salário:")
+   leia(salario)
+
+   se (salario < 2000) entao
+      aumento <- 25 / 100
+      valorFinal <- salario + (salario * aumento)
+      escreval("Seu salário foi reajustado para R$ ", valorFinal)
+   senao
+      escreval("Seu salário não terá aumento.")
+   fimse
+fimalgoritmo
+```
+
+### Exemplo 7: Condicional Encadeada (Média Escolar com Recuperação)
+```algoritmo
+algoritmo "MediaEscolar"
+var
+   media, n1, n2, n3, n4: real
+inicio
+   escreval("Entre com a nota 1:")
+   leia(n1)
+   escreval("Entre com a nota 2:")
+   leia(n2)
+   escreval("Entre com a nota 3:")
+   leia(n3)
+   escreval("Entre com a nota 4:")
+   leia(n4)
+
+   media <- (n1 + n2 + n3 + n4) / 4
+
+   se (media >= 6) entao
+      escreval("Aluno Aprovado")
+   senao
+      se (media >= 5) entao
+         escreval("Aluno em Recuperação")
+      senao
+         escreval("Aluno Reprovado")
+      fimse
+   fimse
+fimalgoritmo
+```
+
+### Exemplo 8: Condicional Encadeada por Faixas Progressivas (Sistema de Frete)
+```algoritmo
+algoritmo "Frete"
+var
+   valorDaCompra, valorFinal: real
+inicio
+   escreval("Digite o valor da compra:")
+   leia(valorDaCompra)
+
+   se (valorDaCompra >= 300) entao
+      escreval("Frete Grátis")
+   senao
+      se (valorDaCompra >= 200) entao
+         valorFinal <- valorDaCompra + 15.50
+         escreval("Frete: R$ 15,50. Total: R$ ", valorFinal)
+      senao
+         se (valorDaCompra >= 150) entao
+            valorFinal <- valorDaCompra + 25.50
+            escreval("Frete: R$ 25,50. Total: R$ ", valorFinal)
+         senao
+            valorFinal <- valorDaCompra + 37.50
+            escreval("Frete: R$ 37,50. Total: R$ ", valorFinal)
+         fimse
+      fimse
+   fimse
+fimalgoritmo
+```
+
+---
+
+## Passo a Passo
+
+### Processo de Construção e Depuração de Algoritmos
+1. **Mapeamento de Variáveis:** Identifique os dados necessários e declare-os no bloco `var`. Remova redundâncias (como variáveis lidas que não afetam o cálculo final).
+2. **Entrada Lógica:** Implemente pares de `escreval` e `leia` para guiar a inserção de dados pelo utilizador de forma interativa.
+3. **Estruturação Matemática Pró-ativa:** Evite fórmulas redundantes ou logicamente nulas (como `sombra / Sombra`, cujo resultado é sempre 1). Use semelhança geométrica real ou fórmulas de negócios validadas.
+4. **Construção das Condicionais Encadeadas:** Monte a árvore de decisão do limite mais restritivo para o menos restritivo. Certifique-se de fechar cada comando `se` aberto com um correspondente `fimse`.
+
+---
+
+## Conceito Fundamental
+A combinação da **Estrutura Sequencial** com a **Tomada de Decisão Condicional** é o que confere inteligência aos sistemas. O computador executa os desvios de forma estrita e descendente, processando apenas a primeira ramificação logicamente verdadeira. Este raciocínio lógico mantém-se imutável em qualquer linguagem de programação de alto nível do mercado.
+
+---
+
+## Em Resumo
+A prática no VisualG demonstrou que a construção de softwares eficazes depende do alinhamento entre fórmulas matemáticas corretas e lógica de controle bem estruturada. Exercitou-se desde fluxos simples lineares (como o cálculo automatizado de calculadoras, comissões de 12% e descontos de 15%) até cenários complexos corporativos regulados por faixas salariais e fretes progressivos. Aprendeu-se a analisar criticamente o código para eliminar redundâncias e a encadear comandos `se/senao` para replicar o comportamento inteligente de sistemas reais.
+
+---
+
+## Resumo Relâmpago
+* **Fluxo Universal:** Entrada $\rightarrow$ Processamento $\rightarrow$ Saída controla a engenharia de software.
+* **Tipo Real:** Imprescindível para cálculos monetários, frações e médias precisas.
+* **Operador `<-`:** Atribui o resultado gerado à direita para a variável declarada à esquerda.
+* **Parênteses:** Modificam a prioridade padrão de execução aritmética (recomenda-se o padrão PEMDAS).
+* **Condicional Composta:** Isola caminhos lógicos distintos com base em testes booleanos.
+* **Encadeamento Lógico:** Executa sequências hierárquicas e para na primeira condição verdadeira.
+* **Sintaxe Rígida:** Exige o fechamento minucioso de estruturas abertas (`fimse`) para evitar falhas de execução.
