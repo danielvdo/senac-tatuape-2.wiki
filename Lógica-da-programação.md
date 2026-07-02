@@ -1563,3 +1563,166 @@ A prática no VisualG demonstrou que a construção de softwares eficazes depend
 * **Condicional Composta:** Isola caminhos lógicos distintos com base em testes booleanos.
 * **Encadeamento Lógico:** Executa sequências hierárquicas e para na primeira condição verdadeira.
 * **Sintaxe Rígida:** Exige o fechamento minucioso de estruturas abertas (`fimse`) para evitar falhas de execução.
+
+---
+
+# Operadores Lógicos (E e OU)
+
+## Ideia Principal
+Os operadores lógicos permitem combinar duas ou mais condições dentro de uma única estrutura condicional `se`. Essa evolução transforma algoritmos de validação simples (que testavam apenas um critério isolado) em sistemas dinâmicos e inteligentes, capazes de analisar cenários complexos do mundo real que exigem múltiplos requisitos simultâneos ou alternativos.
+
+---
+
+## Conceitos
+
+### 1. O Tipo de Dado `logico`
+Variáveis declaradas com o tipo `logico` no VisualG não armazenam números ou textos, mas sim estados booleanos primitivos. Elas admitem estritamente dois valores:
+* **`verdadeiro`** (representando uma afirmação confirmada, ligado, sim).
+* **`falso`** (representando uma afirmação negada, desligado, não).
+
+### 2. O Operador Lógico `E` (Conjunção)
+O operador `E` estabelece uma relação de dependência total entre as condições. Uma expressão composta por este operador só retornará `verdadeiro` se **todas** as condições individuais que a integram forem rigorosamente verdadeiras. Se um único critério for falso, toda a linha lógica será invalidada.
+
+* **Analogia de Embarque:** Para entrar num avião, o passageiro necessita de apresentar a passagem **E** o documento de identidade. A ausência de qualquer um dos dois resulta na negação do embarque.
+
+### 3. O Operador Lógico `OU` (Disjunção)
+O operador `OU` introduz flexibilidade e alternância ao fluxo. Uma expressão interligada por este operador retornará `verdadeiro` se **pelo menos uma** das condições testadas for verdadeira. O resultado só será completamente falso se todas as condições individuais falharem em simultâneo.
+
+* **Analogia de Portaria:** O acesso a um edifício residencial é concedido se o indivíduo possuir o crachá de morador **OU** for um visitante previamente autorizado pela receção.
+
+### 4. Tabela de Comportamento Lógico
+
+| Condição A | Condição B | Resultado com Operador `E` | Resultado com Operador `OU` |
+| :---: | :---: | :---: | :---: |
+| Verdadeiro | Verdadeiro | **Verdadeiro** | **Verdadeiro** |
+| Verdadeiro | Falso | Falso | **Verdadeiro** |
+| Falso | Verdadeiro | Falso | **Verdadeiro** |
+| Falso | Falso | Falso | Falso |
+
+---
+
+## Exemplos
+
+### Exemplo 1: Verificação de Manifesto de Carga (Uso do Operador `E`)
+Este algoritmo valida a libertação de um camião com base na obrigatoriedade do documento e conformidade de peso.
+
+```algoritmo
+algoritmo "Liberacao_de_Carga"
+var
+   documento: logico
+   peso: real
+inicio
+   escreval("Possui manifesto de carga? (V/F):")
+   leia(documento)
+   escreval("Peso da carga (kg):")
+   leia(peso)
+
+   se (documento = verdadeiro) e (peso <= 15000) entao
+      escreval("STATUS: LIBERADO")
+   senao
+      escreval("STATUS: RETIDO")
+   fimse
+fimalgoritmo
+```
+
+### Exemplo 2: Controlo de Acesso Comercial (Uso do Operador `OU`)
+Estrutura projetada para permitir acesso alternativo a funcionários ou visitantes autorizados.
+
+```algoritmo
+algoritmo "Controle_de_Acesso"
+var
+   cracha, visitante: logico
+inicio
+   escreval("Tem crachá? (V/F):")
+   leia(cracha)
+   escreval("É visitante autorizado? (V/F):")
+   leia(visitante)
+
+   se (cracha = verdadeiro) ou (visitante = verdadeiro) entao
+      escreval("ACESSO PERMITIDO")
+   senao
+      escreval("ACESSO NEGADO")
+   fimse
+fimalgoritmo
+```
+
+### Exemplo 3: Sistema de Seleção Mista (Uso Combinado de `E` e `OU`)
+Demonstração de expressões complexas onde as prioridades de avaliação são organizadas por parênteses internos.
+
+```algoritmo
+algoritmo "Selecao"
+var
+   idade: inteiro
+   formacao: caractere
+   vip: logico
+inicio
+   escreval("Digite a idade:")
+   leia(idade)
+   escreval("Digite a formação (TI/OUTRA):")
+   leia(formacao)
+   escreval("É cliente VIP? (V/F):")
+   leia(vip)
+
+   // Regra: Idade >= 30 E formação em TI (Grupo 1) OU status VIP direto (Grupo 2)
+   se ((idade >= 30) e (formacao = "TI")) ou (vip = verdadeiro) entao
+      escreval("APROVADO")
+   senao
+      escreval("NÃO APROVADO")
+   fimse
+fimalgoritmo
+```
+
+### Exemplo 4: Aprovação por Média e Faltas (Múltiplas Conjunções)
+Algoritmo estrito que exige o cumprimento simultâneo de notas válidas e limite máximo de assiduidade.
+
+```algoritmo
+algoritmo "Aprovacao"
+var
+   media: real
+   falta: inteiro
+inicio
+   escreval("Digite a sua média final:")
+   leia(media)
+   escreval("Digite o número de faltas:")
+   leia(falta)
+
+   se (media >= 5) e (media <= 10) e (falta <= 4) entao
+      escreval("Aluno APROVADO")
+   senao
+      escreval("Aluno REPROVADO")
+   fimse
+fimalgoritmo
+```
+
+---
+
+## Passo a Passo
+
+### Como Construir Expressões com Múltiplas Condições Lógicas
+1. **Isole as Condições Primitivas:** Identifique os testes individuais necessários e certifique-se de que cada teste relacional (ex: `media >= 5`) está completo por si só.
+2. **Determine o Tipo de Vínculo:** Avalie a regra de negócio do problema:
+   * Se os critérios são **cumulativos** (todos obrigatórios), aplique o operador `e`.
+   * Se os critérios são **alternativos** (basta preencher um), aplique o operador `ou`.
+3. **Aplique Parênteses para Priorização:** Em expressões mistas que utilizam `e` e `ou` em simultâneo, envolva os blocos prioritários entre parênteses. O computador processará primeiro o conteúdo dos parênteses internos antes de avaliar o operador lógico externo.
+4. **Valide com Casos de Teste Extremos:** Execute mentalmente ou no console cenários onde uma das condições falha, garantindo que o comportamento do bloco `senao` atua corretamente como barreira de segurança.
+
+---
+
+## Conceito Fundamental
+Os operadores lógicos fornecem a infraestrutura necessária para modelar árvores de decisão complexas. O operador `E` atua como um restritor absoluto (exige verdade total), enquanto o operador `OU` atua como um facilitador de caminhos (aceita verdade parcial). A correta manipulação destes símbolos é uma competência universal que dita a inteligência de softwares em qualquer linguagem de programação moderna.
+
+---
+
+## Em Resumo
+Nesta aula foi abordada a aplicação prática dos operadores lógicos `E` e `OU` no ambiente VisualG para conectar múltiplos critérios em condicionais `se`. Vimos que variáveis do tipo `logico` suportam apenas os estados `verdadeiro` ou `falso` e como estes operadores traduzem regras cotidianas reais — tais como a triagem de segurança de manifestos de carga, o controlo de acessos a portarias, a filtragem de candidatos corporativos e a consolidação de aprovações académicas baseadas em notas e presenças. Compreendeu-se também que os parênteses desempenham um papel crítico ao ditar a ordem correta com que o interpretador avalia sentenças lógicas complexas.
+
+---
+
+## Resumo Relâmpago
+* Operadores lógicos conectam múltiplos testes relacionais dentro de um comando `se`.
+* O operador `E` resulta em verdadeiro apenas se **todas** as condições forem verdadeiras.
+* O operador `OU` resulta em verdadeiro se **pelo menos uma** condição for confirmada.
+* O tipo `logico` armazena exclusivamente os valores primitivos `verdadeiro` e `falso`.
+* Uma única correspondência falsa desativa completamente uma cadeia interligada por `E`.
+* Parênteses são obrigatórios para agrupar e priorizar avaliações em expressões mistas.
+* Esta lógica estrutural é a base de rotinas críticas como logins, e-commerce e algoritmos bancários.
