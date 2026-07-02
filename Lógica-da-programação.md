@@ -575,3 +575,134 @@ Esta unificação conceitual cobriu os alicerces fundamentais da computação e 
 * **Conversões Numéricas:** A conversão decimal-binário utiliza divisões por 2; a inversa utiliza somatórios de potências de 2.
 
 * **Variáveis:** Funcionam como caixas nomeadas na memória RAM com tipos definidos (`inteiro`, `real`, `caractere`, `texto`, `logico`).
+
+---
+
+# Dicionário de Comandos e Tipos Primitivos no VisualG
+
+## Ideia Principal
+A correta especificação dos tipos de dados e o domínio dos comandos nativos são os pilares para a construção de qualquer software estável. Compreender a diferença prática entre dados inteiros e reais, bem como catalogar as funções exatas de cada comando de controle, evita falhas de compilação e otimiza a alocação de memória no computador.
+
+---
+
+## Conceitos
+
+### 1. Tipos de Dados Primitivos (Foco em Números)
+No VisualG, as variáveis numéricas precisam de ser categorizadas rigorosamente antes de receberem valores.
+
+* **`inteiro`:** Armazena números inteiros positivos ou negativos, sem qualquer componente fracionário ou decimal. É processado de forma exata pelo hardware.
+  * *Casos de uso:* Contagem de ciclos, idade de uma pessoa, quantidade de itens no estoque, número de faltas.
+* **`real`:** Armazena números de ponto flutuante, ou seja, valores que possuem ou podem possuir frações e casas decimais.
+  * *Casos de uso:* Salários, médias escolares, peso, altura, cotações de moedas, resultados de divisões.
+
+
+
+### 2. Catálogo de Comandos Essenciais e Suas Funções
+
+| Comando | Função Principal | Sintaxe Comum |
+| :--- | :--- | :--- |
+| **`leia`** | Interrompe a execução para capturar um dado digitado pelo utilizador e guardá-lo numa variável. | `leia(nome_variavel)` |
+| **`escreva`** | Exibe textos ou valores de variáveis no ecrã do console, mantendo o cursor na mesma linha. | `escreva("Texto", variavel)` |
+| **`escreval`** | Exibe textos ou valores no ecrã e salta automaticamente para a linha seguinte (escreve + linha). | `escreval("Texto")` |
+| **`se...entao`** | Avalia uma expressão lógica. Se for verdadeira, executa o bloco interno de instruções. | `se (condicao) entao` |
+| **`senao`** | Define a rota alternativa obrigatória caso a condição do comando `se` seja falsa. | `senao` |
+| **`fimse`** | Encerra obrigatoriamente o bloco de decisões iniciado pelo comando `se`. | `fimse` |
+| **`escolha...caso`** | Estrutura de seleção múltipla que testa uma única variável contra vários valores fixos. | `escolha (variavel)` |
+| **`fimescolha`** | Finaliza a estrutura de seleção múltipla. | `fimescolha` |
+| **`enquanto...faca`**| Cria um laço de repetição baseado num pré-teste lógico. Roda enquanto a condição for verdadeira. | `enquanto (condicao) faca` |
+| **`fimenquanto`** | Sinaliza o fim do bloco de repetição condicional do `enquanto`. | `fimenquanto` |
+
+---
+
+## Exemplos
+
+### Exemplo 1: Diferença Prática entre `inteiro` e `real`
+Este algoritmo demonstra como o tipo de dado altera o comportamento do cálculo. A divisão de um número inteiro pode gerar perda de dados se o destino não for real.
+
+```algoritmo
+algoritmo "Inteiro_vs_Real"
+var
+   idade, itens: inteiro
+   salario, media: real
+inicio
+   // Atribuições do tipo inteiro (valores exatos)
+   idade <- 26
+   itens <- 5
+
+   // Atribuições do tipo real (valores fracionados)
+   salario <- 2500.50
+   media <- 7.85
+
+   // Demonstração de comportamento matemático
+   // Se dividirmos 5 (itens) por 2, o resultado precisa de uma variável REAL
+   media <- itens / 2
+
+   escreval("Idade (Inteiro): ", idade)
+   escreval("Salário (Real): R$ ", salario)
+   escreval("Resultado da divisão de itens por 2 (Real): ", media)
+fimalgoritmo
+```
+
+### Exemplo 2: Aplicação Prática do Catálogo de Comandos (Menu de Opções)
+Uso dos comandos `escreval`, `leia`, `se`, `senao` e `fimse` operando em conjunto.
+
+```algoritmo
+algoritmo "MenuSistema"
+var
+   opcao: inteiro
+   confirmacao: logico
+inicio
+   escreval("=== MENU PRINCIPAL ===")
+   escreval("1 - Acessar Perfil")
+   escreval("2 - Configurações")
+   escreval("3 - Sair do Sistema")
+   escreval("Digite a opção desejada:")
+   leia(opcao)
+
+   se (opcao = 1) entao
+      escreval("Carregando perfil do usuário...")
+   senao
+      se (opcao = 2) entao
+         escreval("Abrindo painel de configurações.")
+      senao
+         se (opcao = 3) entao
+            escreval("Sessão encerrada.")
+         senao
+            escreval("ERRO: Opção inválida.")
+         fimse
+      fimse
+     fimse
+fimalgoritmo
+```
+
+---
+
+## Passo a Passo
+
+### Como Escolher entre Inteiro e Real ao Criar Variáveis
+1. **Analise a Natureza do Dado:** Pergunte-se se o dado aceita divisões ou frações no mundo real.
+   * *Exemplo:* Existe "meio aluno"? Não. Logo, a variável `quantidade_alunos` deve ser `inteiro`.
+   * *Exemplo:* Existe "meio quilo"? Sim. Logo, a variável `peso_produto` deve ser `real`.
+2. **Avalie as Operações Matemáticas:** Se o algoritmo realizar operações de divisão (`/`), o resultado final terá forte tendência a ser decimal. Declare a variável que receberá o resultado como `real` para evitar erros de incompatibilidade.
+3. **Mapeie os Comandos de Entrada e Saída:** Para capturar o que o utilizador digita, use sempre o comando `leia`. Para exibir respostas organizadas com quebras de linha limpas, prefira o `escreval`.
+
+---
+
+## Conceito Fundamental
+A tipagem de dados e a semântica dos comandos determinam a arquitetura de execução do programa. O computador aloca espaços físicos diferentes na memória RAM para um número `inteiro` e para um número `real`. Utilizar o comando adequado para manipular estas variáveis garante a eficiência do processamento e a ausência de comportamentos imprevistos no sistema.
+
+---
+
+## Em Resumo
+Nesta expansão técnica, catalogamos os tipos primitivos numéricos e os comandos operacionais do VisualG. O tipo `inteiro` destina-se a contagens discretas e valores sem frações, enquanto o tipo `real` suporta a precisão de casas decimais em salários e médias. Complementarmente, a tabela de comandos serve como um guia de funções, mapeando a captura de dados com `leia`, a exibição formatada com `escreva`/`escreval` e o desvio de fluxo através das estruturas condicionais `se/entao/senao/fimse`.
+
+---
+
+## Resumo Relâmpago
+* `inteiro` guarda apenas números sem frações (ex: idade, contadores).
+* `real` suporta precisão decimal e frações (ex: preços, médias, pesos).
+* O comando `leia` serve exclusivamente para capturar dados de entrada do utilizador.
+* O comando `escreval` projeta dados no ecrã e avança o cursor para a linha de baixo.
+* `se`, `senao` e `fimse` controlam as tomadas de decisão baseadas em testes lógicos.
+* Divisões aritméticas exigem variáveis de destino do tipo `real`.
+* Respeitar a sintaxe dos comandos evita travamentos do interpretador.
