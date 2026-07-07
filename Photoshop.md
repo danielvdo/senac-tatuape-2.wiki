@@ -2165,3 +2165,94 @@ Esta sessão cobriu as técnicas fundamentais de composição, seleção e pós-
 ## Resumo Relâmpago
 * A Máscara de Recorte encapsula o visual de uma imagem nos limites da camada de baixo.
 * A imagem de conteúdo deve ficar obrigatoriamente em
+
+---
+
+# Ferramenta Carimbo e Carimbo de Padronagem no Photoshop
+
+## Ideia Principal
+O retoque digital avançado e a criação de texturas baseiam-se na capacidade de reorganizar e replicar pixels existentes de forma inteligente. Ao dominar a **Ferramenta Carimbo (Clone Stamp Tool)** e o **Carimbo de Padronagem (Pattern Stamp Tool)**, tornas-te capaz de reconstruir cenários eliminando objetos indesejados com precisão cirúrgica, restaurar fotografias antigas danificadas e gerar fundos padronizados e texturas contínuas (*seamless*) para composições publicitárias.
+
+---
+
+## Conceitos
+
+### 1. Ferramenta Carimbo (Clone Stamp Tool)
+Ao contrário de um pincel tradicional que injeta uma cor sólida ou gradiente, a ferramenta Carimbo utiliza pixels de uma área dita **"Origem"** (amostra) para pintar sobre a área de destino. É a ferramenta definitiva para camuflagem e duplicação estrutural.
+* **Amostragem Lógica:** O utilizador define de onde o Photoshop deve ler as informações visuais pressionando a tecla `Alt`. Ao soltar a tecla e arrastar o cursor no destino, o programa realiza uma cópia matemática contínua e dinâmica da textura original.
+* **Propriedades do Retoque:** O sucesso da ilusão óptica depende de três fatores cruciais do pincel:
+  * **Dureza (Hardness):** Uma dureza baixa (bordas suaves) garante que os pixels clonados se misturem organicamente com a vizinhança sem criar recortes artificiais.
+  * **Opacidade e Fluxo:** Controlam a transparência e a velocidade de deposição dos pixels, permitindo acumular o efeito gradualmente.
+
+
+
+### 2. Carimbo de Padronagem (Pattern Stamp Tool)
+Esta variação não lê pixels dinâmicos da própria imagem em tempo real. Em vez disso, ela utiliza uma matriz ou imagem estática pré-registrada na biblioteca do Photoshop — um **Padrão (Pattern)** — e replica essa amostra lado a lado como se fossem azulejos.
+* **Mosaico Contínuo:** Se a imagem de origem tiver bordas projetadas para encaixe perfeito, o pincel gera uma superfície homogênea de tamanho infinito, sem que o observador note emendas ou quebras visuais.
+* **Criação de Padrões:** Qualquer imagem, ícone, textura geométrica ou foto de material (madeira, aço, tecido) pode ser isolada e convertida num padrão infinito diretamente através dos menus de edição do software.
+
+
+
+---
+
+## Exemplos
+
+### 1. Matriz Operacional das Ferramentas de Amostragem
+
+| Característica | Ferramenta Carimbo (Clone Stamp) | Carimbo de Padronagem (Pattern) |
+| :--- | :--- | :--- |
+| **Origem do Pixel** | Área dinâmica da foto selecionada manualmente via `Alt`. | Imagem estática pré-salva na biblioteca do sistema. |
+| **Cenário de Uso Ideal** | Limpeza de pele, remoção de objetos (fios, postes, pessoas). | Criação de mockups de roupas, papéis de parede, grama infinita. |
+| **Borda do Pincel** | Recomenda-se **Dureza Baixa (0%)** para fusão. | Depende do efeito; aceita texturas texturizadas. |
+| **Camadas** | Pode ler dados de "Todas as Camadas" numa camada limpa. | Aplica a padronagem diretamente na camada ativa. |
+
+### 2. Simulação de Engenharia de Retoque (O Poste Intruso)
+Imagine uma praia perfeita arruinada por um poste de alta tensão:
+* **Ação:** O editor posiciona o Carimbo na faixa de areia limpa adjacente, segura `Alt` e clica.
+* **Processo:** Ao pintar sobre o poste, o Photoshop transfere a granulação, a iluminação e os tons da areia para cima da estrutura metálica.
+* **Resultado:** O poste desaparece por completo porque os pixels que o cobrem preservam o padrão de ruído e iluminação natural do ambiente original.
+
+---
+
+## Passo a Passo
+
+### Rotina 1: Remoção Não-Destrutiva de Elementos com o Carimbo
+1. Abra a imagem no Photoshop.
+2. Crie uma **Nova Camada Limpa** (camada vazia) acima da imagem original no painel de Camadas para garantir um fluxo não-destrutivo.
+3. Ative a ferramenta **Carimbo** (atalho `S`).
+4. Na barra de opções superior, altere a opção "Amostra" (Sample) de *Camada Atual* para **Atual e Inferiores** ou **Todas as Camadas**.
+5. Ajuste a **Dureza** do pincel para `0%` e defina um tamanho proporcional ao objeto que deseja apagar.
+6. Aproxime a imagem utilizando o **Zoom** (`Z`) para ganhar controle milimétrico.
+7. Posicione o cursor numa área limpa (que tenha a textura substituta ideal), segure a tecla **`Alt`** (o cursor mudará para uma mira) e dê um **clique esquerdo**.
+8. Solte o `Alt`, mova o mouse até o objeto indesejado e comece a pintar com cliques curtos e precisos.
+
+### Rotina 2: Registro e Aplicação de Texturas Personalizadas
+1. Abra ou desenhe o elemento que servirá de matriz (ex: o logotipo da sua marca ou uma textura quadrada de tijolos).
+2. Se quiser limitar a área do padrão, faça uma seleção retangular precisa; caso contrário, o Photoshop usará a tela toda.
+3. Aceda ao menu superior: **Editar** $\rightarrow$ **Definir Padrão...** (Edit $\rightarrow$ Define Pattern).
+4. Nomeie o seu padrão de forma clara (ex: "Textura_Tijolo_01") e clique em **OK**.
+5. Retorne ao seu projeto principal e crie uma nova camada.
+6. Clique e segure o ícone do Carimbo no menu lateral para selecionar a variação: **Ferramenta Carimbo de Padronagem**.
+7. Na barra superior, clique na caixa de seleção de padrões e escolha a miniatura do padrão que acabou de criar.
+8. Pinte livremente sobre a tela; o Photoshop preencherá o espaço repetindo a imagem de forma perfeitamente alinhada.
+
+---
+
+## Conceito Fundamental
+O segredo de um retoque digital imperceptível está no respeito à **fidelidade do grão e da iluminação**. Clonar pixels não é apenas cobrir um erro com borracha; é transplantar a identidade de textura de uma coordenada da imagem para outra. Fazer isso em camadas transparentes isoladas garante que a edição nunca corrompa permanentemente a fotografia original, preservando o histórico de modificações do arquivo profissional.
+
+---
+
+## Em Resumo
+Nesta unidade técnica, detalhamos os métodos de reconstituição e preenchimento de imagens utilizando pixels de amostragem. Aprendemos que o Carimbo tradicional clona partes em tempo real a partir de um ponto de ancoragem fixado com a tecla `Alt`, sendo a ferramenta ideal para restaurações e eliminação de distrações visuais. Em contrapartida, o Carimbo de Padronagem atua com preenchimentos matemáticos repetitivos em formato de mosaico a partir de matrizes registradas no comando *Definir Padrão*, otimizando a criação de planos de fundo e o desenvolvimento de estampas texturizadas.
+
+---
+
+## Resumo Relâmpago
+* O Carimbo replica pixels de uma área de origem para uma área de destino.
+* A mira de captura da origem é acionada segurando a tecla `Alt` + Clique.
+* Trabalhar com Dureza em 0% evita quebras visíveis nas bordas da clonagem.
+* O Carimbo altera apenas pixels; ele não duplica ou copia camadas estruturais.
+* O Carimbo de Padronagem preenche áreas arrastando um padrão visual fixo.
+* Padrões são criados e catalogados no menu `Editar` $\rightarrow$ `Definir Padrão`.
+* Retoques profissionais exigem a criação de camadas em branco com amostragem ativa para proteção do arquivo original.
