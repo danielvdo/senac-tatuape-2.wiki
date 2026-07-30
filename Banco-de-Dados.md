@@ -166,3 +166,201 @@ DROP DATABASE cadastro;
 - **Modelagem:** Armazene `DATE` (data de nascimento) em vez de idade fixa.
 - **Integridade:** A Chave Primária (`id`) com `AUTO_INCREMENT` garante que cada registro seja único.
 - **Comandos Principais:** `CREATE DATABASE`, `USE`, `CREATE TABLE`, `INSERT INTO` e `SELECT *`.
+
+---
+
+# Banco de Dados (MySQL) - Chave Primária, AUTO_INCREMENT e Inserção de Registros
+
+## Ideia Principal
+Resolução do problema de duplicidade de registros através da implementação da Chave Primária (Primary Key) combinada com a funcionalidade `AUTO_INCREMENT`. O conteúdo abrange a inserção automatizada e múltipla de dados via comando `INSERT`, o uso da palavra-chave `DEFAULT`, e a criação de um projeto prático de banco de dados para gestão de vendas.
+
+---
+
+## Conceito de Chave Primária (Primary Key)
+
+A **Chave Primária (PK)** é um campo ou conjunto de campos que identifica cada registro de uma tabela de forma única.
+
+### Características Obrigatórias
+* **Unicidade:** Não permite valores repetidos na mesma coluna.
+* **Obrigatoriedade:** Não aceita valores nulos (`NOT NULL`).
+
+### Problema da Ausência de Chave Primária
+Sem uma Chave Primária, a tabela permite o cadastro de linhas com dados idênticos. Com isso, o sistema torna-se incapaz de diferenciar, atualizar ou excluir um registro específico com segurança.
+
+### Analogia
+Em uma escola, dois alunos podem ter o mesmo nome, mas cada um possui um número de Registro Acadêmico (RA) exclusivo. O nome pode se repetir; o identificador, não.
+
+---
+
+## Mecanismo AUTO_INCREMENT
+
+O `AUTO_INCREMENT` é um recurso do MySQL que gera sequencialmente e automaticamente o próximo valor numérico inteiro para a Chave Primária a cada novo registro inserido.
+
+* **Sequência Padrão:** 1, 2, 3, 4, etc.
+* **Vantagem:** Elimina a necessidade de controlar a numeração dos identificadores manualmente.
+
+---
+
+## Reformulação da Tabela Pessoas
+
+### 1. Exclusão da Tabela Sem Chave Primária
+```sql
+DROP TABLE pessoas;
+```
+
+### 2. Recriação Estruturada
+```sql
+CREATE TABLE pessoas (
+    id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    nascimento DATE,
+    sexo ENUM('f','m','o'),
+    peso DECIMAL(5,2),
+    altura DECIMAL(3,2),
+    nacionalidade VARCHAR(30) DEFAULT 'Brasileiro',
+    PRIMARY KEY (id)
+) DEFAULT CHARSET=utf8;
+```
+
+### 3. Inspeção da Estrutura
+```sql
+DESCRIBE pessoas;
+```
+
+---
+
+## Métodos de Inserção de Dados
+
+### 1. Inserção com Palavra-Chave DEFAULT
+Embora seja possível definir o valor do `id` manualmente, a prática recomendada em sistemas profissionais é passar `DEFAULT` para que o banco aplique a sequência automática do `AUTO_INCREMENT`.
+
+```sql
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+(DEFAULT, 'Daniel', '2006-10-29', 'm', '58.00', '1.78', 'Brasileiro');
+```
+
+### 2. Inserção Múltipla em Comando Único
+Permite cadastrar múltiplos registros em uma única execução do comando `INSERT INTO`, otimizando a comunicação com o banco de dados.
+
+```sql
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+(DEFAULT, 'daniel vieira',   '2006-10-29', 'm', '58.00', 1.78, 'Brasileiro'),
+(DEFAULT, 'João',    '2007-07-10', 'm', 78.00, 1.73, DEFAULT),
+(DEFAULT, 'Douglas', '2003-09-17', 'm', 70.00, 1.35, DEFAULT),
+(DEFAULT, 'Cleiton', '2001-05-13', 'm', 64.00, 1.85, DEFAULT),
+(DEFAULT, 'Jones',   '2009-02-19', 'm', 69.00, 1.76, 'Espanhol'),
+(DEFAULT, 'Lucas',   '2006-02-20', 'm', 86.00, 1.95, 'Estadunidense');
+```
+
+### 3. Consulta dos Registros
+```sql
+SELECT * FROM pessoas;
+```
+
+---
+
+## Fluxo Completo de Execução
+
+```sql
+-- 1. Criar banco de dados
+CREATE DATABASE cadastro
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+
+-- 2. Selecionar o banco
+USE cadastro;
+
+-- 3. Criar tabela com Chave Primária
+CREATE TABLE pessoas (
+    id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    nascimento DATE,
+    sexo ENUM('f','m','o'),
+    peso DECIMAL(5,2),
+    altura DECIMAL(3,2),
+    nacionalidade VARCHAR(30) DEFAULT 'Brasileiro',
+    PRIMARY KEY (id)
+) DEFAULT CHARSET=utf8;
+
+-- 4. Verificar estrutura
+DESCRIBE pessoas;
+
+-- 5. Inserir dados
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+(DEFAULT, 'Daniel', '2006-10-29', 'm', '58.00', '1.78', 'Brasileiro');
+
+-- 6. Consultar dados
+SELECT * FROM pessoas;
+```
+
+---
+
+## Projeto Prático: Banco de Dados de Vendas
+
+### 1. Criação e Seleção do Banco
+```sql
+CREATE DATABASE vendas
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+
+USE vendas;
+```
+
+### 2. Criação da Tabela de Produtos
+```sql
+CREATE TABLE produtos (
+    codigoProduto INT NOT NULL AUTO_INCREMENT,
+    nomeProduto VARCHAR(50) NOT NULL,
+    precoProduto DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (codigoProduto)
+) DEFAULT CHARSET=utf8;
+```
+
+### 3. Inserção de Produtos
+```sql
+INSERT INTO produtos
+(codigoProduto, nomeProduto, precoProduto)
+VALUES
+(DEFAULT, 'Arroz', 23.50),
+(DEFAULT, 'Feijão', 50.00),
+(DEFAULT, 'Salgadinho', 12.00),
+(DEFAULT, 'Café', 70.00),
+(DEFAULT, 'Chocolate', 40.00),
+(DEFAULT, 'Picanha', 100.99),
+(DEFAULT, 'Frango', 32.40),
+(DEFAULT, 'Chiclete', 10.50),
+(DEFAULT, 'Sorvete', 49.99),
+(DEFAULT, 'Refrigerante', 20.78);
+```
+
+### 4. Consulta da Tabela de Produtos
+```sql
+SELECT * FROM produtos;
+```
+
+---
+
+## Boas Práticas e Recomendações Técnicas
+
+1. **Garantia de Unicidade:** Toda tabela deve conter uma Chave Primária definida.
+2. **Uso do `DEFAULT`:** Utilize `DEFAULT` na coluna com `AUTO_INCREMENT` para evitar falhas por chaves duplicadas.
+3. **Precisão Monetária:** Utilize o tipo `DECIMAL(P, D)` para preços e valores financeiros em vez de `FLOAT`.
+4. **Sintaxe Numérica:** Valores numéricos (inteiros e decimais) em scripts SQL não devem ser delimitados por aspas.
+5. **Validação Prévia:** Verifique a estrutura da tabela com `DESCRIBE` antes de realizar inserções em massa.
+
+---
+
+## Resumo Relâmpago
+
+- **Chave Primária (Primary Key):** Identificador exclusivo do registro; não aceita repetições nem valores nulos.
+- **`AUTO_INCREMENT`:** Gera valores numéricos sequenciais automaticamente a cada novo registro.
+- **`DEFAULT`:** Instrução enviada ao MySQL para aplicar o valor padrão da coluna (como a sequência do `AUTO_INCREMENT`).
+- **`DECIMAL(10,2)`:** Tipo de dado ideal para armazenar moeda e valores de precisão.
+- **Inserção Múltipla:** Permite adicionar vários registros em um único comando `INSERT INTO`.
+- **Valores Numéricos:** Inseridos diretamente sem aspas no SQL.
