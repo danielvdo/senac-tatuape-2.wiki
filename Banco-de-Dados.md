@@ -364,3 +364,258 @@ SELECT * FROM produtos;
 - **`DECIMAL(10,2)`:** Tipo de dado ideal para armazenar moeda e valores de precisão.
 - **Inserção Múltipla:** Permite adicionar vários registros em um único comando `INSERT INTO`.
 - **Valores Numéricos:** Inseridos diretamente sem aspas no SQL.
+
+---
+
+# Estrutura de Controle ESCOLHA...CASO (Switch Case)
+
+## Ideia Principal
+A estrutura **ESCOLHA...CASO** (equivalente ao *switch case* em diversas linguagens de programação) é uma estrutura de decisão utilizada para simplificar algoritmos que possuem múltiplas condições para uma mesma variável. Ela substitui sequências extensas de comandos `SE...SENÃO SE`, tornando o código mais limpo, organizado e legível.
+
+---
+
+## O que é o ESCOLHA...CASO?
+
+Trata-se de uma estrutura condicional que avalia o valor de uma única variável e executa o bloco de código correspondente ao valor encontrado. Caso nenhum valor mapeado seja correspondente, a estrutura executa um bloco padrão de salvaguarda denominado `outrocaso`.
+
+### Sintaxe Geral
+
+```text
+escolha variavel
+   caso valor1
+      // comandos a serem executados se variavel == valor1
+   caso valor2
+      // comandos a serem executados se variavel == valor2
+   caso valor3
+      // comandos a serem executados se variavel == valor3
+   outrocaso
+      // comandos executados se nenhum valor coincidir
+fimescolha
+```
+
+### Quando Utilizar?
+É recomendada para situações com opções fixas e predefinidas para uma mesma variável, tais como:
+- Menus de navegação e opções.
+- Caixas eletrônicos e sistemas bancários.
+- Calculadoras de operações matematicas.
+- Seleção de dias da semana ou meses do ano.
+- Tabelas de taxas, fretes ou cadastros.
+
+### Analogia do Elevador
+Ao entrar em um elevador e pressionar um botão, o sistema avalia o número escolhido e direciona o usuário para o andar correspondente:
+- **Botão 1:** Térreo
+- **Botão 2:** 1º Andar
+- **Botão 3:** 2º Andar
+- **Botão 4:** 3º Andar
+
+O comando `ESCOLHA` funciona da mesma maneira: avalia a opção informada e executa diretamente a instrução correspondente.
+
+---
+
+## Exemplos Práticos
+
+
+
+### 1. Descobrir o Dia da Semana
+
+**Objetivo:** Exibir o nome do dia da semana a partir de um número de 1 a 7.
+
+```portugol
+algoritmo "Escolha-Caso"
+var
+   diaDaSemana: inteiro
+
+inicio
+   escreval("Digite um número entre 1 e 7 para saber o dia da semana:")
+   leia(diaDaSemana)
+
+   escolha diaDaSemana
+      caso 1
+         escreval("Domingo")
+      caso 2
+         escreval("Segunda-feira")
+      caso 3
+         escreval("Terça-feira")
+      caso 4
+         escreval("Quarta-feira")
+      caso 5
+         escreval("Quinta-feira")
+      caso 6
+         escreval("Sexta-feira")
+      caso 7
+         escreval("Sábado")
+      outrocaso
+         escreval("Você digitou um valor inválido")
+   fimescolha
+fimalgoritmo
+```
+
+**Funcionamento:**
+- O usuário insere um valor (exemplo: `4`).
+- A estrutura busca a correspondência `caso 4` e executa a exibição de `"Quarta-feira"`.
+- Se for digitado um valor fora do intervalo (exemplo: `15`), o bloco `outrocaso` é acionado informando valor inválido.
+
+---
+
+### 2. Calculadora Simples
+
+**Objetivo:** Realizar operações matemáticas fundamentais com base na opção selecionada.
+
+```portugol
+algoritmo "Calculadora"
+var
+   calculo: inteiro
+   valor1, valor2, result: real
+
+inicio
+   escreval("Digite o primeiro valor:")
+   leia(valor1)
+   escreval("Digite o segundo valor:")
+   leia(valor2)
+
+   escreval("Escolha a operação matemática:")
+   escreval("1 - Adição")
+   escreval("2 - Subtração")
+   escreval("3 - Multiplicação")
+   escreval("4 - Divisão")
+   leia(calculo)
+
+   escolha calculo
+      caso 1
+         result <- valor1 + valor2
+         escreval("O resultado é ", result)
+      caso 2
+         result <- valor1 - valor2
+         escreval("O resultado é ", result)
+      caso 3
+         result <- valor1 * valor2
+         escreval("O resultado é ", result)
+      caso 4
+         result <- valor1 / valor2
+         escreval("O resultado é ", result)
+      outrocaso
+         escreval("Você digitou um valor inválido.")
+   fimescolha
+fimalgoritmo
+```
+
+**Funcionamento:**
+Apenas o bloco do `caso` correspondente à operação informada será executado. Todos os outros casos são desconsiderados pela execução, garantindo eficiência do processamento.
+
+---
+
+### 3. Menu de Opções de Doação
+
+**Objetivo:** Apresentar um menu interativo com opções fixas e uma opção para valor personalizado.
+
+```portugol
+algoritmo "Doacao"
+var
+   valor: real
+   doacao: inteiro
+
+inicio
+   escreval("Menu de Doações")
+   escreval("1 - Doar R$ 10,00")
+   escreval("2 - Doar R$ 25,00")
+   escreval("3 - Doar R$ 50,00")
+   escreval("4 - Doar outro valor")
+   escreval("5 - Cancelar a doação")
+   leia(doacao)
+
+   escolha doacao
+      caso 1
+         escreval("Você doou R$ 10,00")
+      caso 2
+         escreval("Você doou R$ 25,00")
+      caso 3
+         escreval("Você doou R$ 50,00")
+      caso 4
+         escreval("Digite o valor desejado:")
+         leia(valor)
+         escreval("Você doou R$ ", valor)
+      caso 5
+         escreval("Você doou o total de R$ 0,00")
+      outrocaso
+         escreval("Valor inválido")
+   fimescolha
+fimalgoritmo
+```
+
+---
+
+### 4. Cálculo de Frete por Região
+
+**Objetivo:** Calcular o custo final do pedido adicionando a taxa de frete referente à região do cliente.
+
+Tabela de Regras:
+
+| Código | Região | Taxa de Frete |
+| :--- | :--- | :--- |
+| **1** | Sudeste | Grátis (R$ 0,00) |
+| **2** | Sul | R$ 10,00 |
+| **3** | Centro-Oeste | R$ 25,00 |
+| **4** | Norte | R$ 50,00 |
+| **5** | Nordeste | R$ 40,00 |
+
+```portugol
+algoritmo "Frete por Regiao"
+var
+   valorF, valorC: real
+   frete: inteiro
+
+inicio
+   escreval("Digite o valor da compra:")
+   leia(valorC)
+
+   escreval("Digite o número da região:")
+   escreval("1 - Sudeste")
+   escreval("2 - Sul")
+   escreval("3 - Centro-Oeste")
+   escreval("4 - Norte")
+   escreval("5 - Nordeste")
+   leia(frete)
+
+   escolha frete
+      caso 1
+         escreval("O valor da sua compra é de R$ ", valorC)
+         escreval("O seu frete é grátis")
+      caso 2
+         valorF <- valorC + 10
+         escreval("O valor do frete é de R$ 10,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      caso 3
+         valorF <- valorC + 25
+         escreval("O valor do frete é de R$ 25,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      caso 4
+         valorF <- valorC + 50
+         escreval("O valor do frete é de R$ 50,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      caso 5
+         valorF <- valorC + 40
+         escreval("O valor do frete é de R$ 40,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      outrocaso
+         escreval("Número de região inválido")
+   fimescolha
+fimalgoritmo
+```
+
+---
+
+## Vantagens de Uso
+
+- **Legibilidade:** Elimina o aninhamento complexo de múltiplos comandos `SE...SENÃO`.
+- **Manutenibilidade:** Facilita a alteração ou adição de novas opções no futuro.
+- **Clareza de Propósito:** Deixa explícito que o fluxo de execução depende do valor de uma única variável.
+
+---
+
+## Resumo Relâmpago
+
+- O comando **ESCOLHA...CASO** avalia o valor de uma única variável contra múltiplas opções.
+- Corresponde ao comando `switch case` utilizado em linguagens como C, Java, JavaScript e C#.
+- O bloco `outrocaso` funciona como opção padrão para tratar entradas não previstas.
+- Apenas o bloco do `caso` que coincide com o valor testado é executado.
+- Estrutura ideal para o desenvolvimento de menus, calculadoras e fluxos de controle com opções fixas.
