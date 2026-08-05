@@ -884,3 +884,160 @@ RENAME TO estudantes;
 - `RENAME TO` renomeia a tabela inteira.
 - `ADD PRIMARY KEY` estabelece a chave primária da tabela.
 - `Tupla` é o termo formal para registro/linha da tabela.
+
+---
+
+# Estruturas de Controle de Repetição (Laços de Repetição)
+
+## Ideia Principal
+As estruturas de repetição (ou *loops*) permitem executar um mesmo bloco de código múltiplas vezes de forma automática. Elas eliminam a necessidade de duplicar comandos manualmente quando uma tarefa precisa ser realizada de forma sequencial ou condicional.
+
+---
+
+## O que são Estruturas de Repetição?
+
+São instruções de controle de fluxo executadas iterativamente até que uma **condição de parada** seja atendida.
+
+### Aplicações Comuns
+- Processamento de listas e tabelas de dados.
+- Leitura e cadastro de múltiplos registros.
+- Construção de menus interativos e sistemas de navegação.
+- Cálculo de tabuadas, séries e operações matemáticas.
+- Algoritmos de busca, ordenação e inteligência artificial.
+
+---
+
+## Variável Contador
+
+Para controlar e monitorar a quantidade de iterações executadas em um laço, utiliza-se uma **variável contador**.
+
+* **Convenção de Nomes:** Por padrão de mercado, utilizam-se as variáveis `i` ou `j` (abreviação de *index* ou *iterator*).
+* **Incremento:** A cada iteração, a variável recebe seu valor anterior somado a uma constante:
+  ```portugol
+  i <- i + 1
+  ```
+
+---
+
+## Comparativo das Estruturas de Repetição
+
+| Estrutura | Equivalente em Outras Linguagens | Avaliação da Condição | Mínimo de Execuções | Uso Recomendado |
+| :--- | :--- | :--- | :--- | :--- |
+| **`PARA...FAÇA`** | `for` | Automática | 0 ou N vezes | Quando o número de repetições é **conhecido**. |
+| **`ENQUANTO...FAÇA`** | `while` | Antes do bloco (Pré-testado) | 0 vezes | Quando a repetição depende de uma condição prévia. |
+| **`REPITA...ATÉ`** | `do...while` | Após o bloco (Pós-testado) | 1 vez | Quando o bloco precisa ser executado **ao menos uma vez**. |
+
+---
+
+## 1. Estrutura PARA...FAÇA (for)
+
+Indicada para situações em que a quantidade de repetições é fixa e conhecida. O controle e o incremento da variável de repetição ocorrem de maneira automática.
+
+### Exemplo: Multiplicação Repetitiva
+
+```portugol
+algoritmo "Estrutura-Para"
+var
+   x, z, i: inteiro
+
+inicio
+   escreval("Algoritmo para repetir uma ação 5 vezes")
+   
+   para i de 1 ate 5 faca
+      leia(x)
+      z <- x * 3
+      escreval("O valor digitado ", x, " multiplicado por 3 é: ", z)
+   fimpara
+fimalgoritmo
+```
+
+---
+
+## 2. Estrutura ENQUANTO...FAÇA (while)
+
+Verifica a condição de parada **antes** de executar o bloco de código. Caso a condição seja falsa no primeiro teste, o bloco interno não será executado nenhuma vez.
+
+### Exemplo 1: Leitura Única com Repetição de Processamento
+
+```portugol
+algoritmo "Estrutura-Enquanto-1"
+var
+   x, z, i: inteiro
+
+inicio
+   escreval("Digite um valor inteiro:")
+   leia(x)
+
+   i <- 1
+   enquanto (i <= 5) faca
+      z <- x * 3
+      escreval(z)
+      i <- i + 1
+   fimenquanto
+fimalgoritmo
+```
+
+### Exemplo 2: Leitura Interativa a Cada Iteração
+
+```portugol
+algoritmo "Estrutura-Enquanto-2"
+var
+   x, z, i: inteiro
+
+inicio
+   i <- 1
+   enquanto (i <= 5) faca
+      leia(x)
+      z <- x * 3
+      escreval(z)
+      i <- i + 1
+   fimenquanto
+fimalgoritmo
+```
+
+> **Atenção (Laço Infinito):** Na estrutura `ENQUANTO`, o incremento da variável contador (`i <- i + 1`) deve ser feito manualmente. A omissão desta linha faz com que a condição permaneça sempre verdadeira, travando a execução do programa.
+
+---
+
+## 3. Estrutura REPITA...ATÉ (do...while)
+
+Executa o bloco de código **primeiro** e avalia a condição de parada **depois**. Garante a execução do bloco ao menos uma vez.
+
+* **Lógica de Parada:** Diferente do `ENQUANTO` (que executa enquanto a condição for *verdadeira*), o `REPITA` executa até que a expressão do `ATÉ` se torne *verdadeira* (ou seja, encerra quando atinge a condição).
+
+### Exemplo: Cálculo de Tabuada
+
+```portugol
+algoritmo "Tabuada-Repita"
+var
+   numero, contagem: inteiro
+
+inicio
+   contagem <- 1
+   escreva("Mostra a tabuada do número: ")
+   leia(numero)
+
+   repita
+      escreval(numero, " x ", contagem, " = ", numero * contagem)
+      contagem <- contagem + 1
+   ate (contagem > 10)
+fimalgoritmo
+```
+
+---
+
+## Diferença de Saída: `escreva` vs `escreval`
+
+* **`escreva(...)`:** Imprime o conteúdo na tela e mantém o cursor na mesma linha.
+* **`escreval(...)`:** Imprime o conteúdo e insere uma quebra de linha ao final.
+
+---
+
+## Resumo Relâmpago
+
+- **Estruturas de Repetição:** Automatizam a execução contínua de blocos de código.
+- **Variável Contador (`i`, `j`):** Monitora e controla a quantidade de iterações.
+- **`PARA`:** Indicado para limites fixos; atualiza o contador de forma automática.
+- **`ENQUANTO`:** Testa a condição no início; exige atualização manual do contador.
+- **`REPITA`:** Testa a condição no final; garante ao menos 1 execução do bloco.
+- **Prevenção de Erros:** Sempre garanta que a variável de controle chegue ao critério de parada para evitar laços infinitos.
