@@ -619,3 +619,268 @@ fimalgoritmo
 - O bloco `outrocaso` funciona como opção padrão para tratar entradas não previstas.
 - Apenas o bloco do `caso` que coincide com o valor testado é executado.
 - Estrutura ideal para o desenvolvimento de menus, calculadoras e fluxos de controle com opções fixas.
+
+---
+
+# Alterando a Estrutura das Tabelas (ALTER TABLE)
+
+## Ideia Principal
+O comando `ALTER TABLE` é utilizado para modificar a estrutura de uma tabela já existente em um banco de dados. Ele permite adicionar, remover, renomear e reordenar colunas, alterar tipos de dados, definir restrições (*constraints*) e configurar Chaves Primárias sem a necessidade de apagar e recriar a tabela do zero.
+
+---
+
+## O que é o ALTER TABLE?
+
+Enquanto o comando `CREATE TABLE` define a estrutura inicial de uma nova tabela, o `ALTER TABLE` aplica modificações estruturais em tabelas existentes.
+
+### Analogia de Entendimento
+Imagine que uma tabela seja uma casa:
+- **`CREATE TABLE`:** Construção da casa original.
+- **`ALTER TABLE`:** Reforma da casa (adicionar cômodos, derrubar paredes ou trocar portas sem demolir a estrutura inteira).
+
+---
+
+## Estrutura Inicial de Exemplo
+
+Antes de executar qualquer alteração, é necessário selecionar o banco de dados de trabalho:
+
+```sql
+USE cadastro;
+```
+
+Tabela base utilizada para os exemplos:
+
+```sql
+CREATE TABLE pessoas (
+    id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    nascimento DATE,
+    sexo ENUM('f','m','o'),
+    peso DECIMAL(5,2),
+    altura DECIMAL(3,2),
+    nacionalidade VARCHAR(30) DEFAULT 'Brasileiro',
+    PRIMARY KEY (id)
+) DEFAULT CHARSET=utf8;
+```
+
+---
+
+## Manipulação de Colunas
+
+### 1. Adicionando uma Nova Coluna
+Por padrão, ao adicionar uma nova coluna sem especificar a posição, ela é inserida no final da tabela.
+
+```sql
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(20);
+```
+
+### 2. Reposicionando Colunas (`AFTER` e `FIRST`)
+Caso uma coluna precise ser inserida em uma posição específica:
+
+- **`AFTER <coluna>`:** Posiciona a nova coluna logo após uma coluna existente.
+- **`FIRST`:** Posiciona a nova coluna na primeira posição da tabela (como a primeira coluna).
+
+> **Observação Técnica:** No MySQL não existe a cláusula `BEFORE`. Para posicionar antes de um campo, utiliza-se `AFTER` referente ao campo anterior ou `FIRST` caso seja a primeira posição.
+
+**Exemplo de reordenação:**
+
+```sql
+-- Removendo a coluna criada na posição incorreta
+ALTER TABLE pessoas
+DROP COLUMN profissao;
+
+-- Adicionando a coluna logo após o campo 'nome'
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(20) AFTER nome;
+
+-- Adicionando uma coluna na primeira posição da tabela
+ALTER TABLE pessoas
+ADD COLUMN codigo INT FIRST;
+```
+
+### 3. Removendo Colunas
+```sql
+ALTER TABLE pessoas
+DROP COLUMN codigo;
+```
+
+> **Atenção:** A remoção de uma coluna apaga permanentemente todos os dados armazenados nela.
+
+---
+
+## Modificação e Renomeação de Colunas
+
+### 1. Alterando o Tipo e Restrições (`MODIFY COLUMN`)
+O comando `MODIFY COLUMN` altera a definição de tipo, tamanho e restrições de uma coluna existente.
+
+```sql
+ALTER TABLE pessoas
+MODIFY COLUMN profissao VARCHAR(30) NOT NULL DEFAULT '';
+```
+
+#### Tratamento de Avisos (*Truncation Warning*)
+Ao alterar um campo para `NOT NULL` em uma tabela que já possui registros com dados vazios (`NULL`), o banco de dados gera um aviso (*warning*). Para evitar inconsistências, atribui-se um valor padrão com a cláusula `DEFAULT` (por exemplo, `DEFAULT ''` para textos).
+
+### 2. Renomeando Colunas (`CHANGE COLUMN`)
+O comando `CHANGE COLUMN` permite alterar o nome de uma coluna. Ao utilizá-lo, é obrigatório redefinir o novo nome, o tipo de dado e as restrições do campo.
+
+```sql
+-- Sintaxe: CHANGE COLUMN nome_antigo novo_nome tipo_de_dado restricoes;
+ALTER TABLE pessoas
+CHANGE COLUMN profissao prof VARCHAR(30) NOT NULL DEFAULT '';
+```
+
+---
+
+## Renomeando Tabelas
+
+Para alterar o nome de uma tabela inteira:
+
+```sql
+ALTER TABLE pessoas
+RENAME TO estudantes;
+```
+
+Para verificar se a alteração foi aplicada:
+
+```sql
+DESCRIBE estudantes;
+```
+
+---
+
+## Projeto Prático: Tabela Cursos
+
+Criação de uma tabela de cursos utilizando definições avançadas e posterior alteração estrutural via `ALTER TABLE`.
+
+### 1. Criação da Tabela com Cláusulas Especiais
+```sql
+CREATE TABLE IF NOT EXISTS cursos (
+    nome VARCHAR(50) NOT NULL UNIQUE,
+    descricao TEXT,
+    carga INT UNSIGNED,
+    totalaulas INT,
+    ano YEAR DEFAULT 2026
+) DEFAULT CHARSET=utf8;
+```
+
+**Explicação dos termos utilizados:**
+- **`IF NOT EXISTS`:** Evita erros de execução caso a tabela já exista no banco.
+- **`UNIQUE`:** Garante que não existam registros duplicados no campo (ex: dois cursos com o mesmo nome).
+- **`TEXT`:** Tipo de dado voltado para textos longos.
+- **`UNSIGNED`:** Restringe o campo apenas a valores inteiros positivos (sem sinal).
+- **`YEAR`:** Tipo de dado específico para armazenamento de anos no formato de quatro dígitos.
+
+### 2. Adição da Chave Primária e AUTO_INCREMENT via ALTER TABLE
+
+```sql
+-- Step 1: Adiciona a coluna idcurso na primeira posição
+ALTER TABLE cursos
+ADD COLUMN idcurso INT FIRST;
+
+-- Step 2: Define idcurso como Chave Primária
+ALTER TABLE cursos
+ADD PRIMARY KEY (idcurso);
+
+-- Step 3: Configura o incremento automático na Chave Primária
+ALTER TABLE cursos
+MODIFY COLUMN idcurso INT NOT NULL AUTO_INCREMENT;
+```
+
+### 3. Inspeção da Estrutura
+```sql
+DESCRIBE cursos;
+```
+
+---
+
+## Conceito Técnico: Tupla
+
+No modelo relacional de Banco de Dados:
+- **Tupla:** Termo acadêmico/técnico para designar um **Registro** ou uma **Linha** da tabela.
+- **Atributo:** Termo técnico para designar uma **Coluna** ou **Campo**.
+
+Atualmente, o termo "registro" é o mais empregado no mercado de trabalho, sendo sinônimo direto de tupla.
+
+---
+
+## Tabela Resumo dos Comandos ALTER TABLE
+
+| Comando | Função Principal |
+| :--- | :--- |
+| **`ADD COLUMN`** | Adiciona uma nova coluna à tabela. |
+| **`DROP COLUMN`** | Exclui uma coluna e seus dados armazenados. |
+| **`MODIFY COLUMN`** | Altera o tipo de dado, tamanho ou restrições de uma coluna. |
+| **`CHANGE COLUMN`** | Renomeia uma coluna (requer redefinir o tipo e restrições). |
+| **`RENAME TO`** | Renomeia a tabela. |
+| **`FIRST`** | Posiciona a coluna criada no início da tabela. |
+| **`AFTER <coluna>`** | Posiciona a coluna criada imediatamente após a coluna especificada. |
+| **`ADD PRIMARY KEY`** | Define uma coluna existente como Chave Primária da tabela. |
+
+---
+
+## Roteiro Prático de Comandos (Passo a Passo)
+
+```sql
+-- 1. Seleção do Banco
+USE cadastro;
+
+-- 2. Adição simples de coluna
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(20);
+
+-- 3. Verificação
+DESCRIBE pessoas;
+
+-- 4. Remoção de coluna
+ALTER TABLE pessoas
+DROP COLUMN profissao;
+
+-- 5. Adição com posicionamento específico
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(20) AFTER nome;
+
+-- 6. Adição na primeira posição
+ALTER TABLE pessoas
+ADD COLUMN codigo INT FIRST;
+
+-- 7. Remoção da primeira coluna
+ALTER TABLE pessoas
+DROP COLUMN codigo;
+
+-- 8. Alteração de tipo e adição de valor padrão
+ALTER TABLE pessoas
+MODIFY COLUMN profissao VARCHAR(30) NOT NULL DEFAULT '';
+
+-- 9. Renomeação de coluna
+ALTER TABLE pessoas
+CHANGE COLUMN profissao prof VARCHAR(30) NOT NULL DEFAULT '';
+
+-- 10. Renomeação de tabela
+ALTER TABLE pessoas
+RENAME TO estudantes;
+```
+
+---
+
+## Boas Práticas e Recomendações
+
+1. **Inspecione a Estrutura:** Execute `DESCRIBE` ou `DESC` após modificações estruturais para validar as alterações.
+2. **Cuidado com Exclusões:** O comando `DROP COLUMN` exclui os dados da coluna permanentemente sem confirmação.
+3. **Tratamento de Dados Existentes:** Ao alterar colunas para `NOT NULL`, defina um valor padrão com `DEFAULT` para evitar falhas ou avisos (*warnings*) de dados truncados.
+4. **Sintaxe do `CHANGE COLUMN`:** Lembre-se de especificar o tipo de dado e as restrições novamente ao renomear um campo.
+5. **Preservação de Registros:** O comando `ALTER TABLE` altera apenas o esquema da tabela. Os registros existentes são preservados (exceto em remoções de colunas).
+
+---
+
+## Resumo Relâmpago
+
+- `ALTER TABLE` reforma a estrutura de uma tabela já criada.
+- `ADD COLUMN` inclui campos; `DROP COLUMN` exclui campos e seus dados.
+- `FIRST` posiciona no início; `AFTER` posiciona após uma coluna específica.
+- `MODIFY COLUMN` altera tipos e restrições sem mudar o nome do campo.
+- `CHANGE COLUMN` altera o nome do campo, exigindo a redefinição de seu tipo.
+- `RENAME TO` renomeia a tabela inteira.
+- `ADD PRIMARY KEY` estabelece a chave primária da tabela.
+- `Tupla` é o termo formal para registro/linha da tabela.
