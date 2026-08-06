@@ -706,3 +706,184 @@ Nesta expansão técnica, catalogamos os tipos primitivos numéricos e os comand
 * `se`, `senao` e `fimse` controlam as tomadas de decisão baseadas em testes lógicos.
 * Divisões aritméticas exigem variáveis de destino do tipo `real`.
 * Respeitar a sintaxe dos comandos evita travamentos do interpretador.
+
+---
+
+# Estruturas de Dados: Vetores e Matrizes
+
+## Ideia Principal
+As **Estruturas de Dados** são formas organizadas de armazenar e gerenciar informações na memória do computador. Em vez de declarar dezenas ou centenas de variáveis individuais (como `media1`, `media2`, `media3`), utiliza-se uma única variável indexada capaz de armazenar múltiplos valores do mesmo tipo.
+
+---
+
+## O que são Estruturas de Dados?
+
+São recursos essenciais da programação que visam:
+- Organizar grandes volumes de dados de forma lógica.
+- Permitir acesso rápido a informações específicas via índice.
+- Reduzir drasticamente a quantidade de variáveis declaradas.
+- Otimizar a leitura, escrita e processamento por meio de laços de repetição.
+
+As duas estruturas homogêneas fundamentais são:
+1. **Vetores (*Arrays* Unidimensionais):** possuem apenas uma dimensão (uma linha com múltiplas posições).
+2. **Matrizes (*Arrays* Bidimensionais):** possuem duas dimensões (organizadas em linhas e colunas).
+
+---
+
+## Vetores (Arrays Unidimensionais)
+
+Um **vetor** é uma variável especial capaz de armazenar uma sequência de elementos do mesmo tipo de dado.
+
+
+
+### Analogia das Gavetas
+Pense em um armário de gavetas:
+- O móvel completo chama-se **`ARMÁRIO`**.
+- Cada gaveta individual é acessada por um número identificador (índice): `ARMÁRIO[0]`, `ARMÁRIO[1]`, `ARMÁRIO[2]`.
+
+### Índices do Vetor
+No VisualG e em linguagens profissionais (C, C++, Java, Python, C#, JavaScript), a contagem das posições (**índices**) inicia em **`0`**.
+- Se um vetor tem 4 posições, seus índices serão `0`, `1`, `2` e `3`.
+- O índice indica o **deslocamento** de memória a partir da posição inicial.
+
+---
+
+## Declaração e Acesso em VisualG
+
+### Sintaxe de Declaração
+```portugol
+vet: vetor[0..2] de inteiro
+```
+- **`vet`:** Nome da variável.
+- **`vetor[0..2]`:** Define os limites dos índices (3 posições: 0, 1 e 2).
+- **`de inteiro`:** Tipo de dado armazenado em todas as posições.
+
+---
+
+## Manipulação de Vetores com Laços de Repetição
+
+Acessar cada posição manualmente torna o código inviável para vetores grandes. Por isso, a estrutura **`PARA...FAÇA`** é a forma padrão para iterar e manipular vetores automaticamente.
+
+### 1. Leitura e Exibição Sequencial
+```portugol
+algoritmo "Colaboradores"
+var
+   nome: vetor[0..4] de caractere
+   i: inteiro
+
+inicio
+   // Leitura dos nomes
+   para i de 0 ate 4 faca
+      escreva("Digite o nome do colaborador: ")
+      leia(nome[i])
+   fimpara
+
+   escreval("")
+
+   // Exibição dos nomes
+   para i de 0 ate 4 faca
+      escreval("O nome dos nossos novos colaboradores é: ", nome[i])
+   fimpara
+fimalgoritmo
+```
+
+---
+
+### 2. Uso de Acumuladores em Vetores (Média da Turma)
+Um **acumulador** é uma variável utilizada para somar valores iterativamente ao longo das repetições (exemplo: `soma <- soma + md[i]`).
+
+```portugol
+algoritmo "MediaDaTurma"
+var
+   md: vetor[0..7] de real
+   soma, media: real
+   i: inteiro
+
+inicio
+   escreval("Digite a média da turma:")
+   escreval("")
+
+   soma <- 0
+   para i de 0 ate 7 faca
+      leia(md[i])
+      soma <- soma + md[i] // Acumula a nota lida
+   fimpara
+
+   media <- soma / 8
+   
+   escreval("")
+   escreval("A média da turma é de: ", media)
+fimalgoritmo
+```
+
+---
+
+### 3. Leitura, Processamento e Exibição Independente
+É comum utilizar múltiplos laços `PARA` sobre o mesmo vetor: um para leitura/cálculo e outros para exibição dos dados.
+
+```portugol
+algoritmo "Soma"
+var
+   numero: vetor[0..4] de real
+   i: inteiro
+   soma: real
+
+inicio
+   soma <- 0
+   para i de 0 ate 4 faca
+      escreva("Digite o número ", i, ": ")
+      leia(numero[i])
+      soma <- soma + numero[i]
+   fimpara
+
+   escreval("")
+   escreval("Números digitados:")
+   para i de 0 ate 4 faca
+      escreval(numero[i])
+   fimpara
+
+   escreval("")
+   escreval("Soma dos números = ", soma)
+fimalgoritmo
+```
+
+---
+
+## Introdução às Matrizes (Arrays Bidimensionais)
+
+Enquanto o vetor possui uma dimensão (linha contínua), a **matriz** trabalha em duas dimensões: **linhas** e **colunas**.
+
+
+
+### Representação Visual (3x3)
+```text
+          Coluna 0   Coluna 1   Coluna 2
+Linha 0    [ 0,0 ]    [ 0,1 ]    [ 0,2 ]
+Linha 1    [ 1,0 ]    [ 1,1 ]    [ 1,2 ]
+Linha 2    [ 2,0 ]    [ 2,1 ]    [ 2,2 ]
+```
+
+- **Acesso:** `matriz[linha][coluna]` (Exemplo: `matriz[2][1]` indica a linha 2, coluna 1).
+- **Aplicações:** Tabelas, planilhas, mapas de jogos, matrizes matemáticas, processamento de imagens e telas.
+
+---
+
+## Comparativo: Vetor vs. Matriz
+
+| Característica | Vetor | Matriz |
+| :--- | :--- | :--- |
+| **Dimensões** | 1 Dimensão (Unidimensional) | 2 Dimensões (Bidimensional) |
+| **Estrutura** | Lista sequencial | Tabela (Linhas e Colunas) |
+| **Acesso por Índice** | `vetor[i]` | `matriz[i][j]` |
+| **Navegação Padrão** | 1 laço `PARA` | 2 laços `PARA` aninhados |
+
+---
+
+## Resumo Relâmpago
+
+- **Estruturas de Dados:** Organizam múltiplos valores na memória sob um único nome.
+- **Vetores:** Armazenam elementos em uma única dimensão indexada.
+- **Indexação:** Começa em `0` (ex: de `0` até `N-1`).
+- **Automação:** O laço `PARA...FAÇA` é a principal ferramenta para percorrer vetores.
+- **Acumuladores:** Variáveis que somam ou acumulam valores a cada iteração (`soma <- soma + vet[i]`).
+- **Matrizes:** Expandem os vetores para duas dimensões (linhas e colunas).
