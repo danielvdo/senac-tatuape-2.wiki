@@ -887,3 +887,350 @@ Linha 2    [ 2,0 ]    [ 2,1 ]    [ 2,2 ]
 - **Automação:** O laço `PARA...FAÇA` é a principal ferramenta para percorrer vetores.
 - **Acumuladores:** Variáveis que somam ou acumulam valores a cada iteração (`soma <- soma + vet[i]`).
 - **Matrizes:** Expandem os vetores para duas dimensões (linhas e colunas).
+
+---
+
+# Estruturas de Dados e Exercícios Práticos
+
+## PARTE 1: Estruturas de Dados (Vetores e Matrizes)
+
+### Ideia Principal
+As **Estruturas de Dados** são formas organizadas de armazenar e gerenciar informações na memória do computador. Em vez de declarar diversas variáveis individuais (como `media1`, `media2`, `media3`), utiliza-se uma única variável indexada capaz de armazenar múltiplos valores do mesmo tipo.
+
+### O que são Estruturas de Dados?
+São recursos essenciais da programação que visam:
+* **Organizar dados** de forma padronizada na memória.
+* **Acessar informações rapidamente** através de índices.
+* **Reduzir a quantidade de variáveis** no código.
+* **Simplificar algoritmos** ao integrá-los com laços de repetição.
+
+As duas estruturas homogêneas fundamentais são:
+1. **Vetores (*Arrays* Unidimensionais):** possuem apenas uma dimensão (uma fileira de posições).
+2. **Matrizes (*Arrays* Bidimensionais):** possuem duas dimensões (organizadas em linhas e colunas).
+
+---
+
+### Vetores (Arrays Unidimensionais)
+
+Um **vetor** é uma variável especial capaz de armazenar uma sequência de elementos do mesmo tipo sob um único nome.
+
+
+
+#### Analogia do Armário
+* O armário inteiro possui um único nome: **`ARMÁRIO`**.
+* Cada gaveta possui um número identificador chamado **índice**: `ARMÁRIO[0]`, `ARMÁRIO[1]`, `ARMÁRIO[2]`, `ARMÁRIO[3]`.
+* Cada gaveta guarda uma informação individual.
+
+#### Índices do Vetor
+No VisualG e na maioria das linguagens de programação (C, C++, Java, Python, C#, JavaScript), a contagem das posições (**índices**) começa em **`0`**.
+* Um vetor de 4 posições possui os índices: `0`, `1`, `2` e `3`.
+* O índice representa o **deslocamento** de memória a partir da posição inicial.
+
+#### Declaração em VisualG
+```portugol
+vet: vetor[0..2] de inteiro
+```
+* **`vet`:** Nome da variável.
+* **`vetor[0..2]`:** Alcance dos índices (3 posições: `vet[0]`, `vet[1]`, `vet[2]`).
+* **`de inteiro`:** Tipo de dado armazenado em todas as posições.
+
+---
+
+### Exemplos Práticos com Vetores
+
+#### 1. Leitura e Exibição Sequencial com `PARA`
+```portugol
+algoritmo "Colaboradores"
+var
+   nome: vetor[0..4] de caractere
+   i: inteiro
+
+inicio
+   // Cadastro dos colaboradores
+   para i de 0 ate 4 faca
+      escreva("Digite o nome do colaborador: ")
+      leia(nome[i])
+   fimpara
+
+   escreval("")
+
+   // Exibição dos nomes cadastrados
+   para i de 0 ate 4 faca
+      escreval("O nome dos nossos novos colaboradores é: ", nome[i])
+   fimpara
+fimalgoritmo
+```
+
+#### 2. Média da Turma e Uso de Acumuladores
+Um **acumulador** é uma variável que soma valores iterativamente ao longo de um laço (`soma <- soma + md[i]`).
+
+```portugol
+algoritmo "Media da Turma"
+var
+   md: vetor[0..7] de real
+   soma, media: real
+   i: inteiro
+
+inicio
+   escreval("Digite a média da turma:")
+   escreval("")
+
+   soma <- 0
+   para i de 0 ate 7 faca
+      leia(md[i])
+      soma <- soma + md[i] // Acumula a nota lida
+   fimpara
+
+   media <- soma / 8
+   escreval("")
+   escreval("A média da turma é de: ", media)
+fimalgoritmo
+```
+
+#### 3. Soma de Elementos e Múltiplos Passos
+```portugol
+algoritmo "Soma"
+var
+   numero: vetor[0..4] de real
+   i: inteiro
+   soma: real
+
+inicio
+   soma <- 0
+   // Primeiro laço: Leitura e cálculo da soma
+   para i de 0 ate 4 faca
+      escreva("Digite o número ", i, ": ")
+      leia(numero[i])
+      soma <- soma + numero[i]
+   fimpara
+
+   escreval("")
+   escreval("Números digitados:")
+   
+   // Segundo laço: Exibição dos valores armazenados
+   para i de 0 ate 4 faca
+      escreval(numero[i])
+   fimpara
+
+   escreval("")
+   escreval("Soma dos números = ", soma)
+fimalgoritmo
+```
+
+---
+
+### Introdução às Matrizes (Arrays Bidimensionais)
+
+A **matriz** expande o conceito do vetor para **duas dimensões**: **linhas** e **colunas** (semelhante a uma planilha).
+
+
+
+#### Representação Visual (Matriz 3x3)
+```text
+          Coluna 0   Coluna 1   Coluna 2
+Linha 0    [ 0,0 ]    [ 0,1 ]    [ 0,2 ]
+Linha 1    [ 1,0 ]    [ 1,1 ]    [ 1,2 ]
+Linha 2    [ 2,0 ]    [ 2,1 ]    [ 2,2 ]
+```
+
+* **Acesso:** `matriz[linha][coluna]` (Exemplo: `matriz[2][1]` acessa a linha 2, coluna 1).
+* **Aplicações:** Tabelas, mapas de jogos, calendários, planilhas e processamento de imagens.
+
+---
+
+### Tabela Comparativa: Vetor vs. Matriz
+
+| Característica | Vetor | Matriz |
+| :--- | :--- | :--- |
+| **Dimensões** | 1 Dimensão (Unidimensional) | 2 Dimensões (Bidimensional) |
+| **Estrutura** | Fila / Lista contínua | Tabela (Linhas x Colunas) |
+| **Acesso por Índice** | `vetor[i]` | `matriz[linha][coluna]` |
+| **Iteração Padrão** | 1 laço `PARA` | 2 laços `PARA` aninhados |
+
+---
+
+---
+
+## PARTE 2: Exercícios Práticos Integrados
+
+Esta seção consolida o uso de variáveis, operadores aritméticos, condicionais (`SE...SENÃO`), laços (`PARA`) e vetores.
+
+---
+
+### 1. Equação do 2º Grau (Fórmula de Bhaskara)
+
+Dada a equação quadrática na forma geral:
+$$ax^2 + bx + c = 0 \quad (a \neq 0)$$
+
+O valor de Delta ($\Delta$) determina a existência de raízes reais:
+$$\Delta = b^2 - 4ac$$
+
+* **$\Delta < 0$:** Não existem raízes reais.
+* **$\Delta = 0$:** Existe apenas uma raiz real ($x_1 = \frac{-b}{2a}$).
+* **$\Delta > 0$:** Existem duas raízes reais distintas ($x_1 = \frac{-b + \sqrt{\Delta}}{2a}$ e $x_2 = \frac{-b - \sqrt{\Delta}}{2a}$).
+
+```portugol
+algoritmo "Equacao do 2 Grau"
+var
+   a, b, c, delta, x1, x2: real
+
+inicio
+   escreval("Algoritmo para Calcular a Equação do 2º Grau")
+   escreval("ax² + bx + c = 0")
+   escreval("")
+   
+   escreval("Digite o valor de a:")
+   leia(a)
+   escreval("Digite o valor de b:")
+   leia(b)
+   escreval("Digite o valor de c:")
+   leia(c)
+
+   // Validação do coeficiente 'a'
+   se (a = 0) entao
+      escreval("O valor de 'a' não pode ser zero.")
+   senao
+      delta <- (b * b) - (4 * a * c)
+
+      se (delta < 0) entao
+         escreval("Delta = ", delta:0:2)
+         escreval("Não existem raízes reais.")
+      senao
+         se (delta = 0) entao
+            x1 <- (-b) / (2 * a)
+            escreval("Delta = 0")
+            escreval("Raiz única: ", x1:0:2)
+         senao
+            x1 <- (-b + raizq(delta)) / (2 * a)
+            x2 <- (-b - raizq(delta)) / (2 * a)
+            escreval("Delta = ", delta:0:2)
+            escreval("x1 = ", x1:0:2)
+            escreval("x2 = ", x2:0:2)
+         fimse
+      fimse
+   fimse
+fimalgoritmo
+```
+
+---
+
+### 2. Verificar Par ou Ímpar (Operador Módulo `%` / `mod`)
+
+Um número inteiro é **par** se o resto da sua divisão por 2 for igual a zero ($numero \bmod 2 = 0$).
+
+```portugol
+algoritmo "Par ou Impar"
+var
+   numero: inteiro
+
+inicio
+   escreval("Digite um número:")
+   leia(numero)
+
+   se (numero % 2 = 0) entao
+      escreval("O número ", numero, " é PAR")
+   senao
+      escreval("O número ", numero, " é ÍMPAR")
+   fimse
+fimalgoritmo
+```
+
+---
+
+### 3. Encontrar Maior e Menor Valor de um Vetor
+
+Técnica de busca de valores extremos em uma estrutura de dados:
+1. Armazenam-se os dados no vetor.
+2. Inicializam-se as variáveis `maior` e `menor` com o primeiro elemento (`valores[1]`).
+3. Percorre-se o vetor comparando cada posição e atualizando os valores extremos e seus índices.
+
+```portugol
+algoritmo "Maior e Menor"
+var
+   valores: vetor[1..10] de inteiro
+   i, maior, menor, posMaior, posMenor: inteiro
+
+inicio
+   // Leitura dos valores
+   para i de 1 ate 10 faca
+      escreval("Digite o ", i, "º número")
+      leia(valores[i])
+   fimpara
+
+   // Inicialização com o primeiro elemento
+   maior <- valores[1]
+   menor <- valores[1]
+   posMaior <- 1
+   posMenor <- 1
+
+   // Busca pelos extremos
+   para i de 1 ate 10 faca
+      se (valores[i] > maior) entao
+         maior <- valores[i]
+         posMaior <- i
+      fimse
+
+      se (valores[i] < menor) entao
+         menor <- valores[i]
+         posMenor <- i
+      fimse
+   fimpara
+
+   // Exibição dos resultados
+   escreval("Elementos do vetor:")
+   para i de 1 ate 10 faca
+      escreval(valores[i])
+   fimpara
+
+   escreval("")
+   escreval("Maior valor: ", maior, " na posição ", posMaior)
+   escreval("Menor valor: ", menor, " na posição ", posMenor)
+fimalgoritmo
+```
+
+---
+
+### 4. Cálculo do Fatorial ($n!$)
+
+O fatorial de um número inteiro não negativo $n$ é o produto de todos os inteiros positivos menores ou iguais a $n$:
+$$n! = n \times (n-1) \times (n-2) \times \dots \times 1$$
+
+> **Notas Importantes:**
+> * $0! = 1$ (definido matematicamente).
+> * Não existe fatorial de números negativos no conjunto dos inteiros.
+> * A variável acumuladora de multiplicação deve iniciar em **1** (elemento neutro).
+
+```portugol
+algoritmo "Fatorial"
+var
+   num, i, fatorial: inteiro
+
+inicio
+   escreval("Digite um número inteiro positivo:")
+   leia(num)
+
+   // Validação de entrada
+   se (num < 0) entao
+      escreval("Erro: não existe fatorial de número negativo.")
+   senao
+      fatorial <- 1 // Elemento neutro da multiplicação
+
+      para i de 1 ate num faca
+         fatorial <- fatorial * i
+      fimpara
+
+      escreval("O fatorial de ", num, " é: ", fatorial)
+   fimse
+fimalgoritmo
+```
+
+---
+
+## Resumo Relâmpago
+
+- **Vetores e Matrizes:** Agrupam múltiplos dados do mesmo tipo em uma única variável indexada.
+- **Indexação Zero (`0`):** Padrão de contagem de posições na maioria das linguagens.
+- **`PARA...FAÇA`:** Estrutura ideal para iterar sobre vetores e matrizes.
+- **Operador Módulo (`%` ou `mod`):** Retorna o resto da divisão inteira; essencial para checar paridade (`% 2 = 0`).
+- **Validação de Dados:** Importante para evitar erros de execução (ex: $a = 0$ na equação do 2º grau ou $num < 0$ no fatorial).
+- **Busca de Extremos:** Inicializar variáveis `maior`/`menor` com o primeiro elemento do vetor evita falhas de comparação.
