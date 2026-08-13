@@ -1041,3 +1041,217 @@ fimalgoritmo
 - **`ENQUANTO`:** Testa a condição no início; exige atualização manual do contador.
 - **`REPITA`:** Testa a condição no final; garante ao menos 1 execução do bloco.
 - **Prevenção de Erros:** Sempre garanta que a variável de controle chegue ao critério de parada para evitar laços infinitos.
+
+---
+
+# Manipulação de Dados em SQL: UPDATE, DELETE, TRUNCATE e Backup
+
+## Ideia Principal
+Esta aula abrange a manipulação direta de registros dentro de tabelas e a gestão de segurança do banco de dados no MySQL:
+* **UPDATE:** Altera dados existentes em um ou mais registros.
+* **DELETE:** Exclui registros específicos ou todos os registros de uma tabela.
+* **TRUNCATE TABLE:** Apaga todos os registros rapidamente, mantendo a estrutura da tabela intacta.
+* **DROP:** Remove permanentemente a tabela ou o banco de dados inteiro.
+* **Backup/Export e Import:** Cria cópias de segurança (dump) e permite a restauração completa dos dados e da estrutura via MySQL Workbench.
+
+---
+
+## 1. Comando UPDATE: Alterando Dados
+
+O comando `UPDATE` é utilizado para atualizar dados que já foram gravados na tabela.
+
+### Sintaxe Básica
+```sql
+UPDATE nome_da_tabela
+SET coluna1 = novo_valor1, coluna2 = novo_valor2
+WHERE condicao;
+```
+
+### Exemplo: Corrigindo Erro de Digitação
+```sql
+UPDATE cursos
+SET nome = 'Algoritmos'
+WHERE idcurso = 1;
+```
+
+### Alterando Múltiplas Colunas Simultaneamente
+```sql
+UPDATE cursos
+SET nome = 'Algoritmos',
+    carga = 24,
+    totalaulas = 6
+WHERE idcurso = 1;
+```
+
+> **ATENCAO AO WHERE:** Executar um `UPDATE` sem a cláusula `WHERE` aplicará as alterações a **TODOS** os registros da tabela. Para garantir alterações individuais precisas, utilize a **Chave Primária (PRIMARY KEY)** na condição.
+
+---
+
+## 2. Safe Update Mode (Modo de Atualização Segura)
+
+O MySQL Workbench possui a proteção **Safe Updates** para impedir comandos acidentais de `UPDATE` ou `DELETE` sem restrições.
+
+* **Desativação (quando extremamente necessário):**
+  `Edit` -> `Preferences` -> `SQL Editor` -> Desmarcar `Safe Updates (reject UPDATEs and DELETEs with no restrictions)`. *Requer reconexão ao servidor.*
+* **Boas Práticas:** Mantenha a opção **ativada** para evitar perda de dados em ambientes produtivos.
+
+### Edição Direta via Interface Gráfica
+1. Execute a consulta: `SELECT * FROM cursos;`.
+2. Edite os valores diretamente na grade de resultados.
+3. Clique em **Apply** no canto inferior.
+4. Confirme o SQL gerado clicando novamente em **Apply**.
+
+---
+
+## 3. Comando DELETE: Excluindo Registros
+
+O comando `DELETE` remove linhas específicas (ou todas), mas **preserva a estrutura** da tabela (colunas, tipos e restrições).
+
+### Removendo Registro Específico
+```sql
+DELETE FROM cursos
+WHERE idcurso = 1;
+```
+
+### Removendo Todos os Registros
+```sql
+DELETE FROM cursos;
+```
+*(A tabela continua existindo no banco de dados, porém sem nenhuma linha).*
+
+---
+
+## 4. Comparativo: DELETE vs TRUNCATE vs DROP
+
+| Comando | Ação no Banco | O que resta do objeto? | Desempenho |
+| :--- | :--- | :--- | :--- |
+| **DELETE** | Remove linhas específicas (com `WHERE`) ou todas. | Tabela e estrutura completas | Mais lento |
+| **TRUNCATE TABLE** | Esvazia a tabela e reseta o contador `AUTO_INCREMENT`. | Tabela e estrutura vazias | Muito rápido |
+| **DROP TABLE** | Exclui a tabela e suas definições do sistema. | Nada | Imediato |
+| **DROP DATABASE** | Exclui o banco de dados inteiro e todas as tabelas. | Nada | Imediato |
+
+### Analogia do Caderno
+* **DELETE:** Você apaga linhas específicas com uma borracha.
+* **TRUNCATE:** Você apaga todo o conteúdo das páginas, mas guarda o caderno limpo.
+* **DROP:** Você descarta o caderno inteiro no lixo.
+
+---
+
+## 5. Recriação do Banco de Dados e Tabelas
+
+```sql
+-- Criando o Banco de Dados
+CREATE DATABASE cadastro
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+
+USE cadastro;
+
+-- Tabela Estudantes
+CREATE TABLE estudantes (
+    id INT AUTO_INCREMENT PRIMARY KEY FIRST,
+    nome VARCHAR(50) NOT NULL,
+    profissao VARCHAR(50) AFTER nome,
+    nascimento DATE,
+    sexo ENUM('f','m','o'),
+    peso DECIMAL(5,2),
+    altura DECIMAL(3,2),
+    nacionalidade VARCHAR(30) DEFAULT 'Brasileiro'
+) DEFAULT CHARSET=utf8;
+
+-- Tabela Cursos
+CREATE TABLE IF NOT EXISTS cursos (
+    idcurso INT AUTO_INCREMENT PRIMARY KEY FIRST,
+    nome VARCHAR(50) NOT NULL UNIQUE,
+    descricao TEXT,
+    carga INT UNSIGNED,
+    totalaulas INT,
+    ano YEAR DEFAULT 2026
+) DEFAULT CHARSET=utf8;
+```
+
+---
+
+## 6. Inserção de Dados (INSERT INTO)
+
+O MySQL gerencia a numeração da Chave Primária automaticamente devido ao parâmetro `AUTO_INCREMENT`.
+
+```sql
+-- Inserindo Cursos
+INSERT INTO cursos (nome, descricao, carga, totalaulas, ano) VALUES
+('Algoritmos', 'Lógica de programação para desenvolvimento de algoritmos e soluções computacionais.', 40, 10, 2026),
+('Excel Essencial', 'Criação de planilhas, gráficos, fórmulas, funções e armazenamento em nuvem.', 40, 10, 2027),
+('Excel Avançado I', 'Funções avançadas para cálculos, relatórios, gráficos e banco de dados.', 24, 6, 2028),
+('Excel Avançado II', 'Recursos avançados do Excel para automação e análise de dados.', 24, 6, 2025),
+('Formação Excel do Básico ao Avançado', 'Curso completo de Excel 365 do nível básico ao avançado.', 72, 18, 2026),
+('Desenvolvedor Web Front-end I', 'Desenvolvimento de sites responsivos utilizando HTML e CSS.', 60, 15, 2027),
+('Desenvolvedor Web Front-end II JavaScript', 'Desenvolvimento de interatividade em páginas web utilizando JavaScript.', 40, 12, 2028),
+('PHP com MySQL', 'Desenvolvimento de sistemas web utilizando PHP e banco de dados MySQL.', 40, 12, 2025),
+('Lógica de Programação com PHP', 'Desenvolvimento de algoritmos utilizando a linguagem PHP.', 40, 12, 2026);
+
+-- Inserindo Estudantes
+INSERT INTO estudantes (nome, profissao, nascimento, sexo, peso, altura, nacionalidade) VALUES
+('Ana Beatriz Almeida Souza', 'Enfermeira', '1998-03-15', 'f', 58, 1.65, 'Brasileira'),
+('Carlos Eduardo Pereira Lima', 'Engenheiro', '1995-07-22', 'm', 82, 1.78, 'Português'),
+('Mariana Oliveira Santos', 'Professora', '2001-11-09', 'f', 64, 1.70, 'Brasileira'),
+('João Victor Rodrigues Costa', 'Analista de Sistemas', '1997-01-30', 'm', 85, 1.80, 'Angolano'),
+('Fernanda Martins Ribeiro', 'Enfermeira', '1999-05-18', 'f', 55, 1.62, 'Brasileira'),
+('Lucas Henrique Alves Rocha', 'Advogado', '1996-12-03', 'm', 76, 1.75, 'Argentino'),
+('Juliana Ferreira Gomes', 'Médica', '2000-08-27', 'f', 60, 1.68, 'Brasileira'),
+('Pedro Henrique Barbosa Silva', 'Contador', '1994-04-14', 'm', 88, 1.82, 'Chileno'),
+('Camila Dias Carvalho', 'Designer', '2002-09-06', 'f', 52, 1.60, 'Colombiana'),
+('Rafael Moreira Araújo', 'Administrador', '1993-02-25', 'm', 79, 1.77, 'Brasileiro');
+```
+
+### Comandos de Verificação
+* **Estrutura Técnica:** `DESC estudantes;` e `DESC cursos;`
+* **Visualização de Registros:** `SELECT * FROM estudantes;` e `SELECT * FROM cursos;`
+
+---
+
+## 7. Procedimentos de Backup e Restauração
+
+### Exportação (Data Export)
+1. Acesse: **Server -> Data Export**.
+2. Selecione o banco de dados (`cadastro`).
+3. Marque a opção **Dump Structure and Data** *(exporta a estrutura DDL e os dados DML)*.
+4. Escolha **Export to Self-Contained File** *(gera um único arquivo SQL)*.
+5. Habilite a opção **Include Create Schema**.
+6. Clique em **Start Export**.
+
+```text
+  [Banco Original] ---> Data Export ---> [Arquivo .SQL de Backup]
+```
+
+### Importação (Data Import)
+1. Acesse: **Server -> Data Import**.
+2. Marque **Import from Self-Contained File**.
+3. Selecione o arquivo `.sql` gerado anteriormente.
+4. Clique em **Start Import**.
+
+```text
+  [Arquivo .SQL de Backup] ---> Data Import ---> [Banco Restaurado]
+```
+
+---
+
+## Resumo dos Comandos
+
+| Comando | Tipo | Descrição |
+| :--- | :--- | :--- |
+| **INSERT INTO** | DML | Adiciona novos registros à tabela. |
+| **UPDATE** | DML | Altera os valores de registros existentes. |
+| **DELETE** | DML | Remove registros específicos ou totais. |
+| **TRUNCATE TABLE** | DDL | Zera todos os dados e reseta auto incrementos rapidamente. |
+| **DROP TABLE / DATABASE** | DDL | Elimina a tabela ou o banco de dados por completo. |
+| **SELECT** | DQL | Realiza consultas nos dados armazenados. |
+| **DESC / DESCRIBE** | DDL | Exibe detalhes estruturais das colunas da tabela. |
+
+---
+
+## Resumo Relâmpago
+
+- **Validação de WHERE:** Nunca execute `UPDATE` ou `DELETE` sem validar o `WHERE` via `PRIMARY KEY`.
+- **Proteção do Workbench:** O modo Safe Updates protege contra alterações e expropriações massivas acidentais.
+- **Ciclo de Segurança:** Realizar um `Data Export` frequente garante que comandos destrutivos como `DROP DATABASE` possam ser revertidos via `Data Import`.
+- **Tipos de Dump:** A opção `Dump Structure and Data` em um `Self-Contained File` condensa a criação de tabelas e a inserção de registros em um único arquivo `.sql`.
