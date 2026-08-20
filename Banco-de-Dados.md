@@ -1255,3 +1255,100 @@ INSERT INTO estudantes (nome, profissao, nascimento, sexo, peso, altura, naciona
 - **Proteção do Workbench:** O modo Safe Updates protege contra alterações e expropriações massivas acidentais.
 - **Ciclo de Segurança:** Realizar um `Data Export` frequente garante que comandos destrutivos como `DROP DATABASE` possam ser revertidos via `Data Import`.
 - **Tipos de Dump:** A opção `Dump Structure and Data` em um `Self-Contained File` condensa a criação de tabelas e a inserção de registros em um único arquivo `.sql`.
+
+---
+
+# Filtrando e Ordenando Registros em SQL
+
+## Ideia Principal
+Uma **Query** é uma consulta realizada no banco de dados para recuperar informações específicas. Além de selecionar a tabela de origem, é possível ordenar resultados, selecionar colunas específicas, aplicar filtros com condições, trabalhar com intervalos e buscar padrões de texto.
+
+---
+
+## 1. Ordenação e Seleção de Colunas
+
+* **`ORDER BY`:** Organiza o resultado da consulta.
+  * `ASC`: Ordem crescente (padrão se omitido).
+  * `DESC`: Ordem decrescente.
+* **Seleção de Colunas:** Em vez de `SELECT *` (que traz todas as colunas), especifique os campos desejados separados por vírgula (`SELECT nome, carga`).
+
+```sql
+-- Seleciona apenas nome e carga, ordenando o resultado por nome em ordem alfabética
+SELECT nome, carga 
+FROM cursos 
+ORDER BY nome ASC;
+```
+
+---
+
+## 2. Filtragem de Registros com `WHERE`
+
+O comando `WHERE` aplica condições para retornar apenas os registros que satisfazem os critérios estipulados.
+
+### Operadores de Comparação
+* **Igual:** `=`
+* **Diferente:** `<>`
+* **Relacionais:** `>`, `<`, `>=`, `<=`
+
+### Operadores de Intervalo e Listas
+* **`BETWEEN`:** Filtra dentro de um intervalo inclusivo (ex: `BETWEEN 20 AND 30` inclui de 20 até 30).
+* **`IN`:** Filtra por uma lista de valores específicos (ex: `IN (16, 24)` traz registros com valor 16 ou 24).
+
+### Operadores Lógicos
+* **`AND`:** Requer que **todas** as condições sejam verdadeiras.
+* **`OR`:** Requer que **pelo menos uma** condição seja verdadeira.
+
+```sql
+-- Busca cursos do ano 2028 com carga maior que 24
+SELECT nome, carga 
+FROM cursos 
+WHERE ano = 2028 AND carga > 24 
+ORDER BY nome;
+```
+
+---
+
+## 3. Busca de Padrões com `LIKE` e Curingas
+
+O operador `LIKE` permite pesquisar padrões em campos de texto utilizando caracteres curinga (*wildcards*):
+
+* **`%` (Porcentagem):** Representa **zero ou mais** caracteres.
+* **`_` (Sublinhado):** Representa **exatamente um** caractere.
+* **`NOT LIKE`:** Inverte a condição, excluindo os registros que correspondem ao padrão.
+
+### Exemplos de Padrões `LIKE`
+
+| Padrão | Significado |
+| :--- | :--- |
+| `LIKE 'E%'` | Começa com "E". |
+| `LIKE '%E'` | Termina com "E". |
+| `LIKE '%E%'` | Contém "E" em qualquer posição. |
+| `LIKE 'E%L%'` | Começa com "E" e possui um "L" em algum lugar depois. |
+| `LIKE 'C%_'` | Começa com "C" e possui pelo menos um caractere após o conteúdo. |
+| `LIKE 'P__T%'` | Começa com "P", possui exatamente dois caracteres intermediários e depois "T". |
+| `LIKE '%silva%'` | Contém "silva" em qualquer posição do texto. |
+
+---
+
+## 4. Estrutura Padrão de uma Consulta SQL
+
+A ordem de escrita dos comandos principais em uma query deve seguir a sequência:
+
+```sql
+SELECT colunas_desejadas
+FROM tabela_origem
+WHERE condicoes_de_filtro
+ORDER BY coluna_de_ordenacao;
+```
+
+*Sintaxe prática:* Textos devem ser declarados entre aspas simples (`'Algoritmos'`), enquanto números são declarados diretamente (`2028`).
+
+---
+
+## Resumo Relâmpago
+
+- **`SELECT / FROM`:** Define o que mostrar e de qual tabela buscar.
+- **`WHERE`:** Aplica filtros lógicos e de comparação aos registros.
+- **`ORDER BY`:** Define a ordenação dos dados exibidos (`ASC` ou `DESC`).
+- **`BETWEEN / IN`:** Simplificam a busca por intervalos e por listas de valores.
+- **`LIKE` + `% / _`:** Permite busca textual avançada por padrões flexíveis (`%` para vários caracteres, `_` para um único caractere).
