@@ -1234,3 +1234,126 @@ fimalgoritmo
 - **Operador Módulo (`%` ou `mod`):** Retorna o resto da divisão inteira; essencial para checar paridade (`% 2 = 0`).
 - **Validação de Dados:** Importante para evitar erros de execução (ex: $a = 0$ na equação do 2º grau ou $num < 0$ no fatorial).
 - **Busca de Extremos:** Inicializar variáveis `maior`/`menor` com o primeiro elemento do vetor evita falhas de comparação.
+
+---
+
+# Matrizes em Lógica de Programação
+
+## Ideia Principal
+Uma matriz é uma estrutura de dados bidimensional (2D) organizada em linhas e colunas. Enquanto vetores possuem apenas 1 dimensão e utilizam 1 índice (`vetor[posicao]`), matrizes exigem 2 índices para localização: `matriz[linha, coluna]`.
+
+---
+
+## 1. Conceito e Declaração no VisualG
+
+* **O que é:** Estrutura capaz de armazenar múltiplos valores tabulados.
+* **Declaração:** `nome: vetor[1..3, 1..3] de tipo`
+* **Capacidade:** O tamanho é o produto de linhas por colunas. Um intervalo `1..3, 1..3` representa 3 linhas por 3 colunas, totalizando $3 \times 3 = 9$ posições.
+* **Acesso aos Dados:** Exige especificar `matriz[i, j]`, onde `i` é a linha e `j` é a coluna.
+
+---
+
+## 2. Percorrendo uma Matriz (Laços Aninhados)
+
+A varredura completa da matriz é feita com dois laços de repetição `para` encadeados.
+
+* **Laço Externo (`i`):** Gerencia as linhas.
+* **Laço Interno (`j`):** Gerencia as colunas de cada linha.
+
+```pascal
+para i de 1 ate 3 faca
+    para j de 1 ate 3 faca
+        // Operação no elemento [i, j]
+    fimpara
+fimpara
+```
+
+---
+
+## 3. Algoritmos Práticos
+
+### Preenchimento e Exibição
+```pascal
+algoritmo "Matriz"
+var
+   nome: vetor[1..3, 1..3] de caractere
+   i, j: inteiro
+inicio
+   // Entrada de Dados
+   para i de 1 ate 3 faca
+       para j de 1 ate 3 faca
+           escreval("Digite o dado para [", i, ",", j, "]: ")
+           leia(nome[i,j])
+       fimpara
+   fimpara
+
+   // Exibição Formatada
+   para i de 1 ate 3 faca
+       para j de 1 ate 3 faca
+           escreva(nome[i,j], " ")
+       fimpara
+       escreval() // Quebra de linha ao fim de cada linha da matriz
+   fimpara
+fimalgoritmo
+```
+
+### Soma de Elementos (Acumulador)
+```pascal
+algoritmo "SomaMatriz"
+var
+   valor: vetor[1..3, 1..3] de inteiro
+   i, j, soma: inteiro
+inicio
+   soma <- 0
+   para i de 1 ate 3 faca
+       para j de 1 ate 3 faca
+           escreval("Digite o valor [", i, ",", j, "]: ")
+           leia(valor[i,j])
+           soma <- soma + valor[i,j]
+       fimpara
+   fimpara
+   escreval("Soma dos valores = ", soma)
+fimalgoritmo
+```
+
+### Processamento (Multiplicação por 2)
+```pascal
+algoritmo "MultiplicaMatriz"
+var
+   valor: vetor[1..3, 1..3] de inteiro
+   i, j: inteiro
+inicio
+   // Leitura
+   para i de 1 ate 3 faca
+       para j de 1 ate 3 faca
+           leia(valor[i,j])
+       fimpara
+   fimpara
+
+   // Processamento
+   para i de 1 ate 3 faca
+       para j de 1 ate 3 faca
+           valor[i,j] <- valor[i,j] * 2
+       fimpara
+   fimpara
+fimalgoritmo
+```
+
+---
+
+## 4. Comparativo: Vetor vs. Matriz
+
+| Estrutura | Dimensões | Formato de Acesso | Casos de Uso Recomendados |
+| :--- | :--- | :--- | :--- |
+| **Variável Simples** | 0D | `variavel` | Valor único (ex: idade, peso). |
+| **Vetor** | 1D | `vetor[i]` | Listas sequenciais (ex: lista de nomes, preços). |
+| **Matriz** | 2D | `matriz[i,j]` | Tabelas, tabuleiros de jogos, planilhas e mapas de células. |
+
+---
+
+## Resumo Relâmpago
+
+- **Estrutura 2D:** Dados organizados estritamente em linhas e colunas.
+- **Índice Duplo:** Acesso feito sempre por `matriz[linha, coluna]`.
+- **Navegação Aninhada:** O laço externo percorre linhas e o laço interno percorre colunas.
+- **Escolha Estrutural:** Vetores tratam sequências simples (1D); matrizes tratam dados tabulares (2D).
