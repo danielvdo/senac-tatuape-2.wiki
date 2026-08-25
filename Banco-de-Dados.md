@@ -1352,3 +1352,170 @@ ORDER BY coluna_de_ordenacao;
 - **`ORDER BY`:** Define a ordenação dos dados exibidos (`ASC` ou `DESC`).
 - **`BETWEEN / IN`:** Simplificam a busca por intervalos e por listas de valores.
 - **`LIKE` + `% / _`:** Permite busca textual avançada por padrões flexíveis (`%` para vários caracteres, `_` para um único caractere).
+
+---
+
+# DISTINCT e Funções de Agregação em SQL
+
+## Ideia Principal
+As funções de agregação e a cláusula `DISTINCT` permitem extrair estatísticas, resumos e métricas dos dados, transformando registros individuais em informações consolidadas.
+
+---
+
+## 1. Cláusula DISTINCT
+
+Utilizada para eliminar valores duplicados de uma consulta, retornando apenas os valores únicos de uma coluna.
+
+```sql
+-- Retorna apenas as cargas horárias distintas existentes na tabela
+SELECT DISTINCT carga 
+FROM cursos 
+ORDER BY carga;
+```
+
+---
+
+## 2. Funções de Agregação
+
+As funções de agregação processam um conjunto de valores e retornam um único resultado resumido.
+
+### Tabela de Funções
+
+| Função | Finalidade | Exemplo de Consulta |
+| :--- | :--- | :--- |
+| **`COUNT()`** | Conta a quantidade de registros ou valores | `SELECT COUNT(*) FROM cursos;` |
+| **`MAX()`** | Identifica o maior valor de uma coluna | `SELECT MAX(carga) FROM cursos;` |
+| **`MIN()`** | Identifica o menor valor de uma coluna | `SELECT MIN(totalaulas) FROM cursos;` |
+| **`SUM()`** | Soma todos os valores numéricos de uma coluna | `SELECT SUM(carga) FROM cursos;` |
+| **`AVG()`** | Calcula a média aritmética de uma coluna | `SELECT AVG(totalaulas) FROM cursos;` |
+
+---
+
+## 3. Comportamento do COUNT()
+
+Existe uma diferença fundamental entre contar todas as linhas e contar os valores de uma coluna específica:
+
+* **`COUNT(*)`:** Conta todas as linhas retornadas pela consulta, incluindo valores nulos.
+* **`COUNT(nome_da_coluna)`:** Conta apenas os registros em que a coluna especificada **não é nula** (`NOT NULL`).
+
+---
+
+## 4. Agregação com Filtros (`WHERE`)
+
+O banco de dados executa primeiro o filtro `WHERE` e, em seguida, aplica a função de agregação aos registros restantes.
+
+```sql
+-- Retorna a média de aulas apenas para os cursos do ano de 2028
+SELECT AVG(totalaulas) 
+FROM cursos 
+WHERE ano = 2028;
+
+-- Retorna a maior carga horária registrada nos cursos de 2026
+SELECT MAX(carga) 
+FROM cursos 
+WHERE ano = 2026;
+```
+
+> **Nota:** Funções de agregação retornam um valor consolidado de métrica. Para identificar qual registro possui o valor retornado (ex: qual curso possui a carga máxima), são necessárias subconsultas ou ordenação combinada com limite.
+
+---
+
+## Resumo Relâmpago
+
+- **`DISTINCT`:** Exclui repetições do conjunto de resultados.
+- **`COUNT`:** Retorna o total de linhas ou de registros não nulos.
+- **`MAX` / `MIN`:** Retornam, respectivamente, o maior e o menor valor do conjunto.
+- **`SUM` / `AVG`:** Calculam a soma total e a média aritmética dos valores informados.
+- **Ordem de Execução:** `WHERE` filtra as linhas primeiro; a função de agregação processa o resultado filtrado a seguir.
+
+---
+
+# GROUP BY e HAVING em SQL
+
+## Ideia Principal
+O `GROUP BY` permite agrupar registros que possuem valores idênticos em determinadas colunas, permitindo a execução de cálculos agregados (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`) sobre cada grupo individualmente. Já o `HAVING` atua como um filtro pós-agrupamento.
+
+---
+
+## 1. O Comando GROUP BY
+
+Utilizado para consolidar linhas com dados idênticos em grupos.
+
+* **Sintaxe básica:** `SELECT coluna FROM tabela GROUP BY coluna;`
+* **Combinação com Agregação:** Permite calcular métricas para cada subconjunto de dados.
+
+```sql
+-- Conta a quantidade de cursos agrupados por carga horária e ordena o resultado
+SELECT carga, COUNT(*) 
+FROM cursos 
+GROUP BY carga 
+ORDER BY carga;
+```
+
+---
+
+## 2. Diferença Essencial: WHERE vs. HAVING
+
+* **`WHERE`:** Filtra os **registros individuais** *antes* da criação dos grupos.
+* **`HAVING`:** Filtra os **grupos já formados** *depois* da agregação.
+
+```sql
+-- Exemplo de uso conjunto
+SELECT ano, COUNT(*)
+FROM cursos
+WHERE carga >= 40       -- Filtra registros com carga >= 40 antes de agrupar
+GROUP BY ano            -- Cria grupos por ano
+HAVING COUNT(*) >= 2    -- Mantém apenas os anos que possuem 2 ou mais cursos
+ORDER BY ano;           -- Ordena o resultado final
+```
+
+---
+
+## 3. Ordem Lógica de Processamento da Query
+
+A execução interna da consulta pelo banco de dados segue a seguinte sequência:
+
+1. **`FROM`:** Seleciona a tabela de origem.
+2. **`WHERE`:** Aplica filtros nos registros individuais.
+3. **`GROUP BY`:** Agrupa as linhas restantes.
+4. **`HAVING`:** Filtra os grupos com base em condições agregadas.
+5. **`SELECT`:** Projeta as colunas e calcula as funções de agregação.
+6. **`ORDER BY`:** Aplica a ordenação final aos resultados.
+
+---
+
+## 4. Uso de Subconsultas no HAVING
+
+Subconsultas permitem realizar comparações com valores calculados dinamicamente no banco de dados.
+
+```sql
+-- Seleciona grupos cuja carga é superior à média geral de todos os cursos
+SELECT ano, carga, COUNT(*)
+FROM cursos
+WHERE ano > 2026
+GROUP BY carga
+HAVING carga > (SELECT AVG(carga) FROM cursos);
+```
+
+> **Dica:** O uso de subconsultas dinâmicas garante que o filtro permaneça correto mesmo se os dados da tabela forem alterados ou expandidos futuramente.
+
+---
+
+## 5. Matriz de Comandos
+
+| Comando / Função | Aplicação | Momento de Aplicação |
+| :--- | :--- | :--- |
+| **`WHERE`** | Filtra linhas individuais | Pré-agrupamento |
+| **`GROUP BY`** | Categoriza linhas em grupos | Intermediário |
+| **`HAVING`** | Filtra os grupos criados | Pós-agrupamento |
+| **`ORDER BY`** | Classifica a exibição final | Exibição |
+| **`COUNT()` / `AVG()`** | Executa cálculos por grupo | Processamento de Agregação |
+
+---
+
+## Resumo Relâmpago
+
+- **`GROUP BY`:** Agrupa registros semelhantes para aplicação de funções de agregação.
+- **`WHERE` vs `HAVING`:** `WHERE` filtra linhas; `HAVING` filtra os grupos gerados.
+- **Dinamismo com Subconsultas:** O uso de subconsultas no `HAVING` permite comparar grupos contra estatísticas dinâmicas (como médias).
+- **Sequência Interna:** `FROM` > `WHERE` > `GROUP BY` > `HAVING` > `SELECT` > `ORDER BY`.
