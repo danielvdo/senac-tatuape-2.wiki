@@ -1519,3 +1519,90 @@ HAVING carga > (SELECT AVG(carga) FROM cursos);
 - **`WHERE` vs `HAVING`:** `WHERE` filtra linhas; `HAVING` filtra os grupos gerados.
 - **Dinamismo com Subconsultas:** O uso de subconsultas no `HAVING` permite comparar grupos contra estatísticas dinâmicas (como médias).
 - **Sequência Interna:** `FROM` > `WHERE` > `GROUP BY` > `HAVING` > `SELECT` > `ORDER BY`.
+
+---
+
+# Modelo Relacional e Relacionamentos em Banco de Dados
+
+## Visão Geral
+O **Modelo Relacional** organiza dados em tabelas (relações) compostas por colunas (atributos) e linhas (tuplas/registros). Os relacionamentos conectam essas entidades mantendo a consistência dos dados.
+
+---
+
+## 1. Categorias da Linguagem SQL
+
+| Categoria | Sigla | Descrição e Finalidade | Comandos Principais |
+| :--- | :--- | :--- | :--- |
+| **Data Definition Language** | DDL | Define e modifica a estrutura do banco | `CREATE`, `ALTER`, `DROP` |
+| **Data Manipulation Language** | DML | Manipula os dados contidos nas tabelas | `INSERT`, `UPDATE`, `DELETE` |
+| **Data Query Language** | DQL | Realiza consultas de informações | `SELECT` |
+| **Data Control Language** | DCL | Gerencia permissões e acesso de usuários | `GRANT`, `REVOKE` |
+| **Data Transaction Language** | DTL / TCL | Controla transações do sistema | `COMMIT`, `ROLLBACK` |
+
+---
+
+## 2. Diagrama Entidade-Relacionamento (DER)
+
+O **DER** funciona como a planta baixa visual do banco de dados, mapeando entidades, atributos, chaves e relacionamentos.
+
+* **Engenharia Reversa (MySQL Workbench):**
+  `Database` → `Reverse Engineer` → Avançar até gerar a visualização gráfica a partir do banco estruturado.
+
+---
+
+## 3. Cardinalidade e Tipos de Relacionamentos
+
+A cardinalidade define quantas ocorrências de uma entidade se conectam a outra.
+
+### Relacionamento 1 : 1 (Um para Um)
+* **Regra:** Um registro de A conecta-se a apenas um registro de B.
+* **Chave:** A Chave Estrangeira (FK) pode ser inserida em qualquer um dos lados.
+
+### Relacionamento 1 : N (Um para Muitos)
+* **Regra:** Um registro de A vincula-se a vários de B, mas cada B pertence a um único A.
+* **Chave:** A Chave Primária (PK) do **lado 1** vai como Chave Estrangeira (FK) para o **lado N**.
+
+### Relacionamento N : N (Muitos para Muitos)
+* **Regra:** Vários registros de A conectam-se a vários registros de B.
+* **Solução:** Desdobrado em dois relacionamentos **1 : N** por meio de uma **tabela associativa**.
+
+```sql
+-- Criando uma tabela associativa com atributos específicos do relacionamento
+CREATE TABLE matriculas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_estudante INT NOT NULL,
+    id_curso INT NOT NULL,
+    data_matricula DATE NOT NULL,
+    nota DECIMAL(4,2),
+    FOREIGN KEY (id_estudante) REFERENCES estudantes(id),
+    FOREIGN KEY (id_curso) REFERENCES cursos(id)
+) ENGINE = InnoDB;
+```
+
+---
+
+## 4. Chaves e Integridade Referencial
+
+* **Primary Key (PK):** Identificador único de cada registro na tabela.
+* **Foreign Key (FK):** Chave que conecta um registro ao ID de outra tabela.
+* **Integridade Referencial:** Impede o cadastro de registros com chaves estrangeiras inexistentes (evita dados "órfãos").
+* **Engine InnoDB:** Motor do MySQL que garante suporte nativo a FKs, integridade e transações.
+
+---
+
+## 5. Propriedades ACID (Transações)
+
+Uma **transação** é um grupo de operações executado de forma unificada.
+
+* **A — Atomicidade:** Tudo é executado com sucesso ou nada é alterado (`ROLLBACK`).
+* **C — Consistência:** Mantém as regras de integridade e o estado válido do banco.
+* **I — Isolamento:** Impede que transações simultâneas interferam entre si.
+* **D — Durabilidade:** Após o `COMMIT`, os dados gravados resistem a falhas do servidor.
+
+---
+
+## Resumo Relâmpago
+
+- **Chaves em Relacionamentos:** `1:N` coloca a FK no lado N; `N:N` exige uma tabela intermediária.
+- **Transações:** `COMMIT` confirma as mudanças; `ROLLBACK` desfaz operações em caso de erro.
+- **ACID:** Conjunto de garantias (Atomicidade, Consistência, Isolamento e Durabilidade) para confiabilidade total dos dados.
