@@ -50,9 +50,9 @@ Variáveis funcionam como contêineres para armazenar dados.
 * **`var`:** Forma legada (antiga) de declaração; possui escopo abrangente e menos previsível.
 
 ```javascript
-const nome = "Bruss"; // Não pode ser alterado
-let idade = 18;      // Pode ser reatribuído
-idade = 19;
+const nome = "Daniel"; // Não pode ser alterado
+let idade = 19;      // Pode ser reatribuído
+idade = 20;
 ```
 
 ---
