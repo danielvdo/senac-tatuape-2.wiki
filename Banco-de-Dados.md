@@ -1780,9 +1780,9 @@ A separação em tabelas reduz a redundância e protege o banco contra inconsist
 * **Sem tabela associativa (Repetição de dados):**
   | id | nome | curso |
   | :--- | :--- | :--- |
-  | 1 | Bruss | Algoritmos |
-  | 1 | Bruss | MySQL |
-  | 1 | Bruss | JavaScript |
+  | 1 | Daniel| Algoritmos |
+  | 1 | Daniel| MySQL |
+  | 1 | Daniel | JavaScript |
 
 * **Com tabela associativa (Dados Normalizados):**
   * `estudantes`: Armazena **Bruss** uma única vez.
