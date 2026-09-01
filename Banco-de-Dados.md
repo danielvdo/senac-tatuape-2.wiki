@@ -1606,3 +1606,197 @@ Uma **transação** é um grupo de operações executado de forma unificada.
 - **Chaves em Relacionamentos:** `1:N` coloca a FK no lado N; `N:N` exige uma tabela intermediária.
 - **Transações:** `COMMIT` confirma as mudanças; `ROLLBACK` desfaz operações em caso de erro.
 - **ACID:** Conjunto de garantias (Atomicidade, Consistência, Isolamento e Durabilidade) para confiabilidade total dos dados.
+
+---
+
+# Relacionamento Muitos-para-Muitos (N:N)
+
+Nesta etapa, o foco é entender como funciona o relacionamento entre as tabelas **`estudantes`**, **`cursos`** e a tabela intermediária **`prefere`**, aplicando **Chaves Estrangeiras**, **JOINs** e o conceito de **Tabela Associativa**.
+
+---
+
+## 1. Relembrando o Relacionamento N:N
+
+Temos duas entidades principais:
+* **Estudantes**
+* **Cursos**
+
+1. Um **estudante** pode estar relacionado a vários **cursos** *(ex: Bruss pode fazer Algoritmos, Banco de Dados e JavaScript)*.
+2. Um **curso** pode ter vários **estudantes** *(ex: o curso de Algoritmos pode ter Bruss, Ana, Carlos e João)*.
+
+```text
+ESTUDANTE (N) ────────────────────────── (N) CURSO
+```
+
+### O Problema do N:N
+Não podemos colocar uma chave estrangeira em apenas uma das duas tabelas sem gerar repetição excessiva de dados ou violar as regras de integridade do modelo relacional. Para resolver isso, criamos uma **terceira tabela** (tabela associativa/intermediária).
+
+---
+
+## 2. Tabela Intermediária (`prefere`)
+
+A tabela `prefere` funciona como uma ponte entre `estudantes` e `cursos`. Ela armazena:
+* Seu próprio identificador (`idpref`);
+* O ID do estudante (`idest`);
+* O ID do curso (`idcurso`);
+* A data do relacionamento (`datas`).
+
+```sql
+CREATE TABLE prefere (
+    idpref INT AUTO_INCREMENT PRIMARY KEY,
+    datas DATE,
+    idest INT,
+    idcurso INT,
+    FOREIGN KEY (idest) REFERENCES estudantes(id),
+    FOREIGN KEY (idcurso) REFERENCES cursos(idcurso)
+) DEFAULT CHARSET = utf8;
+```
+
+### Detalhando os Campos:
+* **`idpref INT AUTO_INCREMENT PRIMARY KEY`**: Chave primária exclusiva para cada registro de relacionamento.
+* **`datas DATE`**: Armazena a data no formato `AAAA-MM-DD` (ex: `2026-08-31`).
+* **`idest INT`**: Armazena o ID do estudante (`estudantes.id`).
+* **`idcurso INT`**: Armazena o ID do curso (`cursos.idcurso`).
+
+---
+
+## 3. Chaves Estrangeiras (Foreign Keys)
+
+As restrições de chave estrangeira garantem a **integridade referencial**:
+
+```sql
+FOREIGN KEY (idest) REFERENCES estudantes(id),
+FOREIGN KEY (idcurso) REFERENCES cursos(idcurso)
+```
+
+* **`FOREIGN KEY (idest) REFERENCES estudantes(id)`**: Exige que todo valor em `prefere.idest` exista previamente em `estudantes.id`.
+* **`FOREIGN KEY (idcurso) REFERENCES cursos(idcurso)`**: Exige que todo valor em `prefere.idcurso` exista previamente em `cursos.idcurso`.
+
+---
+
+## 4. Visualizando a Estrutura
+
+Ao introduzir a tabela associativa, transformamos o relacionamento **N:N** em dois relacionamentos **1:N**:
+
+```text
+┌──────────────┐
+│  estudantes  │
+├──────────────┤
+│ id           │ (PK)
+│ nome         │
+└──────┬───────┘
+       │ 1
+       │
+       │ N
+┌──────▼───────┐
+│    prefere   │
+├──────────────┤
+│ idpref       │ (PK)
+│ datas        │
+│ idest        │ (FK -> estudantes.id)
+│ idcurso      │ (FK -> cursos.idcurso)
+└──────┬───────┘
+       │ N
+       │
+       │ 1
+┌──────▼───────┐
+│    cursos    │
+├──────────────┤
+│ idcurso      │ (PK)
+│ nome         │
+└──────────────┘
+```
+
+---
+
+## 5. Inserindo Dados na Tabela Intermediária
+
+Ao preencher a tabela `prefere`, relacionamos apenas os identificadores (IDs):
+
+```sql
+INSERT INTO prefere (idpref, datas, idest, idcurso) VALUES
+(DEFAULT, '2026-08-31', 1, 2),
+(DEFAULT, '2026-08-28', 2, 5),
+(DEFAULT, '2026-08-25', 3, 10),
+(DEFAULT, '2026-08-24', 4, 25);
+```
+
+| idpref | datas | idest | idcurso |
+| :--- | :--- | :--- | :--- |
+| **1** | 2026-08-31 | 1 | 2 |
+| **2** | 2026-08-28 | 2 | 5 |
+| **3** | 2026-08-25 | 3 | 10 |
+| **4** | 2026-08-24 | 4 | 25 |
+
+> **Vantagem:** A tabela `prefere` armazena apenas referências numéricas, evitando a duplicação desnecessária de nomes e textos longos.
+
+---
+
+## 6. Consultando Dados com JOIN
+
+### 6.1. Juntando `estudantes` + `prefere`
+```sql
+SELECT * 
+FROM estudantes 
+JOIN prefere ON estudantes.id = prefere.idest;
+```
+
+### 6.2. Juntando `cursos` + `prefere`
+```sql
+SELECT * 
+FROM cursos 
+JOIN prefere ON cursos.idcurso = prefere.idcurso;
+```
+
+### 6.3. Utilizando Apelidos (Aliases com `AS`)
+Facilita a leitura e escrita da consulta:
+
+```sql
+SELECT e.nome, e.id, p.idest, p.datas
+FROM estudantes AS e
+JOIN prefere AS p ON e.id = p.idest;
+```
+
+### 6.4. Cruzando as Três Tabelas (`estudantes` + `prefere` + `cursos`)
+Para descobrir o nome do estudante e o nome do curso ao qual ele está associado:
+
+```sql
+SELECT 
+    estudantes.nome, 
+    cursos.nome
+FROM estudantes
+JOIN prefere ON estudantes.id = prefere.idest
+JOIN cursos ON cursos.idcurso = prefere.idcurso
+ORDER BY estudantes.nome;
+```
+
+---
+
+## 7. O Conceito de Normalização
+
+A separação em tabelas reduz a redundância e protege o banco contra inconsistências.
+
+### Exemplo do Problema sem a Tabela Intermediária:
+* **Sem tabela associativa (Repetição de dados):**
+  | id | nome | curso |
+  | :--- | :--- | :--- |
+  | 1 | Bruss | Algoritmos |
+  | 1 | Bruss | MySQL |
+  | 1 | Bruss | JavaScript |
+
+* **Com tabela associativa (Dados Normalizados):**
+  * `estudantes`: Armazena **Bruss** uma única vez.
+  * `cursos`: Armazena cada **curso** uma única vez.
+  * `prefere`: Armazena apenas a **ligação** entre as duas pontas.
+
+> Se o nome de um curso for alterado, modificamos apenas **uma linha** na tabela `cursos`. Todos os relacionamentos continuam intactos.
+
+---
+
+## Resumo Relâmpago
+
+- **N:N (Muitos-para-Muitos):** Resolvido através de uma **tabela intermediária** (associativa).
+- **Tabela `prefere`:** Contém duas chaves estrangeiras (`idest` referenciando `estudantes.id` e `idcurso` referenciando `cursos.idcurso`).
+- **Desdobramento:** Um relacionamento `N:N` torna-se dois relacionamentos `1:N`.
+- **JOINs Múltiplos:** Permitem cruzar `estudantes` → `prefere` → `cursos` em uma única consulta organizada.
+- **Normalização:** Evita dados duplicados, economiza espaço e previne inconsistências em alterações futuras.
