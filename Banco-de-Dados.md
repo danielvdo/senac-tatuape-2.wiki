@@ -94,7 +94,7 @@ Editor especializado para escrita de scripts SQL com realce de sintaxe e relató
    - Evite salvar a idade como valor fixo, pois ela altera anualmente.
    - **Prática Recomendada:** Armazene a Data de Nascimento (`DATE`) e calcule a idade dinamicamente na aplicação ou consulta.
 2. **Configuração de Codificação (UTF-8):**
-   - Utilizar `utf8_general_ci` garante suporte a acentos e caracteres especiais, além de aplicar regras de comparação *Case Insensitive* (trata `Bruss`, `BRUSS` e `bruss` como equivalentes).
+   - Utilizar `utf8_general_ci` garante suporte a acentos e caracteres especiais, além de aplicar regras de comparação *Case Insensitive* (trata `Daniel`, `DANIEL` e `daniel` como equivalentes).
 3. **Uso de Precisão Decimal:**
    - Utilize `DECIMAL` em vez de `FLOAT` para valores monetários, pesos e medidas que requerem precisão exata.
 
@@ -1621,8 +1621,8 @@ Temos duas entidades principais:
 * **Estudantes**
 * **Cursos**
 
-1. Um **estudante** pode estar relacionado a vários **cursos** *(ex: Bruss pode fazer Algoritmos, Banco de Dados e JavaScript)*.
-2. Um **curso** pode ter vários **estudantes** *(ex: o curso de Algoritmos pode ter Bruss, Ana, Carlos e João)*.
+1. Um **estudante** pode estar relacionado a vários **cursos** *(ex: Daniel pode fazer Algoritmos, Banco de Dados e JavaScript)*.
+2. Um **curso** pode ter vários **estudantes** *(ex: o curso de Algoritmos pode ter Daniel, Ana, Carlos e João)*.
 
 ```text
 ESTUDANTE (N) ────────────────────────── (N) CURSO
@@ -1785,7 +1785,7 @@ A separação em tabelas reduz a redundância e protege o banco contra inconsist
   | 1 | Daniel | JavaScript |
 
 * **Com tabela associativa (Dados Normalizados):**
-  * `estudantes`: Armazena **Bruss** uma única vez.
+  * `estudantes`: Armazena **Daniel** uma única vez.
   * `cursos`: Armazena cada **curso** uma única vez.
   * `prefere`: Armazena apenas a **ligação** entre as duas pontas.
 
