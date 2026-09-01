@@ -28,10 +28,10 @@ A **sintaxe** é o conjunto de regras gramaticais que define como o código deve
 
 ```javascript
 // Exemplo de diferenciação Case-Sensitive
-var nome = "Bruss";
+var nome = "Daniel";
 var Nome = "João";
 
-console.log(nome); // Exibe: Bruss
+console.log(nome); // Exibe: Daniel
 console.log(Nome); // Exibe: João
 
 // Comandos e métodos devem respeitar a escrita correta (minúsculas)
@@ -110,7 +110,7 @@ let idade = 18;
 idade = 19; // Válido!
 
 // Exemplo com const (reatribuição PROIBIDA)
-const nome = "Bruss";
+const nome = "Daniel";
 // nome = "João"; // Erro: Assignment to constant variable.
 ```
 
