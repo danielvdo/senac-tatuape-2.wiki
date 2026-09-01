@@ -282,3 +282,174 @@ console.log("A média é:", media); // Exibe: A média é: 4
 - **Aritmética:** Use `**` para exponenciação e `%` para obter o resto da divisão (muito útil para testar se um número é par).
 - **Lógicos:** `&&` exige que tudo seja verdadeiro; `||` exige apenas uma condição verdadeira; `!` inverte o resultado booleano.
 - **Precedência:** Use parênteses `()` para garantir a ordem correta na realização de cálculos matemáticos.
+
+---
+
+# Entrada de Dados pelo Usuário no JavaScript (Node.js)
+
+## 1. Visão Geral
+
+Até aqui, os valores eram definidos diretamente no código (`let a = 10`). Para tornar os programas dinâmicos, é necessário permitir que o usuário informe os dados durante a execução pelo terminal.
+
+Ao executar um script no **Node.js**, utiliza-se o módulo nativo `readline` para realizar esse processo interativo:
+
+```text
+Programa ──(Pergunta)──> Usuário ──(Digita)──> Programa ──(Processa)──> Resultado
+```
+
+---
+
+## 2. O Módulo `readline` e a Interface E/S
+
+### 2.1. Importando o módulo
+```javascript
+const readline = require('readline');
+```
+* **`require('readline')`:** Carrega o módulo nativo do Node.js responsável por gerenciar fluxos de entrada e saída de dados.
+
+### 2.2. Criando a Interface
+```javascript
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+```
+
+* **`readline.createInterface()`:** Instancia a interface de comunicação.
+* **`input: process.stdin`:** Define o canal de entrada de dados (teclado / terminal).
+* **`output: process.stdout`:** Define o canal de saída de mensagens (tela / terminal).
+
+---
+
+## 3. Fazendo Perguntas com `rl.question()`
+
+O método `rl.question()` exibe uma mensagem no terminal e aguarda a digitação do usuário. A resposta é capturada dentro de uma função de *callback*.
+
+```javascript
+rl.question('Digite o seu nome: ', (nome) => {
+    console.log(`Nome informado: ${nome}`);
+    rl.close(); // Encerra a interface
+});
+```
+
+> **Atenção:** É fundamental chamar `rl.close()` ao final para encerrar a leitura e permitir que o processo do Node.js finalize corretamente.
+
+---
+
+## 4. Conversão de Tipos com `Number()`
+
+Todo dado capturado via `rl.question()` é retornado como **`String`**. Se for necessário realizar operações matemáticas, o valor deve ser convertido explicitamente usando `Number()`.
+
+* Sem conversão (`String`): `"10" + "5"` $\rightarrow$ `"105"` *(concatenação)*
+* Com conversão (`Number`): `Number("10") + Number("5")` $\rightarrow$ `15` *(soma matemática)*
+
+---
+
+## 5. Exemplos e Exercícios Práticos
+
+### 5.1. Somar Dois Valores
+```javascript
+const readline = require('readline');
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question('Digite o seu nome: ', (nome) => {
+    rl.question('Digite o primeiro valor: ', (valor1) => {
+        rl.question('Digite o segundo valor: ', (valor2) => {
+            const soma = Number(valor1) + Number(valor2);
+
+            console.log(`Nome: ${nome}`);
+            console.log(`Soma dos valores: ${soma}`);
+
+            rl.close();
+        });
+    });
+});
+```
+
+### 5.2. Calculadora Simples
+```javascript
+const readline = require('readline');
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question('Digite o primeiro valor: ', (valor1) => {
+    rl.question('Digite o segundo valor: ', (valor2) => {
+        const v1 = Number(valor1);
+        const v2 = Number(valor2);
+
+        console.log('===== RESULTADO =====');
+        console.log(`Soma: ${v1 + v2}`);
+        console.log(`Subtração: ${v1 - v2}`);
+        console.log(`Multiplicação: ${v1 * v2}`);
+        console.log(`Divisão: ${v1 / v2}`);
+
+        rl.close();
+    });
+});
+```
+
+### 5.3. Área do Quadrado ($A = \text{lado} \times \text{lado}$)
+```javascript
+const readline = require('readline');
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question('Digite o lado 1: ', (l1) => {
+    rl.question('Digite o lado 2: ', (l2) => {
+        const area = Number(l1) * Number(l2);
+
+        console.log('===== RESULTADO =====');
+        console.log(`A área do quadrado é de: ${area} m²`);
+
+        rl.close();
+    });
+});
+```
+
+### 5.4. Área do Triângulo ($A = \frac{b \times h}{2}$)
+```javascript
+const readline = require('readline');
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question('Digite o valor da base: ', (b) => {
+    rl.question('Digite o valor da altura: ', (h) => {
+        const area = (Number(b) * Number(h)) / 2;
+
+        console.log('===== RESULTADO =====');
+        console.log(`A área do triângulo é de: ${area} m²`);
+
+        rl.close();
+    });
+});
+```
+
+### 5.5. Área do Trapézio ($A = \frac{(B + b) \times h}{2}$)
+```javascript
+const readline = require('readline');
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question('Digite a base maior (B): ', (B) => {
+    rl.question('Digite a base menor (b): ', (b) => {
+        rl.question('Digite a altura (h): ', (h) => {
+            const area = ((Number(B) + Number(b)) * Number(h)) / 2;
+
+            console.log('===== RESULTADO =====');
+            console.log(`A área do trap
