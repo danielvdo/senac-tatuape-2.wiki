@@ -453,3 +453,99 @@ rl.question('Digite a base maior (B): ', (B) => {
 
             console.log('===== RESULTADO =====');
             console.log(`A área do trap
+
+---
+
+# HTML e JavaScript
+
+Nesta parte, o foco é conhecer o HTML e entender como o JavaScript pode interagir com uma página web. O aprofundamento de HTML e CSS ficará para etapas posteriores.
+
+A ideia principal é sair do JavaScript executado apenas no terminal e entender como ele funciona dentro do navegador.
+
+---
+
+## 1. Estrutura do Projeto
+
+Crie uma pasta chamada `exemplohtml` e abra-a no Visual Studio Code (**File → Open Folder**).
+
+A estrutura de arquivos do projeto será organizada da seguinte forma:
+
+```text
+exemplohtml/
+│
+├── exemplo1.html
+├── 01-primeira-pagina.html
+├── tipodedados.html
+├── objeto.html
+└── operadoresincrementais.html
+```
+
+---
+
+## 2. Primeiro Contato com HTML (`exemplo1.html`)
+
+Crie o arquivo `exemplo1.html` com o seguinte código:
+
+```html
+<html>
+<head>
+    <title>Turma TI 0425</title>
+</head>
+<body>
+    HTML - CSS - JAVASCRIPT
+</body>
+</html>
+```
+
+### Entendendo a Estrutura Básica
+
+O HTML utiliza **tags** para estruturar o conteúdo de uma página:
+
+* **`<html>`**: Indica o início do documento HTML (finalizado com `</html>`).
+* **`<head>`**: Contém metadados, títulos e configurações da página que não são exibidos diretamente no corpo da página.
+* **`<title>`**: Define o título exibido na aba do navegador.
+* **`<body>`**: Contém todo o conteúdo visível da página (textos, imagens, botões, etc.).
+
+```text
+HTML
+│
+├── HEAD  ──> Informações e configurações da página
+└── BODY  ──> Conteúdo visível apresentado ao usuário
+```
+
+---
+
+## 3. Primeira Página em JavaScript (`01-primeira-pagina.html`)
+
+Crie o arquivo `01-primeira-pagina.html` com a estrutura completa do HTML5:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Primeira página em JavaScript</title>
+</head>
+<body>
+
+    <h1>Primeira página em JavaScript</h1>
+    <p id="texto"></p>
+
+    <script>
+        // Comentário de uma linha
+
+        /*
+            Isto é um comentário
+            que contém várias linhas
+            de informações
+        */
+
+        document.write('Meu primeiro texto em JavaScript');
+
+        // Localiza o elemento que possui id="texto" e altera seu conteúdo.
+        document.getElementById('texto').innerHTML = 'Segundo texto em JavaScript';
+    </script>
+
+</body>
+</html>
