@@ -1800,3 +1800,226 @@ A separação em tabelas reduz a redundância e protege o banco contra inconsist
 - **Desdobramento:** Um relacionamento `N:N` torna-se dois relacionamentos `1:N`.
 - **JOINs Múltiplos:** Permitem cruzar `estudantes` → `prefere` → `cursos` em uma única consulta organizada.
 - **Normalização:** Evita dados duplicados, economiza espaço e previne inconsistências em alterações futuras.
+
+---
+
+# Biblioteca: Chaves Estrangeiras e Relacionamentos
+
+Nesta atividade, o foco é praticar o uso de **Chaves Estrangeiras (Foreign Keys)** no banco de dados `biblioteca`. O objetivo é relacionar a tabela `livros` com a tabela `autores` e, em seguida, normalizar a estrutura criando uma tabela própria para `categoria`.
+
+---
+
+## 1. Selecionando o Banco de Dados
+
+O comando `USE` especifica qual banco de dados receberá as instruções seguintes:
+
+```sql
+USE biblioteca;
+```
+
+---
+
+## 2. Criando a Tabela `autores`
+
+A tabela `autores` representa a entidade responsável pela autoria dos livros.
+
+```sql
+CREATE TABLE autores (
+    id_autor INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    nacionalidade VARCHAR(50),
+    data_nascimento DATE,
+    PRIMARY KEY (id_autor)
+) DEFAULT CHARSET = utf8;
+```
+
+### Estrutura da Tabela
+
+| Campo | Tipo | Função |
+| :--- | :--- | :--- |
+| `id_autor` | `INT` | Identificador único do autor (`PRIMARY KEY`, `AUTO_INCREMENT`) |
+| `nome` | `VARCHAR(100)` | Nome do autor (`NOT NULL`) |
+| `nacionalidade` | `VARCHAR(50)` | Nacionalidade do autor |
+| `data_nascimento` | `DATE` | Data de nascimento no formato `AAAA-MM-DD` |
+
+### Verificando a Estrutura e Registros
+
+```sql
+-- Exibe a estrutura técnica da tabela
+DESC autores;
+
+-- Lista todos os registros cadastrados
+SELECT * FROM autores;
+```
+
+### Inserindo Dados na Tabela `autores`
+
+```sql
+INSERT INTO autores 
+(id_autor, nome, nacionalidade, data_nascimento) 
+VALUES
+(DEFAULT, 'J.K. Rowling', 'Britânica', '1965-07-31'),
+(DEFAULT, 'Dan Brown', 'Americana', '1964-06-22'),
+(DEFAULT, 'Markus Zusak', 'Australiana', '1975-06-23'),
+(DEFAULT, 'Stephenie Meyer', 'Americana', '1973-12-24'),
+(DEFAULT, 'Suzanne Collins', 'Americana', '1962-08-10'),
+(DEFAULT, 'Rick Riordan', 'Americana', '1964-06-05'),
+(DEFAULT, 'Patrick Rothfuss', 'Americana', '1973-06-06'),
+(DEFAULT, 'John Green', 'Americana', '1977-08-24'),
+(DEFAULT, 'R.J. Palacio', 'Americana', '1963-07-13'),
+(DEFAULT, 'Carlos Ruiz Zafón', 'Espanhola', '1964-09-25');
+```
+
+---
+
+## 3. Relacionando `livros` com `autores`
+
+Para conectar um livro ao seu autor, adiciona-se uma nova coluna em `livros` que servirá como **Chave Estrangeira (FK)**.
+
+### Passo 1: Adicionar a coluna
+
+```sql
+ALTER TABLE livros
+ADD COLUMN id_autor INT;
+```
+
+### Passo 2: Definir a restrição de Chave Estrangeira
+
+```sql
+ALTER TABLE livros
+ADD FOREIGN KEY (id_autor) REFERENCES autores(id_autor);
+```
+
+### Diagrama do Relacionamento (1:N)
+
+```text
+  AUTORES (1)                     LIVROS (N)
+┌─────────────┐                 ┌─────────────┐
+│ id_autor PK │ ───────────────<│ id_livro PK │
+│ nome        │                 │ titulo      │
+│ ...         │                 │ id_autor FK │
+└─────────────┘                 └─────────────┘
+```
+
+* **Um autor** pode escrever **vários livros**.
+* **Cada livro** está associado a **um autor**.
+
+### Inserindo Livros com Referência ao Autor
+
+```sql
+INSERT INTO livros
+(id_livro, titulo, editora, categoria, paginas, preco, estoque, lingua, ano, disponivel, id_autor)
+VALUES
+(DEFAULT, 'Inferno', 'Arqueiro', 'Suspense', 448, 54.90, 14, 'Português', 2013, DEFAULT, 2),
+(DEFAULT, 'O Mar de Monstros', 'Intrínseca', 'Fantasia', 304, 42.90, 16, 'Português', 2006, DEFAULT, 6),
+(DEFAULT, 'O Teorema Katherine', 'Intrínseca', 'Romance', 304, 39.90, 10, 'Português', 2006, DEFAULT, 8);
+```
+
+* `id_autor = 2` $\rightarrow$ Dan Brown (*Inferno*)
+* `id_autor = 6` $\rightarrow$ Rick Riordan (*O Mar de Monstros*)
+* `id_autor = 8` $\rightarrow$ John Green (*O Teorema Katherine*)
+
+---
+
+## 4. Criando e Relacionando a Tabela `categoria`
+
+Para evitar redundância de dados no formato de texto livre, cria-se a entidade `categoria`.
+
+### Passo 1: Criar a tabela `categoria`
+
+```sql
+CREATE TABLE categoria (
+    id_categoria INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    descricao TEXT,
+    PRIMARY KEY (id_categoria)
+) DEFAULT CHARSET = utf8;
+```
+
+### Passo 2: Inserir dados em `categoria`
+
+```sql
+INSERT INTO categoria 
+(id_categoria, nome, descricao) 
+VALUES
+(DEFAULT, 'Fantasia', 'Livros que apresentam elementos mágicos, mundos imaginários e criaturas fantásticas.'),
+(DEFAULT, 'Suspense', 'Livros que apresentam mistério, tensão e situações que prendem a atenção do leitor.'),
+(DEFAULT, 'Drama', 'Livros que abordam conflitos emocionais, sociais ou pessoais dos personagens.'),
+(DEFAULT, 'Romance', 'Livros que têm relacionamentos amorosos e questões afetivas como parte importante da história.'),
+(DEFAULT, 'Ficção Científica', 'Livros que exploram ciência, tecnologia, futuro e conceitos científicos imaginários ou especulativos.'),
+(DEFAULT, 'Distopia', 'Livros que apresentam sociedades fictícias marcadas por controle, desigualdade ou condições sociais negativas.');
+```
+
+### Passo 3: Modificar a tabela `livros`
+
+Adiciona-se o campo `id_categoria` e remove-se o antigo campo de texto `categoria`:
+
+```sql
+-- 1. Adiciona a nova coluna para a chave estrangeira
+ALTER TABLE livros
+ADD COLUMN id_categoria INT;
+
+-- 2. Remove a coluna antiga de texto
+ALTER TABLE livros
+DROP COLUMN categoria;
+
+-- 3. Cria a chave estrangeira nomeada (CONSTRAINT)
+ALTER TABLE livros
+ADD CONSTRAINT fk_livros_categorias
+FOREIGN KEY (id_categoria) REFERENCES categoria(id_categoria);
+```
+
+---
+
+## 5. Atualizando Registros Existentes (`UPDATE`)
+
+Após alterar a estrutura, os livros pré-existentes precisam ter suas categorias vinculadas pelos respectivos IDs:
+
+```sql
+UPDATE livros 
+SET id_categoria = 2 
+WHERE titulo = 'Inferno';
+```
+
+*(O ID `2` corresponde à categoria **Suspense**).*
+
+---
+
+## 6. Estrutura Final do Banco de Dados
+
+Ao final do processo, a tabela `livros` conecta-se tanto a `autores` quanto a `categoria`:
+
+```text
+ ┌──────────────┐                  ┌──────────────┐                  ┌──────────────┐
+ │   AUTORES    │                  │    LIVROS    │                  │  CATEGORIA   │
+ ├──────────────┤                  ├──────────────┤                  ├──────────────┤
+ │ id_autor PK  │ ─── (1:N) ────>  │ id_livro PK  │  <─── (N:1) ───  │id_categoriaPK│
+ │ nome         │                  │ titulo       │                  │ nome         │
+ │ nacionalidade│                  │ id_autor FK  │                  │ descricao    │
+ └──────────────┘                  │id_categoriaFK│                  └──────────────┘
+                                   └──────────────┘
+```
+
+---
+
+## Resumo dos Comandos Utilizados
+
+| Comando | Descrição |
+| :--- | :--- |
+| `CREATE TABLE` | Cria uma nova tabela no banco de dados. |
+| `ALTER TABLE` | Altera a estrutura de uma tabela existente. |
+| `ADD COLUMN` | Adiciona uma nova coluna a uma tabela existente. |
+| `DROP COLUMN` | Remove uma coluna de uma tabela existente. |
+| `PRIMARY KEY` | Define a chave primária que identifica unicamente cada registro. |
+| `FOREIGN KEY` | Define a chave estrangeira que estabelece a relação entre duas tabelas. |
+| `CONSTRAINT` | Permite nomear a regra de restrição de integridade (ex: `fk_livros_categorias`). |
+| `AUTO_INCREMENT` | Gera valores numéricos em sequência automática para novas linhas. |
+| `UPDATE` | Modifica dados já armazenados em uma tabela. |
+
+---
+
+## Resumo Relâmpago
+
+- **Chaves Estrangeiras (`FOREIGN KEY`)**: Garantem integridade referencial ao conectar tabelas.
+- **Normalização**: Substitui textos repetidos (como nomes de categorias) por chaves numéricas apontando para tabelas próprias.
+- **Vantagem**: Reduz inconsistências, diminui o consumo de espaço e facilita atualizações futuras em cascata.
