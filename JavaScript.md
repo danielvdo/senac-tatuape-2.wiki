@@ -885,4 +885,78 @@ while (condição) {
 
         for (cont = 1; cont <= 10; cont++) {
             numero = parseInt(
-                prompt('Digite o ' + cont +
+                prompt('Digite o ' + cont + 'º número', '')
+            );
+
+            total = total + numero; // Acumulando a soma
+        }
+
+        document.getElementById('teste').innerHTML += total;
+    </script>
+</body>
+</html>
+```
+
+---
+
+### Exercício 2: Total de Vendas (Valores Decimais)
+
+Neste exercício, utilizamos `parseFloat()` em vez de `parseInt()` para permitir valores com casas decimais (moeda), e uma variável `fim` para definir dinamicamente a quantidade de repetições.
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Total de Vendas</title>
+</head>
+<body>
+
+    <h1>Controle de Vendas</h1>
+    <p id="teste">O total de vendas foi: </p>
+
+    <script>
+        var cont = 1;
+        var total = 0;   // Acumulador
+        var venda = 0;   // Valor da venda atual
+        var fim = 0;     // Quantidade total de vendas
+
+        fim = parseInt(prompt('Digite a quantidade de vendas', ''));
+
+        for (cont = 1; cont <= fim; cont++) {
+            venda = parseFloat(
+                prompt('Digite o valor da ' + cont + 'ª venda', '')
+            );
+
+            total = total + venda; // Acumulando valores com decimais
+        }
+
+        document.getElementById('teste').innerHTML += total;
+    </script>
+</body>
+</html>
+```
+
+---
+
+## 9. Roteiro Mental para Exercícios de Repetição
+
+Ao resolver um problema que envolva laços de repetição, faça a si mesmo estas 4 perguntas:
+
+1. **O que controla a repetição?** (Contador, ex: `var cont = 1;`)
+2. **Até quando repetir?** (Condição, ex: `cont <= limite`)
+3. **O que deve ser feito a cada repetição?** (Ler entrada, exibir mensagem, etc.)
+4. **Preciso guardar/acumular algum resultado final?** (Acumulador, ex: `total += valor`)
+
+---
+
+## Resumo Relâmpago
+
+- **Laços de Repetição** evitam a repetição manual de código.
+- **`for`**: Ideal quando o número de iterações é pré-determinado.
+- **`while`**: Executa enquanto a condição for verdadeira; testa a condição antes do bloco.
+- **`do...while`**: Garante pelo menos uma execução antes de testar a condição.
+- **`parseInt()`**: Converte textos para números inteiros.
+- **`parseFloat()`**: Converte textos para números com casas decimais.
+- **`total += valor`**: Sintaxe simplificada para acumular valores numa variável.
