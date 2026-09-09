@@ -549,3 +549,340 @@ Crie o arquivo `01-primeira-pagina.html` com a estrutura completa do HTML5:
 
 </body>
 </html>
+
+---
+
+# Laços de Repetição e Variáveis Acumuladoras
+
+Nesta aula foram estudados os laços de repetição e as variáveis acumuladoras no JavaScript.
+
+Os principais laços abordados foram:
+- `for`
+- `while`
+- `do...while`
+
+Também foi praticado o uso de:
+- **Contador** e **Acumulador**
+- `prompt()`
+- `parseInt()` e `parseFloat()`
+- `alert()`
+- Manipulação do DOM com `innerHTML`
+- Repetições para gerar tabuadas e somar valores informados pelo usuário.
+
+---
+
+## 1. Laços de Repetição
+
+Um laço de repetição permite executar um mesmo bloco de código várias vezes sem a necessidade de duplicar linhas de código.
+
+Sem um laço, para mostrar números de 1 a 50 seria necessário:
+
+```javascript
+document.write(1);
+document.write(2);
+document.write(3);
+// ...
+document.write(50);
+```
+
+Com um laço de repetição, definimos o início, a condição de parada e o passo (incremento), e o navegador se encarrega de executar o bloco automaticamente.
+
+---
+
+## 2. O Laço `for`
+
+O `for` é utilizado quando sabemos ou conseguimos definir claramente o início, a condição e o incremento.
+
+### Estrutura Básica
+
+```javascript
+for (início; condição; incremento) {
+    // Código que será repetido
+}
+```
+
+**Fluxo de execução:**
+`INÍCIO` $\rightarrow$ `VERIFICA CONDIÇÃO` $\rightarrow$ `Executa o código` $\rightarrow$ `Incrementa` $\rightarrow$ `Volta para a condição`
+
+---
+
+### Exemplo: Tabuada com `for` (`laco-for.html`)
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laço de repetição FOR</title>
+</head>
+<body>
+
+    <h1>Laço de repetição FOR</h1>
+
+    <p id="tabuada"></p>
+
+    <script>
+        // Criando as variáveis
+        var num = 5;       // Número da tabuada
+        var cont = 1;      // Contador do loop
+        var resposta = ''; // String que vai armazenar o resultado
+
+        // Criando a tabuada
+        for (cont = 1; cont <= 10; cont++) {
+            resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
+        }
+
+        // Mostrar o resultado da tabuada
+        document.getElementById('tabuada').innerHTML = resposta;
+    </script>
+</body>
+</html>
+```
+
+#### Entendendo as partes do `for`
+- **Início (`cont = 1`)**: O contador começa com 1.
+- **Condição (`cont <= 10`)**: O bloco é executado enquanto for verdadeiro.
+- **Incremento (`cont++`)**: Aumenta o contador em 1 após cada repetição.
+
+> **Operador `+=`**: O operador `resposta += ...` junta (concatena) o novo texto ao conteúdo que já existia na variável. É equivalente a `resposta = resposta + ...`.
+
+---
+
+## 3. O Laço `do...while` (`laco-do.html`)
+
+A principal característica do `do...while` é que o bloco de código é **executado pelo menos uma vez**, pois a verificação da condição ocorre no final.
+
+### Estrutura Básica
+
+```javascript
+do {
+    // Código a ser executado
+} while (condição);
+```
+
+**Fluxo de execução:**
+`Executa o código` $\rightarrow$ `Incrementa` $\rightarrow$ `Verifica a condição` $\rightarrow$ `Se verdadeira, repete; se falsa, encerra.`
+
+---
+
+### Exemplo: Tabuada com `do...while`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laço de repetição DO</title>
+</head>
+<body>
+
+    <h1>Laço de repetição DO</h1>
+
+    <p id="tabuada"></p>
+
+    <script>
+        var num = 5;
+        var cont = 1;
+        var resposta = '';
+
+        do {
+            resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
+            cont++;
+        } while (cont <= 10);
+
+        document.getElementById('tabuada').innerHTML = resposta;
+    </script>
+</body>
+</html>
+```
+
+---
+
+## 4. O Laço `while` (`laco-while.html`)
+
+O `while` ("enquanto") verifica a condição **antes** de executar o bloco de código. Se a condição for falsa logo de início, o bloco não é executado nenhuma vez.
+
+### Estrutura Básica
+
+```javascript
+while (condição) {
+    // Código a ser executado
+}
+```
+
+---
+
+### Exemplo: Tabuada com `while`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laço de repetição WHILE</title>
+</head>
+<body>
+
+    <h1>Laço de repetição WHILE</h1>
+
+    <p id="tabuada"></p>
+
+    <script>
+        var num = 5;
+        var cont = 1;
+        var resposta = '';
+
+        while (cont <= 10) {
+            resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
+            cont++;
+        }
+
+        document.getElementById('tabuada').innerHTML = resposta;
+    </script>
+</body>
+</html>
+```
+
+> **Atenção ao Loop Infinito**: É fundamental garantir que a variável de controle seja alterada dentro do laço (ex: `cont++`). Caso contrário, a condição continuará sempre verdadeira, travando a página.
+
+---
+
+## 5. Comparação entre os Laços
+
+| Laço | Onde verifica a condição? | Estrutura principal | Executa pelo menos uma vez? |
+| :--- | :--- | :--- | :---: |
+| **`for`** | Antes de executar | `for (início; condição; incremento)` | ❌ Não |
+| **`while`** | Antes de executar | `while (condição)` | ❌ Não |
+| **`do...while`** | Depois de executar | `do { ... } while (condição);` | ✅ **Sim** |
+
+---
+
+## 6. Atividades Práticas: Exibir Números de 1 a 50
+
+### Atividade 1 — Usando `for`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atividade 1 - For</title>
+</head>
+<body>
+
+    <h1>Atividade 1 - For</h1>
+    <p id="repetir"></p>
+
+    <script>
+        var num = '';
+
+        for (var cont = 1; cont <= 50; cont++) {
+            num += cont + '<br>';
+        }
+
+        document.getElementById('repetir').innerHTML = num;
+    </script>
+</body>
+</html>
+```
+
+### Atividade 2 — Usando `do...while`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atividade 2 - Do...while</title>
+</head>
+<body>
+
+    <h1>Atividade 2 - Do...while</h1>
+    <p id="repetir"></p>
+
+    <script>
+        var cont = 1;
+        var num = '';
+
+        do {
+            num += cont + '<br>';
+            cont++;
+        } while (cont <= 50);
+
+        document.getElementById('repetir').innerHTML = num;
+    </script>
+</body>
+</html>
+```
+
+### Atividade 3 — Usando `while`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atividade 3 - While</title>
+</head>
+<body>
+
+    <h1>Atividade 3 - While</h1>
+    <p id="repetir"></p>
+
+    <script>
+        var cont = 1;
+        var num = '';
+
+        while (cont <= 50) {
+            num += cont + '<br>';
+            cont++;
+        }
+
+        document.getElementById('repetir').innerHTML = num;
+    </script>
+</body>
+</html>
+```
+
+---
+
+## 7. Variáveis Acumuladoras vs. Contadores
+
+- **Contador**: Controla o número de iterações do laço. Ele normalmente é incrementado de 1 em 1 (`cont++`).
+- **Acumulador**: Armazena e atualiza a soma progressiva de valores variáveis a cada repetição (`total = total + valor` ou `total += valor`).
+
+---
+
+## 8. Exercícios Práticos com Acumuladores
+
+### Exercício 1: Somar 10 Números Inteiros (`acumuladora.html`)
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Variável acumuladora</title>
+</head>
+<body>
+
+    <h1>Variável acumuladora</h1>
+    <p id="teste">A soma de todos os números é: </p>
+
+    <script>
+        var cont = 1;
+        var total = 0;   // Acumulador
+        var numero = 0;  // Entrada temporária
+
+        alert('Digite 10 números aleatórios');
+
+        for (cont = 1; cont <= 10; cont++) {
+            numero = parseInt(
+                prompt('Digite o ' + cont +
