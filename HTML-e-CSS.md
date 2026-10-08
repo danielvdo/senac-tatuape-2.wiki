@@ -1122,3 +1122,1083 @@ Exemplo:
 → Web 2.0 = Interação
 
 → Web 3.0 = Dados + Semântica + Inteligência
+
+----
+
+# Introdução ao HTML: Estrutura Básica, Elementos Semânticos, Listas, Imagens e Navegação
+
+---
+
+## Visão Geral
+
+HTML significa **HyperText Markup Language** (Linguagem de Marcação de HiperTexto).
+
+O HTML é uma linguagem de marcação responsável pela **estrutura e organização do conteúdo de uma página web**.
+
+Uma forma simples de entender:
+
+- `<html>` → representa toda a página.
+- `<head>` → contém configurações, metadados e informações da página.
+- `<body>` → contém o conteúdo visível da página.
+- `<footer>` → representa o rodapé de uma página ou seção.
+
+### Analogia com uma casa
+
+Podemos comparar as tecnologias da Web com uma casa:
+
+- **HTML** → estrutura da casa.
+- **CSS** → decoração e aparência.
+- **JavaScript** → funcionalidades e comportamentos.
+
+---
+
+# Tags HTML
+
+As tags HTML são comandos escritos entre os símbolos `<` e `>`.
+
+Normalmente, um elemento HTML possui:
+
+- Tag de abertura.
+- Conteúdo.
+- Tag de fechamento.
+
+Exemplo:
+
+    <p>Este é um parágrafo.</p>
+
+Nesse exemplo:
+
+- `<p>` → tag de abertura.
+- `Este é um parágrafo.` → conteúdo.
+- `</p>` → tag de fechamento.
+
+---
+
+# Atributos
+
+Os atributos fornecem informações adicionais para um elemento HTML.
+
+Eles normalmente são escritos dentro da tag de abertura.
+
+Exemplo:
+
+    <p class="introducao">Este é o conteúdo do parágrafo.</p>
+
+Nesse exemplo:
+
+- `p` → elemento.
+- `class` → atributo.
+- `"introducao"` → valor do atributo.
+
+Outro exemplo:
+
+    <img src="imagem.jpg" alt="Descrição da imagem">
+
+Nesse caso:
+
+- `src` → indica o caminho da imagem.
+- `alt` → fornece uma descrição da imagem.
+
+---
+
+# Estrutura Básica do HTML
+
+Todo documento HTML normalmente começa com uma estrutura semelhante a esta:
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Minha Página</title>
+    </head>
+    <body>
+
+        Conteúdo da página.
+
+    </body>
+    </html>
+
+### Principais elementos
+
+- `<!DOCTYPE html>` → informa que o documento utiliza HTML5.
+- `<html>` → elemento principal do documento.
+- `<head>` → contém informações e configurações da página.
+- `<title>` → define o título exibido na aba do navegador.
+- `<body>` → contém o conteúdo visível da página.
+
+---
+
+# Títulos
+
+O HTML possui seis níveis de títulos:
+
+    <h1>Título principal</h1>
+    <h2>Subtítulo</h2>
+    <h3>Subtítulo menor</h3>
+    <h4>Título nível 4</h4>
+    <h5>Título nível 5</h5>
+    <h6>Título nível 6</h6>
+
+A hierarquia vai de:
+
+`<h1>` → maior importância
+
+até
+
+`<h6>` → menor importância.
+
+O `<h1>` normalmente representa o título principal da página.
+
+---
+
+# Elementos Semânticos
+
+Elementos semânticos ajudam a identificar o significado de cada parte da página.
+
+## `<main>`
+
+Representa o conteúdo principal da página.
+
+    <main>
+        <h1>Conteúdo principal</h1>
+        <p>Este é o conteúdo da página.</p>
+    </main>
+
+## `<section>`
+
+Representa uma seção de conteúdo.
+
+    <section>
+        <h2>Sobre o curso</h2>
+        <p>Informações sobre o curso.</p>
+    </section>
+
+## `<aside>`
+
+Representa um conteúdo relacionado ou complementar.
+
+    <aside>
+        <p>Conteúdo complementar.</p>
+    </aside>
+
+## `<nav>`
+
+Representa uma área de navegação.
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+
+## `<footer>`
+
+Representa o rodapé de uma página ou seção.
+
+    <footer>
+        <p>Todos os direitos reservados.</p>
+    </footer>
+
+---
+
+# Parágrafos
+
+O elemento `<p>` é utilizado para criar parágrafos.
+
+Exemplo:
+
+    <p>
+        HTML é utilizado para estruturar páginas da Web.
+    </p>
+
+---
+
+# Formatação de Texto
+
+## `<b>`
+
+Deixa o texto em negrito visualmente.
+
+    <b>Texto em negrito</b>
+
+## `<i>`
+
+Deixa o texto em itálico visualmente.
+
+    <i>Texto em itálico</i>
+
+Também existem elementos semânticos:
+
+## `<strong>`
+
+Indica que o conteúdo possui forte importância.
+
+    <strong>Texto importante</strong>
+
+## `<em>`
+
+Indica ênfase no conteúdo.
+
+    <em>Texto enfatizado</em>
+
+### Diferença
+
+`<b>` e `<i>` estão relacionados principalmente à apresentação visual.
+
+`<strong>` e `<em>` também possuem significado semântico.
+
+---
+
+# Imagens
+
+Para inserir uma imagem utilizamos o elemento `<img>`.
+
+Exemplo:
+
+    <img src="imagem.jpg" alt="Descrição da imagem">
+
+Podemos utilizar atributos como:
+
+- `src` → caminho da imagem.
+- `alt` → descrição alternativa da imagem.
+- `width` → largura.
+- `height` → altura.
+
+Exemplo:
+
+    <img src="bolinFUBA.jpg" alt="Bolo de fubá" width="100" height="100">
+
+O elemento `<img>` não precisa de uma tag de fechamento.
+
+---
+
+# Listas
+
+O HTML possui diferentes tipos de listas.
+
+## Lista não ordenada
+
+Utiliza:
+
+    <ul>
+
+Cada item é criado com:
+
+    <li>
+
+Exemplo:
+
+    <ul>
+        <li>Farinha</li>
+        <li>Açúcar</li>
+        <li>Leite</li>
+        <li>Ovos</li>
+    </ul>
+
+A lista normalmente aparece com marcadores.
+
+---
+
+# Lista ordenada
+
+Utiliza:
+
+    <ol>
+
+Cada item também utiliza:
+
+    <li>
+
+Exemplo:
+
+    <ol>
+        <li>Misture os ingredientes.</li>
+        <li>Coloque a massa em uma forma.</li>
+        <li>Leve ao forno.</li>
+    </ol>
+
+A lista normalmente aparece numerada.
+
+---
+
+# Links
+
+Para criar links utilizamos o elemento `<a>`.
+
+Exemplo:
+
+    <a href="https://www.google.com">Google</a>
+
+O atributo:
+
+`href`
+
+define o destino do link.
+
+---
+
+# Links Internos
+
+Também podemos criar links para partes específicas da mesma página utilizando o atributo `id`.
+
+Exemplo:
+
+    <h2 id="introducao">Introdução</h2>
+
+Depois podemos criar um link para essa parte:
+
+    <a href="#introducao">Ir para Introdução</a>
+
+O símbolo `#` indica que estamos apontando para um `id` dentro da página.
+
+---
+
+# Links Entre Arquivos
+
+Também podemos acessar uma parte específica de outro arquivo HTML.
+
+Exemplo:
+
+    <a href="terceiroarquivo.html#ingredientes">
+        Ver ingredientes
+    </a>
+
+Nesse caso:
+
+- `terceiroarquivo.html` → arquivo que será aberto.
+- `#ingredientes` → local específico dentro desse arquivo.
+
+No arquivo de destino precisamos ter um elemento com esse `id`:
+
+    <h2 id="ingredientes">Ingredientes</h2>
+
+---
+
+# Primeiro Arquivo: primeiroarquivo.html
+
+Exemplo de uma estrutura HTML básica:
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Primeiro Arquivo</title>
+    </head>
+    <body>
+
+        <h1>Minha primeira página HTML</h1>
+
+        <p>
+            Esta é uma página criada utilizando HTML.
+        </p>
+
+    </body>
+    </html>
+
+---
+
+# Segundo Arquivo: segundoarquivo.html
+
+Exemplo utilizando diferentes elementos semânticos:
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Segundo Arquivo</title>
+    </head>
+    <body>
+
+        <main>
+
+            <section>
+                <h1>Sobre a página</h1>
+
+                <p>
+                    Esta é uma seção da página.
+                </p>
+            </section>
+
+            <section>
+                <h2>Informações</h2>
+
+                <p>
+                    Aqui estão algumas informações adicionais.
+                </p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Rodapé da página.</p>
+        </footer>
+
+    </body>
+    </html>
+
+---
+
+# Terceiro Arquivo: terceiroarquivo.html
+
+Exemplo de uma página contendo uma receita de bolo de fubá:
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Receita de Bolo de Fubá</title>
+    </head>
+    <body>
+
+        <main>
+
+            <h1>Receita de Bolo de Fubá</h1>
+
+            <img
+                src="bolinFUBA.jpg"
+                alt="Bolo de fubá"
+                width="100"
+                height="100"
+            >
+
+            <h2 id="ingredientes">Ingredientes</h2>
+
+            <ul>
+                <li>2 xícaras de fubá</li>
+                <li>1 xícara de farinha de trigo</li>
+                <li>2 xícaras de açúcar</li>
+                <li>3 ovos</li>
+                <li>1 xícara de leite</li>
+                <li>1 colher de fermento</li>
+            </ul>
+
+            <h2 id="mododepreparo">Modo de Preparo</h2>
+
+            <ol>
+                <li>Misture os ingredientes.</li>
+                <li>Adicione os ovos e o leite.</li>
+                <li>Misture bem a massa.</li>
+                <li>Adicione o fermento.</li>
+                <li>Coloque a massa em uma forma.</li>
+                <li>Leve ao forno até assar.</li>
+            </ol>
+
+        </main>
+
+        <footer>
+            <p>Entre em contato para mais informações.</p>
+        </footer>
+
+    </body>
+    </html>
+
+---
+
+# Quarto Arquivo: quartoarquivo.html
+
+Exemplo utilizando `<aside>` e `<nav>` para criar uma área de navegação:
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Navegação</title>
+    </head>
+    <body>
+
+        <main>
+
+            <h1>Menu de Navegação</h1>
+
+            <aside>
+
+                <nav>
+
+                    <ul>
+                        <li>
+                            <a href="#introducao">
+                                Introdução
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="terceiroarquivo.html#ingredientes">
+                                Ingredientes
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="terceiroarquivo.html#mododepreparo">
+                                Modo de Preparo
+                            </a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+            </aside>
+
+            <section>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>
+                    Esta página apresenta exemplos de navegação utilizando HTML.
+                </p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Rodapé da página.</p>
+        </footer>
+
+    </body>
+    </html>
+
+---
+
+# Entendendo os Principais Elementos
+
+## `<!DOCTYPE html>`
+
+Indica que o documento utiliza HTML5.
+
+## `<html>`
+
+É o elemento principal que envolve todo o documento HTML.
+
+## `<head>`
+
+Contém informações que não aparecem diretamente como conteúdo principal da página.
+
+Pode conter:
+
+- `<title>`
+- `<meta>`
+- `<link>`
+- `<style>`
+- outras configurações.
+
+## `<title>`
+
+Define o título mostrado na aba do navegador.
+
+Exemplo:
+
+    <title>Minha Página</title>
+
+## `<body>`
+
+Contém o conteúdo visível da página.
+
+## `<h1>` até `<h6>`
+
+Criam títulos e subtítulos.
+
+## `<p>`
+
+Cria parágrafos.
+
+## `<img>`
+
+Insere imagens.
+
+## `<ul>`
+
+Cria uma lista não ordenada.
+
+## `<ol>`
+
+Cria uma lista ordenada.
+
+## `<li>`
+
+Representa um item de uma lista.
+
+## `<a>`
+
+Cria links.
+
+## `<nav>`
+
+Representa uma área de navegação.
+
+## `<aside>`
+
+Representa conteúdo complementar.
+
+## `<footer>`
+
+Representa o rodapé de uma página ou seção.
+
+---
+
+# Atributos Importantes
+
+| Atributo | Função |
+|---|---|
+| `src` | Define o caminho de uma imagem ou outro recurso |
+| `alt` | Descrição alternativa de uma imagem |
+| `href` | Define o destino de um link |
+| `id` | Identifica um elemento dentro da página |
+| `class` | Define uma classe para um ou mais elementos |
+| `width` | Define a largura |
+| `height` | Define a altura |
+
+---
+
+# Diferença Entre `<ul>` e `<ol>`
+
+### `<ul>`
+
+É utilizada quando a ordem dos elementos não é importante.
+
+Exemplo:
+
+    <ul>
+        <li>Arroz</li>
+        <li>Feijão</li>
+        <li>Carne</li>
+    </ul>
+
+### `<ol>`
+
+É utilizada quando a ordem dos elementos é importante.
+
+Exemplo:
+
+    <ol>
+        <li>Primeiro passo</li>
+        <li>Segundo passo</li>
+        <li>Terceiro passo</li>
+    </ol>
+
+---
+
+# Diferença Entre `<b>` e `<strong>`
+
+### `<b>`
+
+É utilizado principalmente para deixar o texto visualmente em negrito.
+
+    <b>Texto em negrito</b>
+
+### `<strong>`
+
+Indica que o texto possui forte importância semântica.
+
+    <strong>Texto importante</strong>
+
+---
+
+# Diferença Entre `<i>` e `<em>`
+
+### `<i>`
+
+Representa texto em itálico visualmente.
+
+    <i>Texto em itálico</i>
+
+### `<em>`
+
+Representa uma ênfase semântica.
+
+    <em>Texto enfatizado</em>
+
+---
+
+# Estrutura de Pastas no VS Code
+
+Para organizar os arquivos do projeto, podemos criar uma pasta chamada:
+
+`projetos-html`
+
+Dentro dela podemos ter:
+
+    projetos-html/
+    |
+    |-- primeiroarquivo.html
+    |-- segundoarquivo.html
+    |-- terceiroarquivo.html
+    |-- quartoarquivo.html
+    |-- bolinFUBA.jpg
+
+Essa organização facilita o trabalho com os arquivos HTML e imagens.
+
+---
+
+# Configurando o Projeto no VS Code
+
+## 1. Criar a pasta
+
+Crie uma pasta chamada:
+
+`projetos-html`
+
+## 2. Abrir no VS Code
+
+Abra essa pasta no Visual Studio Code.
+
+## 3. Criar os arquivos
+
+Crie:
+
+- `primeiroarquivo.html`
+- `segundoarquivo.html`
+- `terceiroarquivo.html`
+- `quartoarquivo.html`
+
+## 4. Adicionar a imagem
+
+Coloque a imagem:
+
+`bolinFUBA.jpg`
+
+na pasta do projeto.
+
+## 5. Abrir no navegador
+
+Os arquivos HTML podem ser abertos diretamente no navegador.
+
+Também é possível utilizar uma extensão como **Live Server** para visualizar as alterações automaticamente.
+
+---
+
+# Caminhos de Arquivos
+
+É importante entender como indicar o caminho de imagens e outros arquivos.
+
+## Mesmo diretório
+
+Se a imagem estiver na mesma pasta:
+
+    <img src="bolinFUBA.jpg" alt="Bolo de fubá">
+
+## Dentro de uma pasta
+
+Se a imagem estiver dentro de uma pasta chamada `imagens`:
+
+    <img src="imagens/bolinFUBA.jpg" alt="Bolo de fubá">
+
+## Caminho absoluto
+
+Também podemos utilizar uma URL:
+
+    <img src="https://site.com/imagens/bolo.png" alt="Bolo">
+
+---
+
+# Acessibilidade
+
+O HTML também é importante para tornar páginas acessíveis.
+
+Um exemplo é utilizar o atributo `alt` nas imagens.
+
+Exemplo:
+
+    <img src="bolo.jpg" alt="Bolo de fubá em um prato">
+
+O texto alternativo ajuda pessoas que utilizam leitores de tela a compreender o conteúdo da imagem.
+
+Além disso, utilizar elementos semânticos como:
+
+- `<main>`
+- `<nav>`
+- `<section>`
+- `<aside>`
+- `<footer>`
+
+ajuda na organização e acessibilidade da página.
+
+---
+
+# Erros Comuns
+
+## Erro 1: esquecer o espaço entre elemento e atributo
+
+Errado:
+
+    <imgsrc="imagem.jpg">
+
+Correto:
+
+    <img src="imagem.jpg">
+
+Outro exemplo:
+
+Errado:
+
+    <ahref="pagina.html">
+
+Correto:
+
+    <a href="pagina.html">
+
+---
+
+## Erro 2: colocar o `<footer>` fora do `<body>`
+
+Errado:
+
+    <body>
+        <h1>Minha página</h1>
+    </body>
+
+    <footer>
+        Rodapé
+    </footer>
+
+Correto:
+
+    <body>
+
+        <h1>Minha página</h1>
+
+        <footer>
+            Rodapé
+        </footer>
+
+    </body>
+
+---
+
+## Erro 3: fechar uma tag de forma incorreta
+
+Errado:
+
+    <./p>
+
+Errado:
+
+    <p\>
+
+Correto:
+
+    </p>
+
+Exemplo completo:
+
+    <p>
+        Texto do parágrafo.
+    </p>
+
+---
+
+## Erro 4: esquecer o atributo `alt`
+
+Embora uma imagem possa funcionar sem `alt`, o ideal é fornecer texto alternativo quando a imagem possui significado.
+
+Exemplo:
+
+    <img src="bolo.jpg" alt="Bolo de fubá">
+
+Para imagens puramente decorativas, pode ser utilizado:
+
+    <img src="decoracao.jpg" alt="">
+
+---
+
+# HTML Semântico
+
+HTML semântico significa utilizar elementos de acordo com o significado do conteúdo.
+
+Por exemplo:
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+
+É mais significativo do que simplesmente colocar todos os links dentro de uma `<div>`.
+
+Alguns elementos semânticos importantes:
+
+- `<main>` → conteúdo principal.
+- `<section>` → seção de conteúdo.
+- `<nav>` → navegação.
+- `<aside>` → conteúdo complementar.
+- `<footer>` → rodapé.
+
+---
+
+# Links com `id`
+
+Podemos criar uma navegação dentro da própria página.
+
+Primeiro criamos um `id`:
+
+    <h2 id="ingredientes">Ingredientes</h2>
+
+Depois criamos o link:
+
+    <a href="#ingredientes">
+        Ir para Ingredientes
+    </a>
+
+Quando o usuário clicar no link, o navegador irá procurar o elemento que possui:
+
+`id="ingredientes"`
+
+---
+
+# Mapa Mental
+
+## HTML
+
+→ Estrutura da página
+
+### Estrutura básica
+
+→ `<!DOCTYPE html>`
+
+→ `<html>`
+
+→ `<head>`
+
+→ `<body>`
+
+### Cabeçalho e títulos
+
+→ `<h1>`
+
+→ `<h2>`
+
+→ `<h3>`
+
+→ `<h4>`
+
+→ `<h5>`
+
+→ `<h6>`
+
+### Texto
+
+→ `<p>`
+
+→ `<b>`
+
+→ `<i>`
+
+→ `<strong>`
+
+→ `<em>`
+
+### Imagens
+
+→ `<img>`
+
+→ `src`
+
+→ `alt`
+
+→ `width`
+
+→ `height`
+
+### Listas
+
+→ `<ul>`
+
+→ `<ol>`
+
+→ `<li>`
+
+### Links
+
+→ `<a>`
+
+→ `href`
+
+→ `id`
+
+### Elementos semânticos
+
+→ `<main>`
+
+→ `<section>`
+
+→ `<nav>`
+
+→ `<aside>`
+
+→ `<footer>`
+
+---
+
+# Guia Rápido para Memorizar
+
+| Elemento | Função |
+|---|---|
+| `<!DOCTYPE html>` | Define HTML5 |
+| `<html>` | Documento HTML |
+| `<head>` | Configurações e metadados |
+| `<title>` | Título da aba |
+| `<body>` | Conteúdo visível |
+| `<h1>` | Título principal |
+| `<h2>` | Subtítulo |
+| `<p>` | Parágrafo |
+| `<img>` | Imagem |
+| `<ul>` | Lista não ordenada |
+| `<ol>` | Lista ordenada |
+| `<li>` | Item da lista |
+| `<a>` | Link |
+| `<main>` | Conteúdo principal |
+| `<section>` | Seção |
+| `<nav>` | Navegação |
+| `<aside>` | Conteúdo complementar |
+| `<footer>` | Rodapé |
+
+---
+
+# Resumo
+
+HTML é responsável pela **estrutura das páginas Web**.
+
+A estrutura básica utiliza:
+
+`<!DOCTYPE html> → <html> → <head> + <body>`
+
+Os principais elementos estudados foram:
+
+- Títulos com `<h1>` até `<h6>`.
+- Parágrafos com `<p>`.
+- Imagens com `<img>`.
+- Listas com `<ul>`, `<ol>` e `<li>`.
+- Links com `<a>`.
+- Navegação com `<nav>`.
+- Conteúdo principal com `<main>`.
+- Seções com `<section>`.
+- Conteúdo complementar com `<aside>`.
+- Rodapé com `<footer>`.
+
+Também aprendemos a utilizar atributos como:
+
+- `src`
+- `alt`
+- `href`
+- `id`
+- `class`
+- `width`
+- `height`
+
+Os elementos semânticos ajudam a organizar melhor o conteúdo e contribuem para a acessibilidade.
+
+---
+
+# HTML, CSS e JavaScript
+
+Uma forma simples de memorizar:
+
+**HTML** → estrutura
+
+**CSS** → aparência
+
+**JavaScript** → comportamento
+
+Exemplo:
+
+Uma página de site pode utilizar:
+
+- HTML para criar os textos, imagens, botões e estrutura.
+- CSS para definir cores, tamanhos, posições e aparência.
+- JavaScript para criar interações e funcionalidades.
+
+Assim, as três tecnologias trabalham juntas para construir páginas Web completas.
