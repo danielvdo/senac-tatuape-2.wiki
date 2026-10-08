@@ -1504,3 +1504,825 @@ public class Steve {
 Analisando a linha de criação de um objeto para entender como o Java opera na memória:
 ```java
 Carro ferrari = new Carro();
+
+-----
+
+# Construtores, Herança, Polimorfismo e Modificadores de Acesso em Java
+
+---
+
+## Visão Geral
+
+Nesta aula, avancei significativamente no estudo da **Programação Orientada a Objetos (POO)** em Java.
+
+Explorei recursos essenciais para a construção de sistemas reais e profissionais:
+
+1. **Métodos Construtores:** inicializam objetos com valores padrão ou valores obrigatórios no momento de sua criação (`new`).
+2. **Palavra-chave `this`:** diferencia atributos do objeto de parâmetros locais.
+3. **Biblioteca `Random`:** utiliza a classe `java.util.Random` para gerar dados aleatórios.
+4. **Herança (`extends`):** permite reutilizar atributos e métodos de uma classe mãe (superclasse) em uma classe filha (subclasse).
+5. **Polimorfismo (Sobrescrita de Método):** permite redefinir o comportamento de um método herdado em uma subclasse.
+6. **Modificadores de Acesso:** `private`, `default`, `protected` e `public` controlam a visibilidade de atributos e métodos.
+7. **Projeto "Agência Bancária":** início da criação de uma estrutura organizada em múltiplos pacotes, como `contas` e `seguros`.
+
+---
+
+# Entendendo os Conceitos
+
+## Construtores
+
+O **construtor** é um bloco especial de código executado automaticamente quando um objeto é criado utilizando a palavra-chave `new`.
+
+### Analogia da Certidão de Nascimento
+
+Quando um bebê nasce, ele precisa sair do hospital com um registro inicial, como nome, data e número de registro.
+
+O construtor funciona de maneira semelhante: ele permite definir o estado inicial do objeto no momento em que ele é criado.
+
+---
+
+## Herança (`extends`)
+
+A herança permite criar novas classes baseadas em classes existentes, aproveitando atributos e métodos que já foram desenvolvidos.
+
+### Analogia da Genética
+
+Um filho pode herdar características dos pais, como cor dos olhos e altura, mas também pode desenvolver características próprias.
+
+Na POO, uma classe filha pode:
+
+- Herdar atributos.
+- Herdar métodos.
+- Adicionar novos atributos.
+- Adicionar novos métodos.
+- Sobrescrever métodos herdados.
+
+Exemplo:
+
+    public class Aviao extends Carro
+
+Nesse caso, `Aviao` é a subclasse e `Carro` é a superclasse.
+
+---
+
+## Polimorfismo (Sobrescrita / Overriding)
+
+A palavra **polimorfismo** significa "muitas formas".
+
+Na prática, permite que um método herdado tenha um comportamento diferente na classe filha.
+
+### Analogia do Acelerar
+
+Tanto um carro quanto um avião podem executar a ação de **acelerar**.
+
+No carro:
+
+    Vrummmmm...........
+
+No avião:
+
+    _______-------
+
+O método possui o mesmo nome, mas apresenta comportamentos diferentes.
+
+---
+
+## Modificadores de Acesso
+
+Os modificadores de acesso controlam a visibilidade dos membros de uma classe, como atributos e métodos.
+
+### Analogia da Casa e do Condomínio
+
+- `private` → objetos pessoais dentro do seu quarto.
+- `default` → área comum do apartamento.
+- `protected` → área acessível para membros do mesmo pacote e subclasses.
+- `public` → área pública que qualquer pessoa pode acessar.
+
+---
+
+# Conceitos Fundamentais
+
+## Construtores em Java
+
+Os construtores possuem algumas características importantes:
+
+- Possuem obrigatoriamente o mesmo nome da classe.
+- Não possuem tipo de retorno.
+- Não utilizam `void`.
+- Podem receber parâmetros.
+- Podem ser sobrecarregados.
+
+### Exemplo
+
+    public Carro() {
+        System.out.println("Carro criado!");
+    }
+
+Outro construtor da mesma classe pode receber parâmetros:
+
+    public Carro(int ano, String cor) {
+        this.ano = ano;
+        this.cor = cor;
+    }
+
+Isso é chamado de **sobrecarga de construtores**.
+
+---
+
+# A Palavra-chave `this`
+
+A palavra-chave `this` representa o **objeto atual**.
+
+Ela é muito utilizada quando o parâmetro do construtor possui o mesmo nome do atributo.
+
+Exemplo:
+
+    this.ano = ano;
+
+Nesse caso:
+
+- `this.ano` → atributo do objeto.
+- `ano` → parâmetro recebido pelo construtor.
+
+Outro exemplo:
+
+    this.cor = cor;
+
+Nesse caso:
+
+- `this.cor` → atributo da classe.
+- `cor` → valor recebido pelo parâmetro.
+
+---
+
+# A Classe `java.util.Random`
+
+A classe `Random` faz parte da biblioteca padrão do Java e pode ser utilizada para gerar números aleatórios.
+
+Para utilizá-la:
+
+    import java.util.Random;
+
+Depois podemos criar um objeto:
+
+    Random gerador = new Random();
+
+E gerar um número aleatório:
+
+    int numero = gerador.nextInt(1000);
+
+O método:
+
+    nextInt(1000)
+
+gera um número inteiro entre:
+
+`0` e `999`.
+
+---
+
+# A Palavra-chave `extends`
+
+A palavra-chave `extends` estabelece uma relação de herança entre duas classes.
+
+Exemplo:
+
+    public class Aviao extends Carro
+
+Nesse exemplo:
+
+- `Aviao` → subclasse.
+- `Carro` → superclasse.
+- `extends` → estabelece a herança.
+
+A subclasse pode utilizar membros herdados que estejam acessíveis de acordo com os modificadores de acesso.
+
+---
+
+# Polimorfismo por Sobrescrita
+
+A sobrescrita acontece quando uma classe filha redefine um método herdado da classe mãe.
+
+Exemplo:
+
+    @Override
+    void acelerar() {
+        System.out.println("_______-------");
+    }
+
+A anotação `@Override` indica ao compilador que o método está sobrescrevendo um método existente na superclasse.
+
+---
+
+# Código / Exemplos Práticos
+
+## Exemplo 1: Classe Modelo com Construtores e Random
+
+### `Carro.java`
+
+    package aula04;
+
+    import java.util.Random;
+
+    /**
+     * Classe modelo Carro demonstrando o uso de construtores
+     * e da classe Random.
+     */
+    public class Carro {
+
+        // Atributos
+        int ano;
+        String cor;
+
+        /**
+         * Construtor padrão.
+         * Executado quando fazemos: new Carro();
+         */
+        public Carro() {
+
+            Random gerador = new Random();
+
+            int chassi = gerador.nextInt(1000);
+
+            System.out.println("Chassi: " + chassi);
+        }
+
+        /**
+         * Construtor sobrecarregado com parâmetros.
+         */
+        public Carro(int ano, String cor) {
+
+            this.ano = ano;
+            this.cor = cor;
+
+            Random gerador = new Random();
+
+            int chassi = gerador.nextInt(1000);
+
+            System.out.println("Chassi: " + chassi);
+        }
+
+        // Métodos de comportamento
+
+        void ligar() {
+            System.out.println("Engine ON..........");
+        }
+
+        void desligar() {
+            System.out.println("Engine OFF.........");
+        }
+
+        void acelerar() {
+            System.out.println("Vrummmmm...........");
+        }
+    }
+
+---
+
+# Exemplo 2: Instanciando com Construtor Parametrizado
+
+### `Brasilia.java`
+
+    package aula04;
+
+    public class Brasilia {
+
+        public static void main(String[] args) {
+
+            // Criação do objeto utilizando o construtor com parâmetros
+            Carro brasilia = new Carro(1988, "Roxo");
+
+            System.out.println("Carro Brasília");
+            System.out.println("Ano: " + brasilia.ano);
+            System.out.println("Cor: " + brasilia.cor);
+
+            // Executando os métodos
+            brasilia.ligar();
+            brasilia.acelerar();
+            brasilia.desligar();
+        }
+    }
+
+---
+
+# Exemplo 3: Herança e Polimorfismo
+
+### `Aviao.java`
+
+    package aula04;
+
+    /**
+     * Classe Aviao que herda características de Carro.
+     */
+    public class Aviao extends Carro {
+
+        // Atributo específico de Aviao
+        double envergadura;
+
+        // Método específico de Aviao
+        void aterrizar() {
+            System.out.println("------_____");
+        }
+
+        /**
+         * Polimorfismo por sobrescrita.
+         *
+         * O método acelerar() foi herdado de Carro,
+         * mas recebeu um comportamento específico para Aviao.
+         */
+        @Override
+        void acelerar() {
+            System.out.println("_______-------");
+        }
+    }
+
+---
+
+# Exemplo 4: Testando a Subclasse e o Polimorfismo
+
+### `Embraer.java`
+
+    package aula04;
+
+    public class Embraer {
+
+        public static void main(String[] args) {
+
+            // Instanciação da subclasse Aviao
+            Aviao embraer = new Aviao();
+
+            // Atributos herdados da classe Carro
+            embraer.ano = 2000;
+            embraer.cor = "Amarelo";
+
+            // Atributo próprio da classe Aviao
+            embraer.envergadura = 11;
+
+            System.out.println("Avião Embraer");
+            System.out.println("Ano: " + embraer.ano);
+            System.out.println("Cor: " + embraer.cor);
+            System.out.println("Envergadura: " + embraer.envergadura + "m");
+
+            // Métodos herdados
+            embraer.ligar();
+
+            // Método sobrescrito
+            embraer.acelerar();
+
+            // Método próprio de Aviao
+            embraer.aterrizar();
+
+            // Método herdado
+            embraer.desligar();
+        }
+    }
+
+---
+
+# Desmontando o Código
+
+## A. Construtor Parametrizado e `this`
+
+    public Carro(int ano, String cor) {
+        this.ano = ano;
+        this.cor = cor;
+    }
+
+### 1. `public Carro`
+
+É um construtor público.
+
+O nome `Carro` é exatamente igual ao nome da classe.
+
+### 2. `(int ano, String cor)`
+
+São os parâmetros recebidos pelo construtor.
+
+Eles permitem criar um objeto já com valores definidos.
+
+Exemplo:
+
+    new Carro(1988, "Roxo");
+
+### 3. `this.ano = ano`
+
+- `this.ano` → atributo pertencente ao objeto.
+- `ano` → parâmetro recebido pelo construtor.
+
+### 4. `this.cor = cor`
+
+- `this.cor` → atributo do objeto.
+- `cor` → parâmetro recebido.
+
+---
+
+# Desmontando a Declaração de Herança
+
+    public class Aviao extends Carro {
+        ...
+    }
+
+### 1. `public class Aviao`
+
+Declara a classe chamada `Aviao`.
+
+### 2. `extends`
+
+Estabelece uma relação de herança.
+
+### 3. `Carro`
+
+É a superclasse da classe `Aviao`.
+
+A classe `Aviao` poderá utilizar membros herdados que estejam acessíveis.
+
+---
+
+# Passo a Passo
+
+## Passo 1: Organizando Imports Automaticamente no Eclipse
+
+Quando utilizamos `Random` pela primeira vez, precisamos importar a classe:
+
+    import java.util.Random;
+
+No Eclipse, podemos utilizar o atalho:
+
+**`Ctrl + Shift + O`**
+
+Esse comando organiza os imports do arquivo e adiciona as bibliotecas necessárias quando possível.
+
+### Exemplo
+
+Se digitarmos:
+
+    Random gerador = new Random();
+
+O Eclipse poderá adicionar automaticamente:
+
+    import java.util.Random;
+
+---
+
+# Passo 2: Criando o Projeto "Agência Bancária"
+
+Para praticar encapsulamento e modificadores de acesso, podemos criar um novo projeto no Eclipse.
+
+### Procedimento
+
+1. Acesse `File`.
+2. Clique em `New`.
+3. Selecione `Java Project`.
+4. Nomeie o projeto como `AgenciaBancaria`.
+5. Desmarque a opção `Create module-info.java`.
+6. Clique em `Finish`.
+7. Clique com o botão direito em `src`.
+8. Selecione `New` → `Package`.
+9. Crie o pacote `contas`.
+10. Crie outro pacote chamado `seguros`.
+
+### Estrutura
+
+    AgenciaBancaria
+    |
+    └── src
+        |
+        ├── contas
+        |
+        └── seguros
+
+---
+
+# Modificadores de Acesso
+
+Os quatro principais modificadores de acesso são:
+
+- `private`
+- `default`
+- `protected`
+- `public`
+
+---
+
+## Matriz de Visibilidade
+
+| Modificador | Própria Classe | Mesmo Pacote | Subclasses em Outros Pacotes | Qualquer Classe |
+|---|---|---|---|---|
+| `private` | Sim | Não | Não | Não |
+| `default` | Sim | Sim | Não | Não |
+| `protected` | Sim | Sim | Sim | Não |
+| `public` | Sim | Sim | Sim | Sim |
+
+---
+
+# `private`
+
+O membro pode ser acessado somente dentro da própria classe.
+
+Exemplo:
+
+    private double salario;
+
+Outra classe não poderá acessar diretamente esse atributo.
+
+---
+
+# `default`
+
+Quando nenhum modificador é declarado, temos o acesso padrão, também chamado de **package-private**.
+
+Exemplo:
+
+    int idade;
+
+O membro pode ser acessado por classes que estejam no mesmo pacote.
+
+---
+
+# `protected`
+
+Permite acesso:
+
+- Dentro da própria classe.
+- Dentro do mesmo pacote.
+- Por subclasses, inclusive em outros pacotes, respeitando as regras de acesso de Java.
+
+Exemplo:
+
+    protected String nome;
+
+---
+
+# `public`
+
+É o modificador mais aberto.
+
+Exemplo:
+
+    public String nome;
+
+O membro pode ser acessado por classes de outros pacotes, desde que a classe também seja acessível.
+
+---
+
+# Erros Comuns e Cuidados
+
+## 1. Colocar Tipo de Retorno em um Construtor
+
+Um construtor **não possui tipo de retorno**.
+
+### Incorreto
+
+    public void Carro() {
+        System.out.println("Criando carro...");
+    }
+
+Nesse caso, `Carro()` não é um construtor.
+
+Ele será interpretado como um método chamado `Carro`.
+
+### Correto
+
+    public Carro() {
+        System.out.println("Criando carro...");
+    }
+
+---
+
+# 2. Esquecer a Anotação `@Override`
+
+A anotação `@Override` ajuda o compilador a verificar se realmente estamos sobrescrevendo um método da superclasse.
+
+### Sem `@Override`
+
+    void acelera() {
+        ...
+    }
+
+Se o método correto da classe mãe for:
+
+    void acelerar() {
+        ...
+    }
+
+O Java entenderá que `acelera()` é um método diferente.
+
+### Com `@Override`
+
+    @Override
+    void acelerar() {
+        ...
+    }
+
+Se o nome ou assinatura estiver incorreto, o compilador poderá informar o problema.
+
+---
+
+# Herança Simples em Java
+
+Java não permite herança múltipla de classes.
+
+Uma classe pode ter apenas uma superclasse direta.
+
+### Incorreto
+
+    public class Aviao extends Carro, VeiculoAereo {
+        ...
+    }
+
+Isso não é permitido.
+
+### Correto
+
+Podemos criar uma cadeia de herança:
+
+    public class Veiculo {
+        ...
+    }
+
+    public class Carro extends Veiculo {
+        ...
+    }
+
+    public class Aviao extends Carro {
+        ...
+    }
+
+Nesse exemplo:
+
+`Veiculo` → superclasse de `Carro`
+
+`Carro` → superclasse de `Aviao`
+
+`Aviao` → subclasse de `Carro`
+
+---
+
+# Por que Java não possui Herança Múltipla de Classes?
+
+Uma das razões está relacionada ao chamado **Problema do Diamante**.
+
+Imagine uma classe que herda de duas classes diferentes e ambas possuem um método com o mesmo nome.
+
+O compilador poderia ter dificuldade para determinar qual implementação deveria ser utilizada.
+
+Para trabalhar com múltiplos comportamentos, Java utiliza **interfaces**, que são estudadas posteriormente.
+
+---
+
+# Resumo Relâmpago
+
+1. **Construtores** são responsáveis por inicializar objetos no momento em que são criados com `new`.
+2. Um construtor possui o mesmo nome da classe.
+3. Construtores não possuem tipo de retorno.
+4. É possível criar vários construtores na mesma classe utilizando sobrecarga.
+5. A palavra-chave `this` representa o objeto atual.
+6. `Random` permite gerar números aleatórios.
+7. `extends` estabelece uma relação de herança.
+8. A subclasse pode reutilizar membros acessíveis da superclasse.
+9. **Polimorfismo** permite que um método herdado tenha um comportamento específico na subclasse.
+10. `@Override` indica que um método está sendo sobrescrito.
+11. Java possui herança simples entre classes.
+12. Os modificadores de acesso são `private`, `default`, `protected` e `public`.
+13. `Ctrl + Shift + O` organiza os imports no Eclipse.
+
+---
+
+# Guia Rápido de Memorização
+
+## Atalhos do Eclipse
+
+### `Ctrl + Shift + O`
+
+Organiza os imports do arquivo.
+
+### `Ctrl + F11`
+
+Executa a aplicação Java.
+
+---
+
+# Sintaxe de Herança e Sobrescrita
+
+### Classe Mãe
+
+    public class Veiculo {
+
+        void mover() {
+            System.out.println("Veículo se movendo.");
+        }
+    }
+
+### Classe Filha
+
+    public class Carro extends Veiculo {
+
+        @Override
+        void mover() {
+            System.out.println("Carro se movendo.");
+        }
+    }
+
+---
+
+# Regra dos Modificadores de Acesso
+
+### `private`
+
+Somente a própria classe pode acessar diretamente.
+
+### `default`
+
+Classes do mesmo pacote podem acessar.
+
+### `protected`
+
+A própria classe, classes do mesmo pacote e subclasses podem acessar conforme as regras de Java.
+
+### `public`
+
+Pode ser acessado por classes que tenham acesso à classe e ao membro.
+
+---
+
+# Mapa Mental
+
+## POO em Java
+
+### Construtores
+
+→ Inicializam objetos
+
+→ Mesmo nome da classe
+
+→ Sem tipo de retorno
+
+→ Podem ser sobrecarregados
+
+### `this`
+
+→ Representa o objeto atual
+
+→ Diferencia atributo e parâmetro
+
+### `Random`
+
+→ Gera números aleatórios
+
+→ `nextInt(1000)`
+
+→ Valores de `0` até `999`
+
+### Herança
+
+→ `extends`
+
+→ Superclasse
+
+→ Subclasse
+
+→ Reutilização de código
+
+### Polimorfismo
+
+→ Sobrescrita
+
+→ `@Override`
+
+→ Mesmo método
+
+→ Comportamento diferente
+
+### Modificadores
+
+→ `private`
+
+→ `default`
+
+→ `protected`
+
+→ `public`
+
+---
+
+# Conclusão
+
+Nesta aula foram estudados conceitos fundamentais da Programação Orientada a Objetos em Java.
+
+Os principais conceitos são:
+
+**Construtores** → inicializam objetos.
+
+**`this`** → representa o objeto atual.
+
+**`Random`** → gera valores aleatórios.
+
+**`extends`** → permite herança.
+
+**`@Override`** → indica sobrescrita de métodos.
+
+**Polimorfismo** → permite diferentes comportamentos para métodos herdados.
+
+**Modificadores de acesso** → controlam a visibilidade dos membros.
+
+Esses conceitos são fundamentais para avançar no desenvolvimento de sistemas Java maiores e mais organizados.
