@@ -2202,3 +2202,608 @@ Uma página de site pode utilizar:
 - JavaScript para criar interações e funcionalidades.
 
 Assim, as três tecnologias trabalham juntas para construir páginas Web completas.
+
+----
+
+# Mídias na Web: Áudio, Vídeo, Imagens Responsivas e Elementos Semânticos
+
+---
+
+## Visão Geral
+
+Nesta aula, aprendi como incorporar recursos de multimídia, como áudio, vídeo e imagens responsivas, diretamente em páginas HTML5.
+
+Antes do HTML5, a reprodução de áudio e vídeo na Web dependia frequentemente de plugins externos, como o antigo Adobe Flash Player. Atualmente, os navegadores modernos oferecem suporte nativo a elementos como `<audio>` e `<video>`.
+
+Também aprendi a utilizar imagens responsivas com o atributo `srcset` e a agrupar imagens com suas respectivas legendas utilizando os elementos semânticos `<figure>` e `<figcaption>`.
+
+### Principais conceitos estudados
+
+1. **Áudio (`<audio>`):** permite incorporar arquivos de áudio em páginas HTML.
+2. **Vídeo (`<video>`):** permite incorporar vídeos diretamente na página.
+3. **Fonte de mídia (`<source>`):** define os arquivos que podem ser reproduzidos.
+4. **Imagens semânticas (`<figure>` e `<figcaption>`):** agrupam imagens e legendas.
+5. **Imagens responsivas (`srcset`):** permitem oferecer diferentes versões de uma imagem para que o navegador escolha a mais adequada.
+
+---
+
+# Entendendo os Conceitos
+
+## O que são Mídias Nativas?
+
+Mídias nativas são recursos que os navegadores conseguem reproduzir diretamente, sem a necessidade de instalar plugins externos.
+
+O HTML disponibiliza elementos específicos para isso:
+
+- `<audio>`: reprodução de áudio.
+- `<video>`: reprodução de vídeo.
+- `<source>`: definição das fontes de mídia.
+
+Os formatos compatíveis dependem do navegador e dos codecs disponíveis.
+
+## O que são Imagens Responsivas?
+
+Imagens responsivas permitem que uma página disponibilize diferentes versões de uma mesma imagem.
+
+Com o atributo `srcset`, o navegador pode escolher uma versão adequada considerando fatores como a largura da tela e a densidade de pixels do dispositivo.
+
+Isso pode ajudar a reduzir o consumo de dados e melhorar o desempenho da página.
+
+### Analogia
+
+Imagine um cardápio de roupas com tamanhos P, M e G.
+
+Em vez de entregar a mesma roupa para todas as pessoas, o sistema escolhe o tamanho mais adequado para cada uma.
+
+O `srcset` funciona de maneira semelhante: oferece diferentes versões da imagem para que o navegador selecione uma opção apropriada.
+
+---
+
+# Conceitos Fundamentais
+
+## Tag de Áudio (`<audio>`)
+
+O elemento `<audio>` permite incorporar um player de áudio à página.
+
+### Atributo `controls`
+
+Exibe os controles de reprodução, como:
+
+- Reproduzir.
+- Pausar.
+- Controlar o volume.
+- Avançar ou retroceder, dependendo do navegador.
+
+Exemplo:
+
+    <audio controls>
+        <source src="recursos/horse.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+### Tag `<source>`
+
+O elemento `<source>` especifica um arquivo de mídia e seu tipo.
+
+Exemplo:
+
+    <source src="recursos/horse.mp3" type="audio/mpeg">
+
+Nesse caso:
+
+- `src`: caminho do arquivo.
+- `type`: tipo MIME do arquivo.
+
+### Conteúdo Alternativo (Fallback)
+
+O texto dentro de `<audio>` pode ser apresentado quando o navegador não oferece suporte ao elemento.
+
+Esse conteúdo não substitui uma mensagem para falhas de carregamento em navegadores modernos que já suportam o elemento.
+
+---
+
+## Tag de Vídeo (`<video>`)
+
+O elemento `<video>` permite incorporar um player de vídeo à página.
+
+Exemplo:
+
+    <video width="320" height="240" controls>
+        <source src="recursos/movie.mp4" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+    </video>
+
+### Atributos importantes
+
+- `width`: define a largura do player.
+- `height`: define a altura do player.
+- `controls`: exibe os controles de reprodução.
+- `autoplay`: solicita a reprodução automática.
+- `loop`: reinicia a reprodução ao terminar.
+- `muted`: inicia a mídia sem som.
+- `poster`: define uma imagem de capa para o vídeo.
+
+Definir as dimensões do vídeo também ajuda a reservar espaço na página e pode reduzir mudanças inesperadas no layout durante o carregamento.
+
+---
+
+## Imagens Semânticas (`<figure>` e `<figcaption>`)
+
+### `<figure>`
+
+Representa um conteúdo independente, como:
+
+- Imagens.
+- Gráficos.
+- Ilustrações.
+- Diagramas.
+
+### `<figcaption>`
+
+Define uma legenda para o conteúdo da `<figure>`.
+
+Exemplo:
+
+    <figure>
+        <img src="recursos/pizza_sm.jpg"
+             alt="Pizza de tomates frescos com manjericão">
+        <figcaption>
+            Pizza de tomates frescos com manjericão.
+        </figcaption>
+    </figure>
+
+O uso desses elementos ajuda a organizar semanticamente a imagem e sua legenda.
+
+---
+
+## Imagens Responsivas com `srcset`
+
+O atributo `srcset` permite listar diferentes versões de uma imagem.
+
+Exemplo:
+
+    <img src="recursos/pizza_sm.jpg"
+         srcset="recursos/pizza_sm.jpg 680w,
+                 recursos/pizza_md.jpg 1280w,
+                 recursos/pizza_lg.jpg 1920w"
+         sizes="(max-width: 700px) 100vw, 700px"
+         alt="Pizza de tomates frescos com manjericão">
+
+### Entendendo os descritores
+
+- `680w`: a imagem possui 680 pixels de largura intrínseca.
+- `1280w`: a imagem possui 1280 pixels de largura intrínseca.
+- `1920w`: a imagem possui 1920 pixels de largura intrínseca.
+
+O navegador utiliza essas informações, junto com `sizes` e as características do dispositivo, para selecionar uma versão adequada.
+
+### Diferença entre `src`, `srcset` e `sizes`
+
+- `src`: define uma fonte de imagem padrão.
+- `srcset`: lista versões alternativas da imagem.
+- `sizes`: informa a largura que a imagem deverá ocupar no layout em diferentes condições de tela, ajudando o navegador a escolher o arquivo.
+
+**Importante:** os arquivos precisam existir nos caminhos indicados para que as imagens sejam carregadas corretamente.
+
+---
+
+# Código / Exemplos Práticos
+
+## Arquivo 1: `audio.html`
+
+Exemplo de uma página com reprodução de áudio.
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Reprodução de Áudio HTML5</title>
+    </head>
+    <body>
+
+        <h1>Exemplo de Reprodução de Áudio</h1>
+
+        <audio controls>
+            <source src="recursos/horse.mp3" type="audio/mpeg">
+            Seu navegador não suporta o elemento de áudio.
+        </audio>
+
+    </body>
+    </html>
+
+---
+
+## Arquivo 2: `imagens.html`
+
+Exemplo de uma imagem com legenda e diferentes versões para telas variadas.
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Imagens Semânticas e Responsivas</title>
+    </head>
+    <body>
+
+        <h1>Galeria Responsiva</h1>
+
+        <figure>
+            <img
+                src="recursos/pizza_sm.jpg"
+                alt="Pizza de tomates frescos com manjericão"
+                srcset="recursos/pizza_sm.jpg 680w,
+                        recursos/pizza_md.jpg 1280w,
+                        recursos/pizza_lg.jpg 1920w"
+                sizes="(max-width: 700px) 100vw, 700px"
+                width="700"
+                height="500"
+            >
+
+            <figcaption>
+                Deliciosa pizza de tomates com manjericão.
+            </figcaption>
+        </figure>
+
+    </body>
+    </html>
+
+---
+
+## Arquivo 3: `video.html`
+
+Exemplo de uma página com reprodução de vídeo.
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Reprodução de Vídeo HTML5</title>
+    </head>
+    <body>
+
+        <h1>Exemplo de Reprodução de Vídeo</h1>
+
+        <video width="320" height="240" controls>
+            <source src="recursos/movie.mp4" type="video/mp4">
+            Seu navegador não suporta o elemento de vídeo.
+        </video>
+
+    </body>
+    </html>
+
+---
+
+# Desmontando o Código
+
+## Análise do `audio.html`
+
+### `<audio controls>`
+
+Cria o player de áudio e exibe os controles de reprodução.
+
+Sem `controls`, o navegador não apresenta os controles nativos. O áudio ainda pode ser reproduzido por outros meios, mas o usuário não terá os botões do player.
+
+### `<source src="recursos/horse.mp3" type="audio/mpeg">`
+
+Define o arquivo de áudio e seu tipo MIME.
+
+O uso de `<source>` permite declarar várias fontes em formatos diferentes, aumentando as possibilidades de compatibilidade.
+
+Exemplo:
+
+    <audio controls>
+        <source src="recursos/musica.mp3" type="audio/mpeg">
+        <source src="recursos/musica.ogg" type="audio/ogg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+O navegador tentará utilizar uma fonte compatível.
+
+---
+
+## Análise do `imagens.html`
+
+### `<figure>` e `<figcaption>`
+
+Agrupam uma imagem e sua legenda de forma semântica.
+
+### `srcset`
+
+Oferece diferentes versões da imagem.
+
+### `sizes`
+
+Informa ao navegador a largura esperada da imagem no layout.
+
+### `width` e `height`
+
+Informam as dimensões da imagem. É importante que os valores correspondam à proporção real da imagem para evitar distorções.
+
+---
+
+## Análise do `video.html`
+
+### `<video width="320" height="240" controls>`
+
+- `video`: cria o player de vídeo.
+- `width`: define a largura.
+- `height`: define a altura.
+- `controls`: exibe os controles de reprodução.
+
+Definir dimensões adequadas ajuda o navegador a reservar espaço para o vídeo antes de ele terminar de carregar.
+
+---
+
+# Passo a Passo: Organizando as Mídias no Projeto
+
+## 1. Criar a estrutura de pastas
+
+Crie uma pasta principal para o projeto e, dentro dela, uma pasta chamada `recursos`.
+
+## 2. Adicionar os arquivos de mídia
+
+Coloque os arquivos nas seguintes localizações:
+
+- `recursos/horse.mp3`
+- `recursos/pizza_sm.jpg`
+- `recursos/pizza_md.jpg`
+- `recursos/pizza_lg.jpg`
+- `recursos/movie.mp4`
+
+## 3. Criar os documentos HTML
+
+Na raiz da pasta principal, crie:
+
+- `audio.html`
+- `imagens.html`
+- `video.html`
+
+## 4. Validar os caminhos
+
+Confira se os caminhos utilizados em `src` e `srcset` correspondem aos nomes e às localizações reais dos arquivos.
+
+### Estrutura de Pastas
+
+    projeto-multimidia/
+    |
+    |-- audio.html
+    |-- imagens.html
+    |-- video.html
+    |
+    |-- recursos/
+        |-- horse.mp3
+        |-- pizza_sm.jpg
+        |-- pizza_md.jpg
+        |-- pizza_lg.jpg
+        |-- movie.mp4
+
+---
+
+# Tabelas Comparativas
+
+## Tabela 1: Tags de Mídia em HTML5
+
+| Tag | Função | Requer fechamento? | Conteúdo principal |
+|---|---|---|---|
+| `<audio>` | Player de áudio | Sim | Fontes de mídia e conteúdo alternativo |
+| `<video>` | Player de vídeo | Sim | Fontes de mídia e conteúdo alternativo |
+| `<source>` | Especifica uma fonte de mídia | Não | Atributos como `src` e `type` |
+| `<figure>` | Agrupa conteúdo independente | Sim | Imagens, gráficos e legendas |
+| `<figcaption>` | Define uma legenda | Sim | Texto descritivo |
+
+---
+
+## Tabela 2: Atributos de Mídia
+
+| Atributo | Tipo | Função |
+|---|---|---|
+| `controls` | Booleano | Exibe os controles nativos |
+| `autoplay` | Booleano | Solicita a reprodução automática |
+| `loop` | Booleano | Reinicia a mídia ao terminar |
+| `muted` | Booleano | Inicia a mídia sem som |
+| `poster` | URL | Define uma imagem de capa para o vídeo |
+| `width` | Numérico | Define a largura |
+| `height` | Numérico | Define a altura |
+| `src` | URL | Define o caminho de um recurso |
+| `srcset` | Lista de fontes | Disponibiliza diferentes versões de uma imagem |
+| `sizes` | Lista de condições e larguras | Informa a largura esperada da imagem no layout |
+| `type` | Tipo MIME | Informa o formato da mídia |
+
+---
+
+## Tabela 3: Formatos e Tipos MIME Comuns
+
+| Mídia | Extensão | Valor de `type` |
+|---|---|---|
+| Áudio | `.mp3` | `audio/mpeg` |
+| Áudio | `.ogg` | `audio/ogg` |
+| Áudio | `.wav` | `audio/wav` |
+| Vídeo | `.mp4` | `video/mp4` |
+| Vídeo | `.webm` | `video/webm` |
+
+A reprodução depende do formato, dos codecs e do suporte oferecido pelo navegador.
+
+---
+
+# Aprofundamento e Boas Práticas
+
+## Política de Reprodução Automática (`autoplay`)
+
+Navegadores modernos normalmente restringem a reprodução automática de mídias com som para evitar experiências desagradáveis.
+
+Para vídeos de fundo, é comum utilizar `autoplay`, `muted` e `loop`.
+
+Exemplo:
+
+    <video autoplay muted loop playsinline>
+        <source src="recursos/banner.mp4" type="video/mp4">
+    </video>
+
+- `autoplay`: solicita o início automático.
+- `muted`: inicia sem som.
+- `loop`: reinicia o vídeo ao terminar.
+- `playsinline`: permite a reprodução dentro da página em navegadores que oferecem suporte.
+
+Mesmo com esses atributos, a reprodução automática pode depender das políticas do navegador e das configurações do dispositivo.
+
+---
+
+## O Atributo `poster` para Vídeos
+
+O atributo `poster` define uma imagem de capa que pode ser exibida antes da reprodução do vídeo.
+
+Exemplo:
+
+    <video controls poster="recursos/capa-video.jpg">
+        <source src="recursos/movie.mp4" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+    </video>
+
+A imagem de capa ajuda o usuário a identificar o conteúdo antes de iniciar a reprodução.
+
+---
+
+## Acessibilidade em Mídias
+
+Para tornar as mídias mais acessíveis, considere as seguintes práticas:
+
+- Utilize textos alternativos descritivos nas imagens.
+- Adicione legendas aos vídeos quando necessário.
+- Forneça transcrições para conteúdos de áudio quando apropriado.
+- Utilize controles de reprodução acessíveis.
+- Evite iniciar áudios inesperadamente.
+
+Exemplo de vídeo com arquivo de legendas:
+
+    <video controls>
+        <source src="recursos/movie.mp4" type="video/mp4">
+
+        <track
+            src="recursos/legendas.vtt"
+            kind="captions"
+            srclang="pt-BR"
+            label="Português"
+            default
+        >
+
+        Seu navegador não suporta o elemento de vídeo.
+    </video>
+
+O arquivo `legendas.vtt` deve existir no caminho indicado e seguir o formato WebVTT.
+
+---
+
+# Guia Rápido de Memorização
+
+## Áudio com Controles
+
+    <audio controls>
+        <source src="som.mp3" type="audio/mpeg">
+    </audio>
+
+## Vídeo com Controles
+
+    <video width="320" height="240" controls>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+## Imagem com Legenda
+
+    <figure>
+        <img src="foto.jpg" alt="Descrição da imagem">
+        <figcaption>Legenda da imagem</figcaption>
+    </figure>
+
+## Imagem Responsiva
+
+    <img
+        src="p.jpg"
+        srcset="p.jpg 680w, g.jpg 1920w"
+        sizes="(max-width: 700px) 100vw, 700px"
+        alt="Descrição da imagem"
+    >
+
+---
+
+# Resumo Relâmpago
+
+1. O HTML5 oferece suporte nativo a áudio e vídeo nos navegadores modernos.
+2. A tag `<audio>` incorpora um player de áudio.
+3. A tag `<video>` incorpora um player de vídeo.
+4. O atributo `controls` exibe os controles de reprodução.
+5. A tag `<source>` define arquivos de mídia e seus tipos.
+6. O conteúdo alternativo pode ajudar usuários com navegadores que não suportam o elemento.
+7. A tag `<figure>` agrupa um conteúdo independente.
+8. A tag `<figcaption>` define a legenda associada ao conteúdo.
+9. O atributo `srcset` disponibiliza diferentes versões de uma imagem.
+10. O atributo `sizes` informa a largura esperada da imagem no layout.
+11. O navegador escolhe uma imagem considerando as fontes disponíveis e características do dispositivo.
+12. O atributo `poster` permite definir uma imagem de capa para vídeos.
+13. Os atributos `autoplay`, `muted`, `loop` e `playsinline` podem ser utilizados em vídeos de reprodução automática.
+14. A acessibilidade pode ser melhorada com textos alternativos, legendas e transcrições.
+
+---
+
+# Mapa Mental
+
+## Mídias na Web
+
+### Áudio
+- `<audio>`
+- `<source>`
+- `controls`
+- `audio/mpeg`
+
+### Vídeo
+- `<video>`
+- `<source>`
+- `controls`
+- `autoplay`
+- `muted`
+- `loop`
+- `poster`
+
+### Imagens Semânticas
+- `<figure>`
+- `<figcaption>`
+- `alt`
+
+### Imagens Responsivas
+- `src`
+- `srcset`
+- `sizes`
+- `width`
+- `height`
+
+### Acessibilidade
+- Textos alternativos
+- Legendas
+- Transcrições
+- Controles acessíveis
+
+---
+
+# Conclusão
+
+Nesta aula, aprendi a incorporar mídias em páginas HTML e a organizar imagens de maneira semântica e responsiva.
+
+Os principais conceitos são:
+
+**`<audio>`** → reprodução de áudio.
+
+**`<video>`** → reprodução de vídeo.
+
+**`<source>`** → definição das fontes de mídia.
+
+**`<figure>`** → agrupamento de conteúdo independente.
+
+**`<figcaption>`** → legenda associada ao conteúdo.
+
+**`srcset`** → disponibilização de diferentes versões de uma imagem.
+
+**`sizes`** → indicação da largura esperada da imagem no layout.
+
+Esses recursos ajudam a criar páginas Web mais completas, organizadas, acessíveis e eficientes.
