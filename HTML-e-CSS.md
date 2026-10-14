@@ -2807,3 +2807,825 @@ Os principais conceitos são:
 **`sizes`** → indicação da largura esperada da imagem no layout.
 
 Esses recursos ajudam a criar páginas Web mais completas, organizadas, acessíveis e eficientes.
+
+---
+
+# Tabelas em HTML e Introdução ao CSS (Estilos Internos e Externos)
+
+---
+
+## Visão Geral
+
+Nesta aula, avancei em dois pilares fundamentais do desenvolvimento web: a construção de **tabelas estruturadas** em HTML e os primeiros passos na estilização visual utilizando **CSS (Cascading Style Sheets)**.
+
+Aprendi a criar tabelas completas organizadas semanticamente em cabeçalho (`<thead>`) e corpo (`<tbody>`), compreendendo o uso do atributo `rowspan` para mesclar linhas.
+
+Em seguida, entrei no universo do CSS, entendendo como separar a **estrutura** (HTML) do **design** (CSS). Explorei tanto a aplicação de estilos internos na tag `<style>` quanto a criação de arquivos de estilo externos (`index.css`), utilizando seletores e pseudo-classes para criar uma lista de tarefas interativa sem precisar de JavaScript.
+
+---
+
+## Entendendo o Conceito
+
+### Tabelas e CSS
+
+- **Tabela HTML:** É uma grade bidimensional usada para exibir dados estruturados em linhas e colunas.
+- **Analogia:** Funciona como uma planilha do Excel incorporada na página.
+- **CSS (Cascading Style Sheets):** É a linguagem de estilos que define as cores, fontes, espaçamentos e layouts de uma página HTML.
+- **Analogia:** Se o HTML é a estrutura de uma casa, o CSS é a pintura, a iluminação e a decoração dos cômodos.
+
+### Interação do CSS com o HTML
+
+O CSS funciona com um sistema de **Regra e Seletor**:
+
+1. **Seletor:** Aponta para qual elemento do HTML você quer aplicar a regra.
+2. **Bloco de Declaração:** Define as propriedades e valores entre chaves `{}`.
+
+    seletor {
+        propriedade: valor;
+    }
+
+---
+
+## Conceitos Fundamentais
+
+### Estrutura de Tabelas em HTML
+
+- `<table>`: Container principal da tabela.
+- `<thead>`: Agrupa os títulos e o cabeçalho das colunas.
+- `<tbody>`: Agrupa o conteúdo principal dos dados da tabela.
+- `<tr>` (*Table Row*): Cria uma linha na tabela.
+- `<th>` (*Table Header*): Célula de cabeçalho.
+- `<td>` (*Table Data*): Célula comum de dados.
+- `rowspan`: Faz uma célula ocupar verticalmente múltiplas linhas.
+- `colspan`: Faz uma célula ocupar horizontalmente múltiplas colunas.
+
+### Formas de Incluir CSS na Página
+
+#### 1. CSS Interno
+
+É escrito dentro da tag `<style>` no `<head>` da própria página HTML.
+
+É ideal para testes rápidos ou páginas únicas.
+
+#### 2. CSS Externo
+
+É escrito em um arquivo separado `.css` e vinculado ao HTML através da tag:
+
+    <link rel="stylesheet" href="index.css">
+
+É uma forma mais organizada de trabalhar, principalmente quando várias páginas utilizam os mesmos estilos.
+
+---
+
+## Seletores e Pseudo-classes Utilizados
+
+### Seletor Universal (`*`)
+
+Seleciona absolutamente todos os elementos da página.
+
+    * {
+        font-family: sans-serif;
+    }
+
+### Seletor de Classe (`.nome-da-classe`)
+
+Aplica estilos aos elementos que possuem determinada classe.
+
+    .destaque {
+        color: #b73011;
+    }
+
+No HTML:
+
+    <p class="destaque">Texto destacado.</p>
+
+### Pseudo-elemento `::marker`
+
+Estiliza diretamente os marcadores visuais de listas `<li>`.
+
+    li::marker {
+        color: #1a6868;
+    }
+
+### Pseudo-classe `:checked`
+
+Aplica estilos aos elementos de formulário quando estão marcados.
+
+    input[type="checkbox"]:checked {
+        /* estilo */
+    }
+
+### Combinador `+`
+
+Seleciona o elemento irmão que aparece imediatamente depois do elemento selecionado.
+
+    input:checked + p {
+        text-decoration: line-through;
+    }
+
+### Combinador `>`
+
+Seleciona apenas os filhos diretos de um elemento.
+
+    li > p {
+        color: black;
+    }
+
+### Regra `!important`
+
+Força uma propriedade CSS a possuir prioridade maior sobre outras regras.
+
+    color: black !important;
+
+O uso excessivo de `!important` não é recomendado em projetos profissionais.
+
+---
+
+# Código / Exemplos Práticos
+
+## Arquivo 1: `quintoarquivo.html`
+
+### Tabela com Mesclagem
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Atividade 5 - Tabela de Músicas</title>
+    </head>
+    <body>
+        <h1>Tabela de Músicas e Artistas</h1>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Artista</th>
+                    <th>Imagem</th>
+                    <th>Título</th>
+                    <th>Vídeo</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Red Hot Chili Peppers</td>
+                    <td><img src="recursos/rock_a.jpeg" alt="Red Hot Chili Peppers"></td>
+                    <td>Dark Necessities</td>
+                    <td>
+                        <a href="https://www.youtube.com/watch?v=Q0oIoR9mLwc" target="_blank">
+                            Ouça agora
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">Alanis Morissette</td>
+                    <td rowspan="3">
+                        <img src="recursos/rock_b.jpeg" alt="Alanis Morissette">
+                    </td>
+                    <td>You Oughta Know</td>
+                    <td>
+                        <a href="https://www.youtube.com/watch?v=NPcyTyilmYY" target="_blank">
+                            Ouça agora
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Ironic (Clipe Oficial)</td>
+                    <td>
+                        <a href="https://www.youtube.com/watch?v=Jne9t8sHpUc" target="_blank">
+                            Ouça agora
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Ironic (Ao Vivo)</td>
+                    <td>
+                        <a href="https://www.youtube.com/watch?v=5w6lAUzZoh0" target="_blank">
+                            Ouça agora
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Supercombo</td>
+                    <td>
+                        <img src="recursos/rock_c.jpeg" alt="Banda Supercombo">
+                    </td>
+                    <td>Piloto Automático</td>
+                    <td>
+                        <a href="https://www.youtube.com/watch?v=YW4-V0xQkTg" target="_blank">
+                            Ouça agora
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    </html>
+
+---
+
+## Arquivo 2: `basico.html`
+
+### Primeiros Passos com CSS Interno
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Atividade HTML e CSS - Estilo Interno</title>
+
+        <style>
+            /* Bloco de CSS Interno */
+
+            /* Definindo a classe CSS 'destaque' */
+            .destaque {
+                color: #b73011;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+        </style>
+    </head>
+
+    <body>
+        <p>Parágrafo sem estilo.</p>
+
+        <p class="destaque">
+            Parágrafo com estilo personalizado aplicado via classe CSS.
+        </p>
+    </body>
+    </html>
+
+---
+
+## Arquivo 3: `receitadebolo.html`
+
+### Integração com CSS Externo
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Receita de Bolo de Fubá Interativa</title>
+
+        <link rel="stylesheet" href="index.css">
+    </head>
+
+    <body>
+        <h1>Receita</h1>
+        <h2>Bolo de Fubá</h2>
+
+        <h3>Ingredientes</h3>
+
+        <ul style="list-style: none;">
+            <li>
+                <input type="checkbox">
+                <p>3 ovos inteiros</p>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <p>2 xícaras (chá) de açúcar</p>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <p>3 colheres (sopa) de farinha de trigo</p>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <p>1/2 copo (americano) de óleo</p>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <p>1 copo (americano) de leite</p>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <p>1 colher (sopa) de fermento em pó</p>
+            </li>
+        </ul>
+
+        <h3>Modo de Preparo</h3>
+
+        <ol>
+            <li>
+                <input type="checkbox">
+                <p>
+                    Em um liquidificador, adicione os ovos, o açúcar, o fubá,
+                    a farinha de trigo, o óleo, o leite e o fermento em pó,
+                    depois bata até a massa ficar lisa e homogênea.
+                </p>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <p>
+                    Despeje a massa em uma forma untada e polvilhada.
+                </p>
+            </li>
+
+            <li style="color: red;">
+                <input type="checkbox">
+                <p>
+                    Leve para assar em forno médio (180ºC) preaquecido por 40 minutos.
+                </p>
+            </li>
+        </ol>
+    </body>
+    </html>
+
+---
+
+## Arquivo 4: `index.css`
+
+### Estilos Externos
+
+    /* Aplicar a mesma família de fontes para todos os elementos da página */
+    * {
+        font-family: sans-serif;
+    }
+
+    /* Estiliza os títulos principais */
+    h1 {
+        color: #12787c;
+    }
+
+    /* Estiliza os títulos h3 */
+    h3 {
+        color: #1a6868;
+    }
+
+    /* Customiza os marcadores de lista numerada */
+    li::marker {
+        color: #1a6868;
+        font-weight: bold;
+        font-style: italic;
+    }
+
+    /* Define o espaçamento entre linhas da lista */
+    li {
+        line-height: 30px;
+    }
+
+    /* Coloca checkbox e parágrafo lado a lado */
+    li > input[type="checkbox"],
+    li > p {
+        display: inline;
+    }
+
+    /* Define a cor dos parágrafos dentro de li */
+    li > p {
+        color: black !important;
+    }
+
+    /* Quando o checkbox estiver marcado,
+       o parágrafo seguinte recebe um risco */
+    input[type="checkbox"]:checked + p {
+        text-decoration: line-through;
+    }
+
+---
+
+# Desmontando o Código
+
+## Análise de `quintoarquivo.html`
+
+### Mesclagem com `rowspan`
+
+    <td rowspan="3">Alanis Morissette</td>
+
+O atributo `rowspan="3"` faz com que essa célula ocupe verticalmente **3 linhas da tabela**.
+
+Por causa disso, nas duas linhas seguintes não devemos criar novamente a célula do artista.
+
+O mesmo acontece com a imagem:
+
+    <td rowspan="3">
+        <img src="recursos/rock_b.jpeg" alt="Alanis Morissette">
+    </td>
+
+A célula da imagem também ocupará as três linhas.
+
+---
+
+## Análise de `basico.html`
+
+### Sintaxe da Classe CSS
+
+    .destaque {
+        color: #b73011;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+O ponto `.` antes de `destaque` indica que estamos criando um **seletor de classe**.
+
+No HTML:
+
+    <p class="destaque">
+        Parágrafo com estilo personalizado.
+    </p>
+
+Qualquer elemento que possuir `class="destaque"` receberá essas propriedades.
+
+---
+
+## Análise do Conjunto `receitadebolo.html` + `index.css`
+
+### Conexão entre HTML e CSS
+
+    <link rel="stylesheet" href="index.css">
+
+Essa linha faz a ligação entre o arquivo HTML e o arquivo CSS externo.
+
+- `rel="stylesheet"` indica que o arquivo é uma folha de estilos.
+- `href="index.css"` informa o caminho do arquivo CSS.
+
+### `display: inline`
+
+Por padrão, a tag `<p>` é um elemento de bloco.
+
+Ao utilizar:
+
+    li > p {
+        display: inline;
+    }
+
+O parágrafo pode ficar na mesma linha do checkbox.
+
+### `input[type="checkbox"]:checked + p`
+
+Esse seletor possui quatro partes:
+
+- `input[type="checkbox"]`: seleciona os inputs que são checkbox.
+- `:checked`: seleciona somente quando o checkbox está marcado.
+- `+`: procura o irmão que aparece imediatamente depois.
+- `p`: seleciona o parágrafo.
+
+Então:
+
+    input[type="checkbox"]:checked + p {
+        text-decoration: line-through;
+    }
+
+Quando o checkbox é marcado, o texto do `<p>` seguinte fica riscado.
+
+---
+
+# Passo a Passo
+
+## Como Construir uma Tabela com Células Mescladas (`rowspan`)
+
+### 1. Definir a estrutura padrão
+
+Abra a tag `<table>` e coloque dentro dela o `<thead>` e o `<tbody>`.
+
+### 2. Criar o cabeçalho
+
+Utilize `<tr>` para criar a linha e `<th>` para os títulos das colunas.
+
+Exemplo:
+
+    <thead>
+        <tr>
+            <th>Artista</th>
+            <th>Imagem</th>
+            <th>Título</th>
+            <th>Vídeo</th>
+        </tr>
+    </thead>
+
+### 3. Criar o corpo da tabela
+
+Utilize `<tbody>` para organizar os dados.
+
+### 4. Identificar informações repetidas
+
+Verifique se uma mesma informação aparece em várias linhas consecutivas.
+
+Por exemplo:
+
+    Alanis Morissette
+
+aparece em três músicas diferentes.
+
+### 5. Utilizar `rowspan`
+
+Na primeira ocorrência, utilize:
+
+    <td rowspan="3">Alanis Morissette</td>
+
+### 6. Remover as células repetidas
+
+Nas duas linhas seguintes, não coloque novamente a célula do artista.
+
+Isso permite que a primeira célula ocupe as três linhas corretamente.
+
+---
+
+# Tabelas Comparativas
+
+## Tabela 1: Tags de Estruturação de Tabelas HTML
+
+| Tag | Nome | Função | Estilo Padrão |
+|---|---|---|---|
+| `<table>` | Tabela | Container da grade | Elemento de bloco |
+| `<thead>` | Cabeçalho | Envolve as linhas de cabeçalho | Sem estilo visual obrigatório |
+| `<tbody>` | Corpo | Envolve o conteúdo dos dados | Sem estilo visual obrigatório |
+| `<tr>` | Linha (*Row*) | Define uma linha | Organiza as células horizontalmente |
+| `<th>` | Célula de Cabeçalho | Identifica a coluna | Negrito e centralizado por padrão |
+| `<td>` | Célula de Dados | Insere a informação | Texto normal |
+
+---
+
+## Tabela 2: Formas de Aplicação de CSS
+
+| Método | Como é feito? | Vantagens | Desvantagens |
+|---|---|---|---|
+| **Inline** | `style="..."` na tag HTML | Prático para testes rápidos | Polui o HTML e dificulta a manutenção |
+| **Interno** | `<style>` no `<head>` | Não precisa de arquivo extra | Vale apenas para aquela página |
+| **Externo** | Arquivo `.css` separado via `<link>` | Reutilizável em todo o site | Requer um arquivo separado |
+
+---
+
+## Tabela 3: Combinadores e Seletores CSS Utilizados
+
+| Seletor / Combinador | Exemplo | O que ele seleciona? |
+|---|---|---|
+| **Seletor Universal** | `*` | Todos os elementos do documento |
+| **Seletor de Classe** | `.destaque` | Elementos que possuem determinada classe |
+| **Seletor de Atributo** | `input[type="checkbox"]` | Inputs especificamente do tipo checkbox |
+| **Filho Direto (`>`)** | `li > p` | Apenas o `<p>` que é filho direto de `<li>` |
+| **Irmão Adjacente (`+`)** | `input:checked + p` | O `<p>` imediatamente após um checkbox marcado |
+| **Pseudo-elemento (`::marker`)** | `li::marker` | O marcador visual da lista |
+| **Pseudo-classe (`:checked`)** | `input:checked` | Elemento de formulário marcado |
+
+---
+
+# Erros Comuns e Cuidados
+
+## 1. Esquecer de abrir o `<body>`
+
+### Incorreto
+
+    <head>
+        ...
+    </head>
+
+    <table>
+        ...
+    </table>
+
+### Correto
+
+    <head>
+        ...
+    </head>
+
+    <body>
+        <table>
+            ...
+        </table>
+    </body>
+
+Todo conteúdo visível da página deve ficar dentro do `<body>`.
+
+---
+
+## 2. Escrever tags e atributos colados
+
+### Incorreto
+
+    <tdrowspan="3">
+
+    <inputtype="checkbox">
+
+    <ulstyle="...">
+
+### Correto
+
+    <td rowspan="3">
+
+    <input type="checkbox">
+
+    <ul style="...">
+
+É necessário colocar um espaço entre o nome da tag e seus atributos.
+
+---
+
+## 3. Não compensar o `rowspan`
+
+Se colocar:
+
+    <td rowspan="3">Alanis Morissette</td>
+
+essa célula ocupará três linhas.
+
+Por isso, nas duas linhas seguintes não devemos criar novamente uma célula para o artista.
+
+Caso isso seja feito, a tabela ficará desalinhada.
+
+---
+
+## 4. Uso de acentos e caracteres especiais em nomes de arquivos
+
+É recomendado evitar acentos e caracteres especiais em nomes de arquivos.
+
+### Evite
+
+    básico.html
+
+### Prefira
+
+    basico.html
+
+Isso ajuda a evitar problemas de compatibilidade, principalmente em servidores Linux.
+
+---
+
+# Aprofundamento e Boas Práticas
+
+## O Perigo do `!important`
+
+No arquivo `index.css`, utilizamos:
+
+    color: black !important;
+
+O `!important` força a declaração a possuir uma prioridade muito alta na cascata do CSS.
+
+Em projetos profissionais, evite abusar desse recurso.
+
+O uso excessivo pode dificultar a manutenção do código e tornar mais complicado substituir estilos posteriormente.
+
+---
+
+## Bordas em Tabelas via CSS
+
+No exemplo original foi utilizado:
+
+    <table border="1">
+
+Essa forma é considerada antiga para estilização.
+
+Uma abordagem moderna é utilizar CSS:
+
+    table, th, td {
+        border: 1px solid #ccc;
+        border-collapse: collapse;
+    }
+
+### `border`
+
+Define a borda dos elementos.
+
+### `border-collapse`
+
+Une as bordas das células, evitando espaços duplos entre elas.
+
+---
+
+# Guia Rápido de Memorização
+
+- **Tabela básica:** `<table>` → `<thead>` → `<tbody>`
+- **Linha:** `<tr>`
+- **Cabeçalho:** `<th>`
+- **Dado:** `<td>`
+- **Mesclar linhas verticalmente:** `rowspan="3"`
+- **Mesclar colunas horizontalmente:** `colspan="3"`
+- **CSS interno:** `<style>...</style>`
+- **CSS externo:** `<link rel="stylesheet" href="index.css">`
+- **Seletor universal:** `*`
+- **Seletor de classe:** `.nome-classe`
+- **Filho direto:** `>`
+- **Irmão adjacente:** `+`
+- **Checkbox marcado:** `:checked`
+- **Marcador da lista:** `::marker`
+- **Texto riscado:** `text-decoration: line-through`
+- **Elementos na mesma linha:** `display: inline`
+
+---
+
+# Resumo Relâmpago
+
+1. Tabelas HTML organizam dados em linhas e colunas.
+2. A tag `<table>` cria a tabela.
+3. A tag `<thead>` organiza o cabeçalho.
+4. A tag `<tbody>` organiza o conteúdo principal.
+5. A tag `<tr>` representa uma linha.
+6. A tag `<th>` representa uma célula de cabeçalho.
+7. A tag `<td>` representa uma célula de dados.
+8. O atributo `rowspan` permite mesclar células verticalmente.
+9. O atributo `colspan` permite mesclar células horizontalmente.
+10. CSS é a linguagem utilizada para definir a aparência das páginas HTML.
+11. CSS interno é escrito dentro da tag `<style>`.
+12. CSS externo é colocado em um arquivo `.css`.
+13. A tag `<link rel="stylesheet" href="index.css">` conecta o HTML ao CSS externo.
+14. O seletor universal `*` seleciona todos os elementos.
+15. O seletor `.nome-classe` seleciona elementos que possuem determinada classe.
+16. O pseudo-elemento `::marker` permite estilizar os marcadores das listas.
+17. A pseudo-classe `:checked` identifica elementos marcados.
+18. O combinador `>` seleciona filhos diretos.
+19. O combinador `+` seleciona o irmão adjacente.
+20. `display: inline` permite colocar elementos na mesma linha.
+21. `text-decoration: line-through` cria o efeito de texto riscado.
+22. `!important` aumenta a prioridade de uma regra CSS e deve ser utilizado com cuidado.
+23. É recomendado utilizar CSS para estilizar tabelas em vez de atributos HTML antigos como `border="1"`.
+
+---
+
+# Estrutura dos Arquivos
+
+A organização do projeto pode ficar assim:
+
+    projeto/
+    │
+    ├── quintoarquivo.html
+    ├── basico.html
+    ├── receitadebolo.html
+    ├── index.css
+    │
+    └── recursos/
+        ├── rock_a.jpeg
+        ├── rock_b.jpeg
+        └── rock_c.jpeg
+
+## Função de cada arquivo
+
+| Arquivo | Função |
+|---|---|
+| `quintoarquivo.html` | Criação da tabela de músicas |
+| `basico.html` | Exemplo de CSS interno |
+| `receitadebolo.html` | Página da receita e lista interativa |
+| `index.css` | Estilos externos da receita |
+| `recursos/` | Armazena as imagens utilizadas |
+
+---
+
+# Sintaxe Essencial para Memorizar
+
+    <table>                  → Cria uma tabela
+    <thead>                  → Cabeçalho
+    <tbody>                  → Corpo da tabela
+    <tr>                     → Linha
+    <th>                     → Célula de cabeçalho
+    <td>                     → Célula de dados
+
+    rowspan="3"              → Ocupa 3 linhas
+    colspan="3"              → Ocupa 3 colunas
+
+    <style>                  → CSS interno
+    <link rel="stylesheet">  → CSS externo
+
+    *                        → Todos os elementos
+    .classe                  → Classe CSS
+    #id                      → ID CSS
+    li > p                   → Filho direto
+    input + p                → Irmão adjacente
+    :checked                 → Elemento marcado
+    ::marker                 → Marcador da lista
+
+    display: inline          → Coloca elementos na mesma linha
+    line-through             → Texto riscado
+    !important               → Aumenta a prioridade da regra
+
+---
+
+# Conclusão
+
+Nesta aula, aprendi a trabalhar com **tabelas HTML** e com os fundamentos do **CSS**.
+
+As tabelas permitem organizar informações de maneira estruturada, enquanto o CSS permite controlar a aparência dos elementos da página.
+
+Também aprendi a diferença entre **CSS inline, interno e externo**, além de seletores, pseudo-classes e combinadores.
+
+Os principais conceitos estudados foram:
+
+- Tabelas HTML;
+- `<table>`;
+- `<thead>`;
+- `<tbody>`;
+- `<tr>`;
+- `<th>`;
+- `<td>`;
+- `rowspan`;
+- `colspan`;
+- CSS interno;
+- CSS externo;
+- Seletor universal;
+- Seletor de classe;
+- Seletores de atributo;
+- `::marker`;
+- `:checked`;
+- Combinador `>`;
+- Combinador `+`;
+- `display: inline`;
+- `text-decoration: line-through`;
+- `!important`.
+
+Esses conceitos formam uma base importante para continuar estudando **HTML, CSS e desenvolvimento de páginas Web**.
