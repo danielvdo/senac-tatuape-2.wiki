@@ -3950,3 +3950,395 @@ Para resolver isso de forma profissional, adicionamos a propriedade `flex-wrap: 
 8. A propriedade `padding` garante um espaçamento respirável entre as bordas da caixa e seu conteúdo interno.
 9. Imagens dentro de caixas flexíveis devem ser limitadas para não estourarem as dimensões da div pai.
 10. A vinculação correta do arquivo `index.css` via `<link>` permite estilizar a página sem poluir o código HTML.
+
+---
+
+# Formulários em HTML5: Campos de Entrada, Seleção, Validação e Estilização com Flexbox
+
+---
+
+## Visão Geral
+
+Nesta aula, aprendi a construir e estilizar **formulários interativos em HTML5**, compreendendo a estrutura necessária para coletar dados do usuário de maneira acessível e organizada.
+
+Entendi que os formulários são a principal porta de entrada para a interação do usuário com o sistema (cadastros, logins, pesquisas e envios de informações). Além disso, explorei o funcionamento da **meta tag viewport** para garantir que a página seja responsiva em dispositivos móveis, e utilizei o **CSS Flexbox** para alinhar rótulos (`<label>`) e campos de entrada (`<input>`, `<select>`, `<textarea>`) de forma limpa e padronizada.
+
+---
+
+## Entendendo o Conceito
+
+### Formulário HTML e a Meta Viewport
+
+- **Formulário HTML (`<form>`)**: É um contêiner que agrupa diferentes tipos de controles visuais (caixas de texto, botões de opção, listas suspensas) com o objetivo de capturar dados digitados pelo usuário e prepará-los para envio.
+- **Meta Tag Viewport**: É uma instrução inserida no cabeçalho `<head>` da página que ajusta a área de exibição visível do site (*viewport*) ao tamanho real da tela do dispositivo utilizado (smartphone, tablet ou desktop).
+- **Analogia**: Pense no formulário como uma **ficha de cadastro impressa em papel**. Cada `<label>` é a pergunta impressa, o `<input>` é a linha em branco para preenchimento, e a **meta viewport** garante que essa folha de papel seja ajustada perfeitamente ao tamanho da prancheta (a tela do celular) sem precisar dobrá-la para conseguir ler.
+
+    ┌─────────────────────────────────────────────────────────┐
+    │              DOAÇÃO / ADOÇÃO DE PETS                    │
+    ├─────────────────────────────────────────────────────────┤
+    │  Nome do doador:   [ Preencha com o nome completo     ] │  <- <input type="text">
+    │  Senha de acesso:  [ ••••••                           ] │  <- <input type="password">
+    │  E-mail:           [ Digite um e-mail válido          ] │  <- <input type="email">
+    │  Idade do Pet:     [ 12 ] meses                         │  <- <input type="number">
+    │  Vacinas:          [x] V8  [x] V10  [ ] Antirrábica     │  <- <input type="checkbox">
+    │  Castrado:         (•) Sim  ( ) Não                     │  <- <input type="radio">
+    │  Espécie:          [ Gato                           ▼ ] │  <- <select>
+    │                                                         │
+    │        [ ENVIAR FORMULÁRIO ]   [ LIMPAR FORMULÁRIO ]    │  <- <input type="submit/reset">
+    └─────────────────────────────────────────────────────────┘
+
+---
+
+## Conceitos Fundamentais
+
+### A Meta Tag Viewport
+
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
+- `name="viewport"`: Avisa ao navegador que a regra se aplica à janela de visualização.
+- `width=device-width`: Define que a largura do site deve se adaptar à largura física da tela do aparelho.
+- `initial-scale=1.0`: Define o nível de zoom inicial como 100%, evitando renderizações encolhidas.
+
+### Estrutura do Formulário e Rótulos Acessíveis
+
+- `<form>`: Tag pai que envolve todos os campos.
+- `<label for="ID_DO_CAMPO">`: Rotula um campo de entrada. O atributo `for` deve corresponder exatamente ao `id` do campo correspondente. Isso melhora a acessibilidade (leitores de tela) e permite que o usuário clique no texto do rótulo para ativar o campo.
+
+### Tipos de Campos de Entrada (`<input>`)
+
+- `type="text"`: Campo simples para texto de linha única.
+- `type="password"`: Mascara os caracteres digitados por questões de privacidade.
+- `type="email"`: Exige formato de e-mail válido (`usuario@dominio.com`) no momento do envio.
+- `type="number"`: Aceita valores numéricos. Permite os atributos `min` (valor mínimo), `max` (valor máximo), `step` (intervalo de incremento) e `value` (valor padrão).
+- `type="checkbox"`: Caixa de seleção de **múltipla escolha** (o usuário pode marcar zero, um ou vários itens).
+- `type="radio"`: Botão de escolha **única** (exclusiva). Todos os botões de rádio do mesmo grupo devem possuir o mesmo atributo `name`.
+- `type="submit"`: Botão que envia os dados do formulário.
+- `type="reset"`: Botão que limpa todos os campos, retornando-os aos valores iniciais.
+
+### Elementos Seletores e Caixas de Texto
+
+- `<select>` e `<option>`: Criam uma caixa de seleção suspensa (*dropdown*).
+- Atributo `multiple`: Permite selecionar mais de uma opção pressionando `Ctrl` ou `Shift`.
+- Atributo `size`: Define quantas opções ficam visíveis na tela sem precisar abrir o menu.
+- `<optgroup>`: Agrupa opções relacionadas sob um título descritivo dentro da lista.
+- `<textarea>`: Caixa de texto de múltiplas linhas para mensagens longas ou observações.
+
+---
+
+## Código / Exemplos Práticos
+
+Abaixo estão os arquivos do projeto com a sintaxe corrigida, prontos para utilização na pasta `formulario`.
+
+### Arquivo 1: `formulario.html`
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulário de Doação e Adoção de Pets</title>
+        <link rel="stylesheet" href="form.css">
+    </head>
+    <body>
+
+        <form>
+            <h1>Doação/Adoção de Pets</h1>
+
+            <div>
+                <label for="nome">Nome do doador/tutor</label>
+                <input type="text" id="nome" name="nome" placeholder="Preencha com o nome completo" required>
+            </div>
+
+            <div>
+                <label for="pwd">Senha de acesso</label>
+                <input type="password" id="pwd" name="pwd" placeholder="Senha com 6 dígitos" required>
+            </div>
+
+            <div>
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Digite um e-mail válido" required>
+            </div>
+
+            <div>
+                <label for="idade">Idade do Pet (Em meses)</label>
+                <input type="number" id="idade" name="idade" min="0" max="54" step="6" value="0">
+            </div>
+
+            <div>
+                <label>Vacinas:</label>
+                <label><input type="checkbox" name="vacina" value="v8" checked> V8</label>
+                <label><input type="checkbox" name="vacina" value="v10" checked> V10</label>
+                <label><input type="checkbox" name="vacina" value="giardia" checked> Giárdia</label>
+                <label><input type="checkbox" name="vacina" value="gripe" checked> Gripe</label>
+                <label><input type="checkbox" name="vacina" value="anti-rabica" checked> Antirrábica</label>
+            </div>
+
+            <div>
+                <label>Castrado:</label>
+                <label><input type="radio" name="castracao" value="sim" checked> Sim</label>
+                <label><input type="radio" name="castracao" value="nao"> Não</label>
+            </div>
+
+            <div>
+                <label for="tipo">Tipo de solicitação</label>
+                <select id="tipo" name="tipo">
+                    <option value="doacao">Doação</option>
+                    <option value="adocao">Adoção</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="especie">Espécie</label>
+                <select id="especie" name="especie" multiple size="4">
+                    <option value="" disabled selected>-- Selecione um ou mais --</option>
+                    <optgroup label="Mamíferos">
+                        <option value="cao">Cão</option>
+                        <option value="gato">Gato</option>
+                        <option value="hamster" disabled>Hamster (Indisponível)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div>
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes" rows="4" placeholder="Escreva aqui detalhes sobre o pet..."></textarea>
+            </div>
+
+            <div class="botoes">
+                <input type="submit" value="Enviar Formulário">
+                <input type="reset" value="Limpar Formulário">
+            </div>
+        </form>
+
+    </body>
+    </html>
+
+---
+
+### Arquivo 2: `form.css`
+
+    /* Seletor Universal - aplica a família de fontes para todos os elementos */
+    * {
+        font-family: Arial, Helvetica, sans-serif;
+        box-sizing: border-box;
+    }
+
+    /* Configuração de largura e centralização do formulário */
+    form {
+        width: 90%;          /* O formulário ocupa 90% da largura em telas pequenas */
+        max-width: 500px;    /* Define a largura máxima em telas grandes */
+        margin: 20px auto;   /* Centraliza o formulário horizontalmente na tela */
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    /* Estrutura das linhas do formulário usando Flexbox */
+    div {
+        margin-bottom: 20px;            /* Espaço abaixo de cada grupo de campo */
+        display: flex;                   /* Ativa o Flexbox */
+        justify-content: space-between;  /* Distribui os elementos nas extremidades */
+        align-items: center;             /* Alinha verticalmente pelo centro */
+        gap: 10px;                       /* Espaçamento interno entre rótulo e campo */
+    }
+
+    /* Padronização do tamanho de fonte de todos os controles */
+    label, input, select, textarea, button {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Estilização dos Rótulos (Labels) */
+    label {
+        text-align: right;   /* Alinha o texto do rótulo à direita */
+        width: 30%;          /* O rótulo ocupa 30% da largura da linha */
+        margin-right: 2%;    /* Espaço de margem entre o rótulo e o campo */
+    }
+
+    /* Os campos de entrada crescem para ocupar o restante da linha */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+        flex: 1;             /* Ocupa o espaço restante disponível no flex container */
+        padding: 6px;
+    }
+
+    /* Ajuste específico para a linha de botões no final do formulário */
+    div.botoes {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+        cursor: pointer;
+        padding: 8px 16px;
+    }
+
+---
+
+## Desmontando o Código
+
+### Análise do `formulario.html`
+
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0">`: Ajusta a renderização da página em telas de celular.
+- `<input type="number" min="0" max="54" step="6" value="0">`:
+  - `min="0"`: Define o valor mínimo como zero.
+  - `max="54"`: Limita a idade máxima a 54 meses (4 anos e meio).
+  - `step="6"`: Define incrementos de seis meses nas setinhas do campo.
+- `<input type="radio" name="castracao" value="sim">`: O atributo `name="castracao"` compartilhado garante que apenas uma opção do grupo seja selecionada por vez.
+- `<optgroup label="Mamíferos">`: Organiza as opções em categorias dentro do menu suspenso `<select>`.
+- `disabled` na `<option value="hamster">`: Desabilita a opção, impedindo que o usuário a selecione.
+
+### Análise do `form.css`
+
+- `form { width: 90%; max-width: 500px; margin: 20px auto; }`: Técnica de **layout responsivo**. O formulário ocupa 90% da largura disponível, respeitando uma largura máxima de 500 pixels, e fica centralizado.
+- `div { display: flex; justify-content: space-between; align-items: center; }`: Transforma cada grupo de campos em um contêiner flexível horizontal, permitindo posicionar rótulo e campo lado a lado.
+- `flex: 1`: Faz os campos de texto expandirem para ocupar o espaço disponível no contêiner flexível.
+
+---
+
+## Passo a Passo: Criando o Formulário no VS Code
+
+### 1. Criar a pasta e abrir no editor
+
+- Crie uma pasta chamada `formulario` no computador.
+- Abra-a no Visual Studio Code utilizando **File > Open Folder**.
+
+### 2. Criar os arquivos
+
+No painel esquerdo do VS Code, crie os arquivos:
+
+- `formulario.html`
+- `form.css`
+
+### 3. Estruturar a tag `<head>`
+
+- Adicione a declaração `<!DOCTYPE html>`.
+- Especifique a linguagem com `<html lang="pt-BR">`.
+- Insira a **meta viewport**.
+- Adicione a tag `<link rel="stylesheet" href="form.css">`.
+
+### 4. Adicionar os grupos de campos
+
+Para cada campo de entrada, crie uma `<div>` contendo a tag `<label>` e a tag de entrada correspondente (`<input>`, `<select>` ou `<textarea>`).
+
+### 5. Estilizar e testar
+
+Abra o arquivo `formulario.html` no navegador e teste as validações nativas, como tentar enviar um e-mail sem o `@` ou tentar enviar o formulário sem preencher os campos `required`.
+
+---
+
+## Tabelas Comparativas
+
+### Tabela 1: Tipos de Inputs e suas Aplicações
+
+| **Tipo (`type`)** | **Descrição e Comportamento** | **Validação Nativa do Navegador** |
+|---|---|---|
+| `text` | Entrada de texto simples de linha única. | Nenhuma validação de formato específica. |
+| `password` | Mascara os caracteres digitados. | Oculta visualmente a digitação. |
+| `email` | Entrada destinada a endereços de e-mail. | Valida o formato do endereço de e-mail. |
+| `number` | Entrada destinada a valores numéricos. | Permite validações com `min`, `max` e `step`. |
+| `checkbox` | Caixa de seleção individual ou múltipla. | Pode usar `checked` para iniciar marcada. |
+| `radio` | Botão de seleção exclusiva em um grupo. | Apenas um botão do mesmo grupo `name` pode ficar selecionado. |
+| `submit` | Botão de envio dos dados do formulário. | Inicia o envio do `<form>`. |
+| `reset` | Botão de restauração do formulário. | Restaura os campos aos valores iniciais. |
+
+### Tabela 2: Checkbox vs. Radio Button
+
+| **Característica** | **Checkbox (`type="checkbox"`)** | **Radio Button (`type="radio"`)** |
+|---|---|---|
+| **Tipo de Escolha** | Múltipla escolha: pode selecionar vários. | Escolha única: exclusiva dentro do grupo. |
+| **Agrupamento** | O atributo `name` pode ser compartilhado entre opções. | Os botões precisam compartilhar o mesmo `name` para formar um grupo. |
+| **Desmarcação** | O usuário pode clicar novamente para desmarcar. | A seleção é alterada ao escolher outro radio do mesmo grupo. |
+
+---
+
+## Erros Comuns e Cuidados
+
+### 1. Sintaxe Incorreta na Meta Tag Viewport
+
+**Incorreto:**
+
+    <meta name="viewport" content="=width=device=width, initial-scale=1.0">
+
+**Correto:**
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+### 2. Marcar Múltiplos Botões Radio do Mesmo Grupo com `checked`
+
+- **Incorreto:** Colocar o atributo `checked` tanto no rádio "Sim" quanto no rádio "Não".
+- **Correto:** Apenas um botão de rádio do mesmo grupo deve possuir o atributo `checked` para ser selecionado inicialmente.
+
+### 3. Incompatibilidade de `id` no Rótulo (`<label for="...">`)
+
+**Incorreto:**
+
+    <label for="text">Nome</label>
+    <input id="nome">
+
+**Correto:**
+
+    <label for="nome">Nome</label>
+    <input id="nome">
+
+O valor do atributo `for` do `<label>` precisa ser exatamente igual ao valor do `id` do campo.
+
+### 4. Redundância de Declaração no CSS
+
+**Incorreto:**
+
+    button {
+        margin: 50%;
+        margin: 0 auto;
+    }
+
+A segunda declaração de `margin` sobrescreve a primeira.
+
+---
+
+## Aprofundamento e Boas Práticas
+
+### Os Atributos `action` e `method` do `<form>`
+
+A tag `<form>` aceita dois atributos importantes para a integração com servidores e back-end:
+
+- `action="processa_dados.php"`: Define para qual URL ou arquivo os dados do formulário serão enviados quando o usuário clicar no botão de envio.
+- `method="POST"`: Define o método HTTP utilizado para o envio.
+
+#### GET
+
+Anexa os dados do formulário diretamente à URL. Não é recomendado para senhas ou dados sensíveis, pois os dados podem aparecer no endereço e no histórico do navegador.
+
+#### POST
+
+Envia os dados no corpo da requisição HTTP. É normalmente utilizado para formulários de cadastro e login. Porém, `POST` sozinho não garante segurança; dados sensíveis também exigem HTTPS e tratamento seguro no servidor.
+
+---
+
+## Guia Rápido de Memorização
+
+- **Meta Viewport:** `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
+- **Campo Obrigatório:** Adicionar o atributo `required` na tag do `<input>`.
+- **Texto de Ajuda Interno:** `placeholder="Texto instrucional..."`
+- **Grupo de Radio Buttons:** Garantir que todos tenham o mesmo atributo `name`.
+- **Flexbox para Linha de Formulário:** `div { display: flex; justify-content: space-between; align-items: center; }`
+- **Centralizar Formulário na Tela:** `form { max-width: 500px; margin: 0 auto; }`
+
+---
+
+## Resumo Relâmpago
+
+1. O elemento `<form>` é o contêiner HTML usado para agrupar dados do usuário e prepará-los para envio.
+2. A meta tag viewport configura a escala inicial e ajuda a adaptar a página às telas de celulares.
+3. A tag `<label for="id">` associa um rótulo de texto a um campo específico, melhorando a acessibilidade.
+4. O atributo `required` exige que o campo seja preenchido antes do envio do formulário.
+5. `<input type="number">` aceita valores numéricos e pode ser controlado com `min`, `max` e `step`.
+6. Checkboxes (`type="checkbox"`) permitem múltipla escolha, enquanto radio buttons (`type="radio"`) permitem escolha única por grupo.
+7. Botões de rádio do mesmo grupo precisam ter o mesmo atributo `name` para funcionar com exclusividade mútua.
+8. A tag `<select>` cria menus suspensos e aceita o atributo `multiple` para seleção de vários itens.
+9. A tag `<textarea>` cria um campo de entrada de texto com suporte a múltiplas linhas.
+10. No CSS, o uso do Flexbox permite alinhar rótulos e campos lado a lado de forma organizada e responsiva.
