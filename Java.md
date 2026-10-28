@@ -4932,3 +4932,918 @@ A abordagem é simples para aprender posicionamento visual, mas layouts como `Bo
 **FlatLaf:** altera o visual dos componentes Swing.
 
 **DateTimeFormatter:** formata a data exibida na interface.
+
+---
+
+# Painel Lateral de Navegação, Refatoração de Escopo e Janelas Secundárias com JDialog (Projeto BL-PDV)
+
+---
+
+## Visão Geral
+
+Nesta aula, continuei a evolução da interface gráfica do sistema BL-PDV, avançando na organização estrutural e no design visual do programa.
+
+Três grandes frentes foram trabalhadas nesta etapa:
+
+1. **Refatoração do Escopo de Variáveis e Método Dinâmico de Data:** Promovi a variável `lblData` de variável local para atributo de classe (`private JLabel lblData`). Isso me permitiu criar o método modular `atualizarData()`, que obtém a data atual do sistema operacional via `LocalDate` e `DateTimeFormatter` e preenche o cabeçalho dinamicamente.
+
+2. **Construção do Painel Lateral (`panelLateral`):** Utilizei um `JPanel` com layout absoluto para criar uma barra vertical de navegação. Adicionei a logo do sistema, os títulos (`BL-PDV` e `Sistema de PDV`), botões estilizados (`btnFornecedores` e `btnSobre`) e linhas divisórias de separação.
+
+3. **Criação de Janelas Secundárias com JDialog (`Sobre.java`):** Aprendi a criar janelas de diálogo independentes usando a classe `JDialog`. Modelei uma tela de informações sobre o sistema contendo logotipo, autor, versão e descrição simplificada do software.
+
+---
+
+## Entendendo o Conceito
+
+### Escopo de Variáveis em Interfaces Gráficas (Local vs. Atributo)
+
+Quando um componente visual, como um `JLabel` ou `JTextField`, é declarado dentro do construtor, ele é uma variável local. Isso significa que ele só pode ser acessado diretamente dentro do escopo em que foi declarado.
+
+Se tentarmos criar um método fora do construtor, como `atualizarData()`, para modificar o texto desse rótulo, o Java não encontrará a variável se ela existir apenas dentro do construtor.
+
+Para resolver isso, promovemos a variável a um **atributo de classe**:
+
+    private JLabel lblData;
+
+Assim, o componente passa a ser um campo acessível pelos métodos da própria classe.
+
+### Exemplo Visual do Escopo
+
+    +-------------------------------------------------------------------+
+    |                        CLASSE Main (JFrame)                       |
+    |                                                                   |
+    |  [ Atributos da Classe ]                                          |
+    |  private JLabel lblData;  <--- Acessível pelos métodos da classe  |
+    |                                                                   |
+    |  public Main() {                                                  |
+    |      lblData = new JLabel("");                                    |
+    |      atualizarData();  <----------------------+                   |
+    |  }                                            |                   |
+    |                                               | Chamada           |
+    |  private void atualizarData() {               |                   |
+    |      lblData.setText(...);  <-----------------+                   |
+    |  }                                                                |
+    +-------------------------------------------------------------------+
+
+### JFrame vs. JDialog
+
+**JFrame — Janela Principal**
+
+É a janela principal da aplicação. Possui barra de título e pode apresentar botões de minimizar, maximizar e fechar. Representa a tela principal do sistema.
+
+**JDialog — Janela de Diálogo ou Secundária**
+
+É uma janela auxiliar projetada para exibir mensagens, confirmações, avisos ou formulários curtos.
+
+Pode ser configurada como modal, impedindo a interação com a janela principal enquanto estiver aberta.
+
+### Analogia da Casa e da Janela Pop-up
+
+O `JFrame` é a estrutura da sua casa inteira, representando a tela do PDV onde as vendas acontecem.
+
+O `JDialog` é como um aviso de recado apresentado na porta de entrada, representando a tela "Sobre" ou uma caixa de confirmação de exclusão.
+
+Ele aparece para apresentar uma informação específica e depois é fechado, liberando os recursos associados à janela por meio de `dispose()`.
+
+---
+
+## Conceitos Fundamentais
+
+### Promoção de Escopo de Componentes
+
+Sempre que um componente Swing precisar ter seu valor alterado dinamicamente durante a execução, seja por eventos de botão, banco de dados ou relógios, ele deve ser declarado como atributo de instância no topo da classe.
+
+Exemplo:
+
+    public class Main extends JFrame {
+
+        private JLabel lblData;
+
+        public Main() {
+            lblData = new JLabel("");
+        }
+
+        private void atualizarData() {
+            lblData.setText("...");
+        }
+    }
+
+Dessa maneira, tanto o construtor quanto o método `atualizarData()` conseguem acessar o componente.
+
+### O Atributo `borderPainted(false)` em JButton
+
+Por padrão, o Swing desenha uma borda nos botões.
+
+Para criar botões com design plano (*flat design*), definimos a propriedade `borderPainted` como `false`.
+
+Exemplo:
+
+    JButton btnSobre = new JButton("Sobre");
+    btnSobre.setBorderPainted(false);
+
+O botão deixa de desenhar a borda padrão, permitindo uma aparência visual mais simples.
+
+### A Classe JDialog
+
+A classe `JDialog`, pertencente ao pacote `javax.swing`, é especializada na criação de janelas secundárias.
+
+Uma configuração importante é:
+
+    setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+
+Essa configuração fecha e descarta a janela de diálogo sem encerrar a aplicação principal.
+
+Outra configuração importante é:
+
+    setModal(true);
+
+Ela impede a interação com a janela principal enquanto o diálogo estiver aberto.
+
+---
+
+## Código / Exemplos Práticos
+
+### Arquivo 1: Classe Principal com Painel Lateral e Data (`Main.java`)
+
+Pacote utilizado: `view`.
+
+```java
+package view;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+
+import com.formdev.flatlaf.FlatLightLaf;
+import database.Database;
+
+/**
+ * Janela Principal da Aplicação BL-PDV contendo Menu Lateral e Data Dinâmica.
+ *
+ * @author Bruss Loza
+ */
+public class Main extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+
+    // ATRIBUTO PROMOVIDO: Acessível por métodos fora do construtor
+    private JLabel lblData;
+
+    // Objeto para manipulação e testes do Banco de Dados
+    Database db = new Database();
+
+    /**
+     * Execução principal do programa.
+     */
+    public static void main(String[] args) {
+
+        // Aplica o tema moderno do FlatLaf
+        FlatLightLaf.setup();
+
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Construtor da janela principal.
+     */
+    public Main() {
+
+        setTitle("BL-PDV");
+
+        setIconImage(
+            Toolkit.getDefaultToolkit().getImage(
+                Main.class.getResource("/img/blpvd.png")
+            )
+        );
+
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+
+        contentPane = new JPanel();
+        contentPane.setForeground(Color.RED);
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        // --- PAINEL LATERAL (MENU DE NAVEGAÇÃO) ---
+
+        JPanel panelLateral = new JPanel();
+        panelLateral.setBackground(new Color(40, 45, 60));
+        panelLateral.setBounds(0, 0, 196, 538);
+
+        contentPane.add(panelLateral);
+        panelLateral.setLayout(null);
+
+        // Logo (Carrinho de Compras)
+        JLabel lblLogo = new JLabel("");
+
+        lblLogo.setIcon(
+            new ImageIcon(
+                Main.class.getResource("/img/carrinho.png")
+            )
+        );
+
+        lblLogo.setBounds(10, 11, 48, 48);
+        panelLateral.add(lblLogo);
+
+        // Título BL-PDV
+        JLabel lblBLPDV = new JLabel("BL-PDV");
+
+        lblBLPDV.setForeground(Color.WHITE);
+        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 25));
+        lblBLPDV.setBounds(65, 11, 120, 30);
+
+        panelLateral.add(lblBLPDV);
+
+        // Subtítulo
+        JLabel lblSistema = new JLabel("Sistema de PDV");
+
+        lblSistema.setForeground(Color.LIGHT_GRAY);
+        lblSistema.setFont(new Font("Arial", Font.PLAIN, 12));
+        lblSistema.setBounds(65, 38, 120, 14);
+
+        panelLateral.add(lblSistema);
+
+        // Botão Fornecedores
+        JButton btnFornecedores = new JButton("Fornecedores");
+
+        btnFornecedores.setFont(
+            new Font("Arial", Font.BOLD, 15)
+        );
+
+        btnFornecedores.setIcon(
+            new ImageIcon(
+                Main.class.getResource("/img/fornecedor.png")
+            )
+        );
+
+        btnFornecedores.setBounds(10, 90, 176, 40);
+        btnFornecedores.setBorderPainted(false);
+
+        panelLateral.add(btnFornecedores);
+
+        // Divisória decorativa
+        JLabel lblDivisor = new JLabel("----------------------------------");
+
+        lblDivisor.setForeground(Color.GRAY);
+        lblDivisor.setBounds(10, 450, 176, 14);
+
+        panelLateral.add(lblDivisor);
+
+        // Botão Sobre
+        JButton btnSobre = new JButton("Sobre");
+
+        btnSobre.setFont(
+            new Font("Arial", Font.BOLD, 15)
+        );
+
+        btnSobre.setIcon(
+            new ImageIcon(
+                Main.class.getResource("/img/sobre.png")
+            )
+        );
+
+        btnSobre.setBounds(10, 475, 176, 40);
+        btnSobre.setBorderPainted(false);
+
+        panelLateral.add(btnSobre);
+
+        // --- RODAPÉ: STATUS DO BANCO DE DADOS ---
+
+        JLabel lblDataBase = new JLabel("");
+
+        lblDataBase.setIcon(
+            new ImageIcon(
+                Main.class.getResource("/img/banco.png")
+            )
+        );
+
+        lblDataBase.setBounds(206, 534, 20, 27);
+        contentPane.add(lblDataBase);
+
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setBounds(231, 534, 130, 27);
+
+        contentPane.add(lblMysql);
+
+        JLabel lblStatus = new JLabel("•");
+
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setForeground(Color.RED);
+        lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblStatus.setBounds(365, 534, 20, 27);
+
+        contentPane.add(lblStatus);
+
+        // --- CABEÇALHO: DATA DO SISTEMA ---
+
+        JLabel lblCalendario = new JLabel("");
+
+        lblCalendario.setIcon(
+            new ImageIcon(
+                Main.class.getResource("/img/calendario.png")
+            )
+        );
+
+        lblCalendario.setBounds(676, 11, 24, 36);
+        contentPane.add(lblCalendario);
+
+        // Instanciação da Label de Data (promovida a atributo)
+        lblData = new JLabel("");
+
+        lblData.setFont(new Font("Tahoma", Font.BOLD, 12));
+        lblData.setBounds(710, 11, 74, 36);
+
+        contentPane.add(lblData);
+
+        // Teste de conexão ao carregar a janela
+        if (db.testarConexao()) {
+
+            System.out.println("Banco Conectado");
+
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(Color.GREEN);
+
+        } else {
+
+            System.out.println("Erro na Conexão");
+
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);
+        }
+
+        // Atualiza a data exibida na interface
+        atualizarData();
+    }
+
+    /**
+     * Método responsável por obter a data do sistema
+     * e formatá-la no componente lblData.
+     */
+    private void atualizarData() {
+
+        DateTimeFormatter formatoData =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String data = LocalDate.now().format(formatoData);
+
+        lblData.setText(data);
+    }
+}
+```
+
+---
+
+### Arquivo 2: Janela de Diálogo "Sobre" (`Sobre.java`)
+
+Pacote utilizado: `view`.
+
+```java
+package view;
+
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Toolkit;
+
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+
+/**
+ * Janela Secundária de Diálogo (JDialog)
+ * exibindo informações do sistema.
+ *
+ * @author Bruss Loza
+ */
+public class Sobre extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Sobre dialog = new Sobre();
+
+                    dialog.setDefaultCloseOperation(
+                        JDialog.DISPOSE_ON_CLOSE
+                    );
+
+                    dialog.setVisible(true);
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Construtor da janela de diálogo Sobre.
+     */
+    public Sobre() {
+
+        setTitle("Sobre");
+
+        setIconImage(
+            Toolkit.getDefaultToolkit().getImage(
+                Sobre.class.getResource("/img/sobre.png")
+            )
+        );
+
+        setModal(true);
+        setResizable(false);
+        setBounds(100, 100, 270, 370);
+
+        getContentPane().setLayout(null);
+
+        // Título
+        JLabel lblBLPDV = new JLabel("BL-PDV");
+
+        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 15));
+
+        lblBLPDV.setHorizontalAlignment(
+            SwingConstants.CENTER
+        );
+
+        lblBLPDV.setBounds(10, 20, 234, 25);
+
+        getContentPane().add(lblBLPDV);
+
+        // Descrição do sistema
+        JLabel lblDescricao =
+            new JLabel("Sistema para gestão em estoque e PDV");
+
+        lblDescricao.setFont(
+            new Font("Arial", Font.BOLD, 12)
+        );
+
+        lblDescricao.setHorizontalAlignment(
+            SwingConstants.CENTER
+        );
+
+        lblDescricao.setBounds(10, 55, 234, 20);
+
+        getContentPane().add(lblDescricao);
+
+        // Autor
+        JLabel lblAutor = new JLabel("Autor: Bruss Loza");
+
+        lblAutor.setFont(
+            new Font("Arial", Font.PLAIN, 12)
+        );
+
+        lblAutor.setBounds(20, 100, 200, 20);
+
+        getContentPane().add(lblAutor);
+
+        // Versão
+        JLabel lblVersao = new JLabel("Versão 1.0");
+
+        lblVersao.setFont(
+            new Font("Arial", Font.PLAIN, 12)
+        );
+
+        lblVersao.setBounds(20, 130, 200, 20);
+
+        getContentPane().add(lblVersao);
+    }
+}
+```
+
+---
+
+## Desmontando o Código
+
+### 1. Desmontando o Método `atualizarData()`
+
+    private void atualizarData() {
+        DateTimeFormatter formatoData =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String data = LocalDate.now().format(formatoData);
+
+        lblData.setText(data);
+    }
+
+**`DateTimeFormatter.ofPattern("dd/MM/yyyy")`**
+
+Cria uma máscara de exibição contendo dia com dois dígitos, mês com dois dígitos e ano com quatro dígitos, separados por barras.
+
+**`LocalDate.now()`**
+
+Captura a data atual do sistema operacional, sem informações de horário.
+
+**`.format(formatoData)`**
+
+Aplica a máscara e converte a data para uma `String` formatada.
+
+Exemplo:
+
+    28/10/2026
+
+**`lblData.setText(data)`**
+
+Altera o texto do componente `lblData`, que foi declarado como atributo de classe.
+
+### 2. Desmontando a Janela `Sobre.java` (`JDialog`)
+
+Trecho principal:
+
+    public class Sobre extends JDialog {
+        // ...
+    }
+
+**`extends JDialog`**
+
+Indica que a classe `Sobre` herda os recursos de uma janela de diálogo do Swing.
+
+**`setModal(true)`**
+
+Faz com que a janela seja modal. Enquanto estiver aberta, o usuário não poderá interagir normalmente com a janela principal.
+
+**`getContentPane().setLayout(null)`**
+
+Aplica o layout absoluto à área de conteúdo do `JDialog`, permitindo posicionar os componentes com coordenadas específicas.
+
+**`setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE)`**
+
+Fecha e descarta a janela de diálogo sem encerrar toda a aplicação.
+
+### 3. Desmontando o Painel Lateral (`panelLateral`)
+
+    JPanel panelLateral = new JPanel();
+
+    panelLateral.setBackground(new Color(40, 45, 60));
+    panelLateral.setBounds(0, 0, 196, 538);
+
+    contentPane.add(panelLateral);
+    panelLateral.setLayout(null);
+
+**`new JPanel()`**
+
+Cria um painel para agrupar componentes visuais.
+
+**`setBackground(new Color(40, 45, 60))`**
+
+Define a cor de fundo personalizada do painel.
+
+**`setBounds(0, 0, 196, 538)`**
+
+Define sua posição e dimensões:
+
+- X: `0`
+- Y: `0`
+- Largura: `196`
+- Altura: `538`
+
+**`contentPane.add(panelLateral)`**
+
+Adiciona o painel à janela principal.
+
+**`panelLateral.setLayout(null)`**
+
+Permite definir manualmente a posição de cada componente dentro do painel.
+
+### 4. Desmontando `borderPainted(false)`
+
+    btnSobre.setBorderPainted(false);
+
+Desativa o desenho da borda padrão do botão, ajudando a criar um visual mais simples e moderno.
+
+### 5. Desmontando a Modalidade do `JDialog`
+
+    setModal(true);
+
+Essa configuração determina que o diálogo seja modal.
+
+Na prática, quando a janela "Sobre" é aberta, o usuário precisa fechá-la antes de voltar a interagir normalmente com a janela principal.
+
+---
+
+## Passo a Passo
+
+### Passo a Passo 1: Construindo o Painel Lateral (`panelLateral`) no WindowBuilder
+
+1. No Eclipse, abra a classe `Main.java`.
+2. Alterne para a aba **Design**.
+3. Na paleta **Containers**, selecione `JPanel`.
+4. Clique dentro do `contentPane` para inserir o painel.
+
+#### Configuração do Painel
+
+Na aba **Properties**:
+
+- Em `variable`, renomeie para `panelLateral`.
+- Em `bounds`, defina:
+  - X = `0`
+  - Y = `0`
+  - Largura = `196`
+  - Altura = `538`
+- Em `background`, escolha uma cor de fundo escura, como RGB `40, 45, 60`.
+- Em `layout`, altere para `absolute`.
+
+#### Adicionando Elementos no Painel
+
+1. Insira uma `JLabel` com a imagem `carrinho.png` e utilize a variável `lblLogo`.
+2. Insira uma `JLabel` com o texto `BL-PDV`, fonte Arial, Bold, tamanho `25` e cor branca. Utilize `lblBLPDV`.
+3. Insira uma `JLabel` com o texto `Sistema de PDV`, fonte Arial, Plain, tamanho `12` e cor cinza-claro. Utilize `lblSistema`.
+
+#### Adicionando o Botão Fornecedores (`btnFornecedores`)
+
+1. Selecione `JButton` na paleta.
+2. Clique dentro do `panelLateral`.
+3. Em `variable`, defina `btnFornecedores`.
+4. Em `text`, digite `Fornecedores`.
+5. Em `icon`, selecione a imagem `fornecedor.png` (32x32).
+6. Abra as propriedades avançadas.
+7. Defina `borderPainted` como `false`.
+
+#### Adicionando a Divisória e o Botão Sobre (`btnSobre`)
+
+1. Insira uma `JLabel` com uma sequência de traços, como `------------------`, próximo ao rodapé do painel.
+2. Insira outro `JButton` abaixo da linha.
+3. Em `text`, digite `Sobre`.
+4. Em `icon`, selecione `sobre.png` (32x32).
+5. Defina `borderPainted` como `false`.
+
+---
+
+### Passo a Passo 2: Criando a Janela JDialog (`Sobre.java`) no Eclipse
+
+1. Clique com o botão direito no pacote `view`.
+2. Selecione `New ➔ Other...`.
+3. Expanda `WindowBuilder ➔ Swing Designer`.
+4. Selecione `JDialog` e clique em `Next`.
+5. Nomeie a classe como `Sobre`.
+6. Clique em `Finish`.
+
+#### Configurando a Janela no Modo Design
+
+1. Abra `Sobre.java` na aba **Design**.
+2. Selecione os botões padrão que o WindowBuilder cria na parte inferior, como `OK` e `Cancel`, e exclua-os.
+3. Clique na estrutura `javax.swing.JDialog` no painel **Components**.
+4. Defina o tamanho em `bounds` para `270 x 370`.
+5. Na propriedade `title`, digite `Sobre`.
+6. Na propriedade `iconImage`, selecione a imagem `sobre.png`.
+7. Na propriedade `layout` do `getContentPane()`, escolha `absolute`.
+
+#### Adicionando os Textos da Tela Sobre
+
+Adicione os seguintes componentes:
+
+- **`lblBLPDV`**:
+  - Texto: `BL-PDV`
+  - Alinhamento centralizado.
+  - Fonte: Arial Bold, tamanho `15`.
+
+- **`lblDescricao`**:
+  - Texto: `Sistema para gestão em estoque e PDV`
+  - Alinhamento centralizado.
+  - Fonte: Arial Bold, tamanho `12`.
+
+- **`lblAutor`**:
+  - Texto: `Autor: Bruss Loza`
+  - Fonte: Arial Plain, tamanho `12`.
+
+- **`lblVersao`**:
+  - Texto: `Versão 1.0`
+  - Fonte: Arial Plain, tamanho `12`.
+
+---
+
+## Tabelas Comparativas
+
+### JFrame vs. JDialog
+
+| Característica | JFrame | JDialog |
+|---|---|---|
+| Tipo de Janela | Janela principal da aplicação. | Janela de diálogo ou secundária. |
+| Comportamento no Fechamento | Pode usar `EXIT_ON_CLOSE` para encerrar a aplicação. | Pode usar `DISPOSE_ON_CLOSE` para fechar apenas o diálogo. |
+| Modalidade | Não oferece modalidade de diálogo como `JDialog`. | Pode ser modal com `setModal(true)`. |
+| Uso Típico | Tela de vendas do PDV, dashboard. | Tela "Sobre", avisos e formulários pop-up. |
+
+### Variável Local vs. Atributo de Classe em GUIs
+
+| Característica | Variável Local (Dentro do Construtor) | Atributo de Classe (`private`) |
+|---|---|---|
+| Declaração | `JLabel lblData = new JLabel("");` | `private JLabel lblData;` no topo da classe. |
+| Escopo | Pode ser acessada diretamente apenas dentro do bloco onde foi declarada. | Pode ser acessada pelos métodos de instância da própria classe. |
+| Acesso por Outros Métodos | Não pode ser acessada diretamente fora do escopo local. | Permite modificação dinâmica por métodos como `atualizarData()`. |
+
+### Componentes do Painel Lateral
+
+| Componente | Variável | Função |
+|---|---|---|
+| `JPanel` | `panelLateral` | Agrupa os componentes da navegação. |
+| `JLabel` | `lblLogo` | Exibe a logo do sistema. |
+| `JLabel` | `lblBLPDV` | Exibe o título BL-PDV. |
+| `JLabel` | `lblSistema` | Exibe o subtítulo do sistema. |
+| `JButton` | `btnFornecedores` | Representa a opção de fornecedores. |
+| `JLabel` | `lblDivisor` | Cria uma divisória visual. |
+| `JButton` | `btnSobre` | Representa a opção Sobre. |
+
+---
+
+## Erros Comuns e Cuidados
+
+### 1. Tentar Acessar uma Label em Outro Método sem Promovê-la a Atributo
+
+Se você tentar escrever:
+
+    lblData.setText("...");
+
+dentro de `atualizarData()`, mantendo `JLabel lblData` como variável local do construtor, o compilador exibirá um erro semelhante a:
+
+    lblData cannot be resolved to a variable.
+
+**Solução:** declare `private JLabel lblData;` no topo da classe, fora do construtor, e instancie o componente dentro do construtor:
+
+    lblData = new JLabel("");
+
+### 2. Esquecer de Remover os Botões Padrão do JDialog
+
+O WindowBuilder pode criar uma área inferior com botões como `OK` e `Cancel` ao gerar um `JDialog`.
+
+Em janelas puramente informativas, como a tela "Sobre", esses botões podem não ser necessários.
+
+**Solução:** selecione os botões na aba **Design** e remova-os caso não sejam utilizados.
+
+### 3. Não Configurar a Janela Secundária como Modal
+
+Se você abrir a janela `Sobre` sem definir `setModal(true)`, o usuário poderá continuar interagindo com a janela principal enquanto o diálogo estiver aberto.
+
+Isso pode ser indesejado quando a janela precisa exigir uma decisão antes de continuar.
+
+**Solução:** utilize `setModal(true)` quando o comportamento modal for apropriado.
+
+### 4. Esquecer de Configurar o Fechamento do JDialog
+
+O fechamento da janela secundária deve ser configurado para não encerrar a aplicação principal.
+
+Exemplo:
+
+    setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+
+### 5. Esquecer de Adicionar as Imagens ao Projeto
+
+A interface utiliza caminhos como:
+
+    /img/blpvd.png
+    /img/carrinho.png
+    /img/fornecedor.png
+    /img/sobre.png
+    /img/banco.png
+    /img/calendario.png
+
+Se os arquivos estiverem ausentes ou os caminhos estiverem incorretos, os ícones poderão não aparecer.
+
+**Solução:** confira se as imagens existem nos caminhos utilizados e se estão disponíveis no classpath do projeto.
+
+---
+
+## Conteúdo Complementar e Aprofundamento
+
+### Ligando o Botão "Sobre" da Tela Principal à Abertura do JDialog
+
+Para fazer com que `Sobre.java` abra quando o usuário clicar no botão `btnSobre`, adicionamos um evento de clique (`ActionListener`) ao botão.
+
+Código para adicionar no construtor da classe `Main.java`, após a criação do botão:
+
+```java
+btnSobre.addActionListener(new java.awt.event.ActionListener() {
+    public void actionPerformed(java.awt.event.ActionEvent e) {
+
+        // Instancia e exibe a janela de diálogo Sobre
+        Sobre telaSobre = new Sobre();
+
+        // Centraliza a janela na tela
+        telaSobre.setLocationRelativeTo(null);
+
+        // Exibe a janela
+        telaSobre.setVisible(true);
+    }
+});
+```
+
+#### Como Funciona
+
+**`btnSobre.addActionListener(...)`**
+
+Registra um evento para ser executado quando o usuário clicar no botão.
+
+**`new Sobre()`**
+
+Cria uma nova instância da janela de diálogo.
+
+**`telaSobre.setLocationRelativeTo(null)`**
+
+Centraliza a janela no monitor.
+
+**`telaSobre.setVisible(true)`**
+
+Exibe a janela na tela.
+
+Como a classe `Sobre` utiliza `setModal(true)`, a janela principal ficará bloqueada para interação enquanto o diálogo estiver aberto.
+
+---
+
+## Resumo Relâmpago
+
+1. Promover um componente a atributo (`private JLabel lblData`) permite alterá-lo em qualquer método da classe.
+2. O método `atualizarData()` utiliza `LocalDate.now()` e `DateTimeFormatter` para obter e formatar a data do sistema.
+3. O painel lateral foi criado com `JPanel`, layout absoluto e cor de fundo personalizada (`#282D3C`).
+4. Botões de menu (`JButton`) podem receber ícones de 32x32 pixels e formatação de texto em destaque.
+5. A propriedade `setBorderPainted(false)` remove o desenho da borda padrão do botão, favorecendo o design plano.
+6. A classe `JDialog` é utilizada para criar janelas secundárias e auxiliares no Java Swing.
+7. A configuração `DISPOSE_ON_CLOSE` fecha apenas a janela de diálogo, sem encerrar o programa principal.
+8. Definir `setModal(true)` no `JDialog` impede a interação com a janela principal enquanto o diálogo estiver aberto.
+9. O método `setLocationRelativeTo(null)` centraliza a janela no monitor.
+10. Janelas informativas "Sobre" normalmente apresentam o nome do sistema, a descrição, o autor e o número da versão.
+
+---
+
+## Guia Rápido de Memorização
+
+### Capturando e Formatando a Data Atual
+
+```java
+DateTimeFormatter formato =
+    DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+String dataHoje = LocalDate.now().format(formato);
+
+lblData.setText(dataHoje);
+```
+
+### Declarando uma Label como Atributo
+
+```java
+public class Main extends JFrame {
+
+    private JLabel lblData;
+
+    public Main() {
+        lblData = new JLabel("");
+    }
+
+    private void atualizarData() {
+        DateTimeFormatter formato =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        lblData.setText(
+            LocalDate.now().format(formato)
+        );
+    }
+}
+```
+
+### Abrindo um JDialog a partir de um Evento de Botão
+
+```java
+Sobre tela = new Sobre();
+
+tela.setLocationRelativeTo(null); // Centraliza na tela
+tela.setVisible(true);            // Exibe a janela
+```
+
+### Regra de Ouro
+
+- **`JFrame`**: janela principal da aplicação.
+- **`JDialog`**: janela secundária para informações, avisos ou formulários.
+- **`private JLabel lblData`**: permite que vários métodos da classe acessem a mesma label.
+- **`LocalDate.now()`**: obtém a data atual.
+- **`DateTimeFormatter`**: define o formato de apresentação da data.
+- **`setModal(true)`**: bloqueia a interação com a janela principal enquanto o diálogo estiver aberto.
+- **`DISPOSE_ON_CLOSE`**: fecha a janela secundária sem encerrar a aplicação.
+- **`setLocationRelativeTo(null)`**: centraliza a janela.
+- **`setBorderPainted(false)`**: remove o desenho da borda padrão do botão.
+- **`addActionListener()`**: associa uma ação ao clique de um botão.
