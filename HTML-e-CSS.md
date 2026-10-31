@@ -4342,3 +4342,646 @@ Envia os dados no corpo da requisição HTTP. É normalmente utilizado para form
 8. A tag `<select>` cria menus suspensos e aceita o atributo `multiple` para seleção de vários itens.
 9. A tag `<textarea>` cria um campo de entrada de texto com suporte a múltiplas linhas.
 10. No CSS, o uso do Flexbox permite alinhar rótulos e campos lado a lado de forma organizada e responsiva.
+
+---
+
+# Projeto Biblioteca Senac: Interface Web Integrada, CSS Grid para Calendários e Estrutura de Modais
+
+## 1. Visão Geral
+
+Nesta aula, desenvolvi a estrutura completa de front-end para a landing page da **Biblioteca Senac Tatuapé**.
+
+O objetivo foi construir um portal moderno que agrupa recursos disponíveis, agenda de atividades interativa, sistema de recomendação de livros e agendamento de espaços.
+
+Aprendi a utilizar o **CSS Grid** para criar layouts bidimensionais complexos, como a grade de um calendário com 7 colunas para os dias da semana, e a estruturar um **Modal (janela flutuante/sobreposta)** em HTML e CSS.
+
+A página ficou preparada para receber a lógica dinâmica em JavaScript, que será implementada na próxima etapa.
+
+---
+
+## 2. Entendendo os Conceitos
+
+### Modal e funcionamento do CSS Grid em calendários
+
+#### Conceito simples
+
+- **Modal:** é como uma janela pop-up interna que aparece por cima do site sem recarregar a página. Ele escurece o fundo para chamar a atenção do usuário para um detalhe específico.
+- **CSS Grid:** funciona como uma tabela matemática invisível, na qual conseguimos definir exatamente quantas colunas queremos na tela. Por exemplo, 7 colunas para representar os 7 dias da semana em um calendário.
+
+#### Definição técnica
+
+- **Modal:** utiliza posicionamento fixo (`position: fixed`), com coordenadas cobrindo toda a janela (`top: 0`, `left: 0`, `width: 100%` e `height: 100%`) e um `z-index` elevado para se sobrepor à camada do documento.
+- **CSS Grid:** habilita o modelo de layout bidimensional através de `display: grid`, organizando os elementos filhos por meio de regras de linhas e colunas, como a função `repeat(7, 1fr)`.
+
+#### Analogia
+
+Pense no Modal como colocar um **cartão impresso de aviso** sobre a página de um livro.
+
+O livro continua lá embaixo, mas sua atenção fica totalmente presa ao cartão sobreposto até que você o feche.
+
+### Representação visual da página
+
+```text
+┌─────────────────────────────────────────────────────────────────┐
+│ HEADER: Logo + Título + Menu de Navegação Flexbox                │
+├─────────────────────────────────────────────────────────────────┤
+│ SECTION: Recursos (Lista de Livros, Jogos, Computadores)        │
+├─────────────────────────────────────────────────────────────────┤
+│ SECTION: Agenda (Grade CSS Grid de 7 Colunas para o Calendário)  │
+│ ┌────┬────┬────┬────┬────┬────┬────┐                            │
+│ │Dom │Seg │Ter │Qua │Qui │Sex │Sáb │                            │
+│ ├────┼────┼────┼────┼────┼────┼────┤                            │
+│ │ 01 │ 02 │ 03 │ 04 │ 05 │ 06 │ 07 │                            │
+│ └────┴────┴────┴────┴────┴────┴────┘                            │
+├─────────────────────────────────────────────────────────────────┤
+│ MODAL SOBREPOSTO (position: fixed + z-index: 1000)               │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ [X] Título do Evento                                        │ │
+│ │ Data: 15/03/2027                                            │ │
+│ │ Descrição do evento detalhado aqui...                       │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 3. Conceitos Fundamentais
+
+### 3.1. Estrutura do Modal em HTML5
+
+Para criar uma caixa de diálogo sobreposta, dividimos a estrutura em duas partes principais:
+
+1. **Container de Fundo (`.modal`):** responsável por cobrir toda a tela com um fundo semitransparente escuro (`background: rgba(0, 0, 0, 0.5)`).
+
+2. **Conteúdo do Modal (`.modal-content`):** é a caixa branca centralizada que contém os dados, o botão de fechar (`<span class="close">&times;</span>`) e os textos dinâmicos.
+
+### 3.2. Configuração de Calendário com CSS Grid
+
+- `display: grid`: ativa o modelo de grade de duas dimensões.
+- `grid-template-columns: repeat(7, 1fr)`: cria automaticamente 7 colunas de largura igual. O valor `1fr` representa uma fração do espaço disponível.
+- `gap: 5px`: define o espaçamento uniforme entre os dias do calendário.
+
+### 3.3. Preparação para Injeção Dinâmica via JavaScript (IDs de Gancho)
+
+Para permitir que o JavaScript insira eventos e manipule dados futuramente, foram inseridos identificadores únicos (`id`):
+
+| ID | Função |
+|---|---|
+| `id="calendar"` | Local onde a grade de dias do mês será renderizada. |
+| `id="modal-titulo"` | Local onde será preenchido o título do evento. |
+| `id="modal-data"` | Local onde será preenchida a data do evento. |
+| `id="modal-descricao"` | Local onde será preenchida a descrição do evento. |
+| `id="form-indicacao"` | Identifica o formulário de indicação de livros. |
+| `id="lista-indicacoes"` | Local onde serão exibidas as indicações dos usuários. |
+
+---
+
+## 4. Código / Exemplos Práticos
+
+Abaixo estão os arquivos do projeto na pasta `bibliotecasenac`.
+
+### Arquivo 1: `bibliotecasenac.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Senac Tatuapé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Principal -->
+    <header>
+        <div class="logo-container">
+            <img src="logo_senac.png" alt="Logo do Senac">
+            <h1>Biblioteca Senac Tatuapé</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#agenda">Agenda</a></li>
+                <li><a href="#indicacoes">Indicações</a></li>
+                <li><a href="#agendamento">Agendamento</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Seção de Recursos -->
+        <section id="recursos">
+            <h2>Recursos Disponíveis</h2>
+
+            <ul>
+                <li>Livros</li>
+                <li>Jogos e videogame</li>
+                <li>Jogos de tabuleiro</li>
+                <li>Computadores para uso dos alunos</li>
+            </ul>
+        </section>
+
+        <!-- Seção de Agenda de Atividades -->
+        <section id="agenda">
+            <h2>Agenda de Atividades - 2027</h2>
+            <div id="calendar"></div>
+        </section>
+
+        <!-- Estrutura do Modal (Janela Flutuante) -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="fecharModal()">&times;</span>
+
+                <h2 id="modal-titulo"></h2>
+
+                <p>
+                    <strong>Data: </strong>
+                    <span id="modal-data"></span>
+                </p>
+
+                <p id="modal-descricao"></p>
+            </div>
+        </div>
+
+        <!-- Seção de Indicações de Livros -->
+        <section id="indicacoes">
+            <h2>Indique um livro</h2>
+
+            <form id="form-indicacao">
+                <label for="nome">Seu Nome:</label>
+                <input type="text" id="nome" required>
+
+                <label for="livro">Título do livro:</label>
+                <input type="text" id="livro" required>
+
+                <button type="submit">Enviar</button>
+            </form>
+
+            <h3>Indicações recebidas</h3>
+            <ul id="lista-indicacoes"></ul>
+        </section>
+
+        <!-- Seção de Agendamento -->
+        <section id="agendamento">
+            <h2>Agendamento de Espaço</h2>
+
+            <p>
+                O espaço pode ser reservado para atividades das turmas
+                da unidade Tatuapé.
+            </p>
+
+            <button onclick="alert('Entre em contato com a biblioteca!')">
+                Agendar
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2027 Biblioteca Senac Tatuapé</p>
+    </footer>
+
+    <!-- Arquivo de Lógica JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
+
+### Arquivo 2: `style.css`
+
+```css
+/* Configuração Global */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Cabeçalho da Página */
+header {
+    background-color: #ffffff;
+    color: #004080;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header img {
+    width: 60px;
+    height: auto;
+}
+
+/* Navegação */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: #004080;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Seções Principais */
+section {
+    padding: 20px;
+    background-color: #ffffff;
+    margin: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Botões */
+button {
+    background-color: #004080;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #002b55;
+}
+
+/* Estilização da Área do Calendário */
+#calendar {
+    padding: 15px;
+    background-color: #eeeefd;
+    border-radius: 8px;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Grade de 7 Colunas para os Dias da Semana */
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.cal-dia {
+    padding: 10px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.cal-dia.semana {
+    font-weight: bold;
+    background-color: #004080;
+    color: #ffffff;
+}
+
+.cal-dia.evento {
+    background-color: #ffeb3b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cal-dia.vazio {
+    background-color: transparent;
+    border: none;
+}
+
+/* Estilização do Modal (Sobreposição) */
+.modal {
+    display: none;             /* Oculto por padrão até ser ativado pelo JS */
+    position: fixed;           /* Fixo em relação à janela do navegador */
+    z-index: 1000;              /* Garante que fique acima dos outros elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Fundo escuro transparente */
+}
+
+.modal-content {
+    background-color: #ffffff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: red;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #004080;
+    color: #ffffff;
+    margin-top: 20px;
+}
+```
+
+> **Correção importante:** no código CSS original, a declaração `color: #red;` estava incorreta. O formato correto é `color: red;`, sem o símbolo `#`.
+
+---
+
+## 5. Desmontando o Código
+
+### 5.1. Análise da Estrutura do Modal (`.modal` e `.modal-content`)
+
+#### `display: none;`
+
+- **O que faz:** oculta a janela completamente no carregamento inicial da página.
+- **Por que está ali:** o modal só deve se tornar visível (`display: block`) quando o usuário clicar em uma data com evento na agenda, por meio do JavaScript.
+
+#### `position: fixed; top: 0; left: 0; width: 100%; height: 100%;`
+
+- **O que faz:** mantém a div de fundo fixa em relação à janela do navegador, independentemente da rolagem da página.
+
+#### `z-index: 1000;`
+
+- **O que faz:** define a profundidade do elemento na pilha de camadas.
+- **Por que está ali:** o valor 1000 faz com que o modal fique acima de outros elementos da página, desde que não exista outro contexto de empilhamento que interfira nessa ordem.
+
+#### `background-color: rgba(0, 0, 0, 0.5);`
+
+- **O que faz:** cria a cortina escura ao redor da caixa branca.
+- **Como funciona:** a função `rgba()` recebe quatro valores:
+  - R: vermelho (`0`).
+  - G: verde (`0`).
+  - B: azul (`0`).
+  - A: opacidade (`0.5`).
+
+O valor `0.5` representa 50% de opacidade, permitindo que parte do conteúdo de fundo continue visível.
+
+### 5.2. Análise do Calendário em CSS Grid (`.cal-grid`)
+
+#### `display: grid;`
+
+- **O que faz:** habilita o contexto de Grid no contêiner da agenda.
+
+#### `grid-template-columns: repeat(7, 1fr);`
+
+- **O que faz:** divide a largura disponível do calendário em **7 colunas idênticas**.
+- **Por que está ali:** permite organizar os dias da semana, de domingo a sábado.
+
+#### `gap: 5px;`
+
+- **O que faz:** cria um espaçamento de 5 pixels entre os elementos da grade.
+
+---
+
+## 6. Passo a Passo: Configuração do Projeto no VS Code
+
+### 1. Criar a pasta do projeto
+
+- Crie a pasta `bibliotecasenac`.
+- Abra essa pasta no Visual Studio Code.
+
+### 2. Adicionar os ativos visuais
+
+- Baixe a imagem da logo do Senac.
+- Renomeie o arquivo para `logo_senac.png`.
+- Salve a imagem diretamente na pasta do projeto.
+
+### 3. Criar os arquivos de código
+
+Crie os seguintes arquivos dentro da pasta:
+
+- `bibliotecasenac.html`: arquivo de marcação HTML.
+- `style.css`: folha de estilos CSS.
+- `script.js`: arquivo em branco que receberá posteriormente o código das funções de evento e do preenchimento dinâmico.
+
+### 4. Validar as conexões
+
+No `<head>` de `bibliotecasenac.html`, confirme o vínculo do CSS:
+
+```html
+<link rel="stylesheet" href="style.css">
+```
+
+Antes do fechamento de `</body>`, confirme o vínculo do JavaScript:
+
+```html
+<script src="script.js"></script>
+```
+
+---
+
+## 7. Tabelas Comparativas
+
+### Tabela 1: Modelos de Layout no CSS (Grid vs. Flexbox)
+
+| Critério | CSS Grid (`display: grid`) | CSS Flexbox (`display: flex`) |
+|---|---|---|
+| **Dimensão de Layout** | **2D (Bidimensional):** controla linhas e colunas ao mesmo tempo. | **1D (Unidimensional):** controla o alinhamento em linha ou em coluna. |
+| **Direcionamento do Design** | *Grid-first:* ideal para criar a estrutura antes do conteúdo. | *Content-first:* ideal para alinhar elementos dinâmicos. |
+| **Melhor Aplicação no Projeto** | Montar a grade de 7 colunas do calendário (`.cal-grid`). | Alinhar os links da barra de navegação (`nav ul`) e do cabeçalho (`header`). |
+
+### Tabela 2: Camadas de Exibição no Front-End
+
+| Estrutura | Propriedade CSS Chave | Posição no Documento | Função Principal |
+|---|---|---|---|
+| **Fluxo Normal** | `position: static` | Segue a ordem natural das tags HTML. | Exibir blocos de texto, seções e rodapés. |
+| **Camada Sobreposta (Modal)** | `position: fixed` + `z-index: 1000` | Fica fixa acima dos elementos da página. | Exibir avisos e detalhes de eventos sem trocar de página. |
+
+---
+
+## 8. Erros Comuns e Cuidados
+
+### 1. Confundir a propriedade `display` com o valor de alinhamento Flexbox
+
+**Incorreto:**
+
+```css
+header {
+    display: space-between;
+}
+```
+
+O valor `space-between` não é um tipo válido de `display`.
+
+**Correto:**
+
+```css
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+```
+
+Nesse caso:
+
+- `display: flex` ativa o Flexbox.
+- `justify-content: space-between` distribui os elementos com espaço entre eles.
+- `align-items: center` alinha os elementos ao centro no eixo transversal.
+
+### 2. Utilizar o atributo incorreto em rótulos de formulário (`<label>`)
+
+**Incorreto:**
+
+```html
+<label form="nome">Seu Nome:</label>
+```
+
+**Correto:**
+
+```html
+<label for="nome">Seu Nome:</label>
+<input type="text" id="nome">
+```
+
+O atributo correto para associar o rótulo ao `id` do campo é `for`.
+
+O valor de `for` deve ser igual ao valor de `id` do `<input>` correspondente.
+
+### 3. Esquecer o `z-index` na declaração de Modais
+
+Se o `.modal` não tiver um `z-index` adequado, outros elementos da página poderão aparecer acima dele.
+
+O `z-index` ajuda a controlar a ordem das camadas, mas também depende dos contextos de empilhamento criados por outros elementos.
+
+---
+
+## 9. Aprofundamento e Boas Práticas
+
+### Preparando o DOM para o JavaScript
+
+Nesta aula, construímos a base de marcação HTML e os estilos CSS.
+
+Para que o JavaScript funcione na próxima etapa, garantimos que os elementos possuam **IDs exclusivos** nos locais em que a manipulação do DOM acontecerá.
+
+#### `document.getElementById('calendar')`
+
+O JavaScript utilizará esse identificador para encontrar o contêiner do calendário e criar as `divs` dos dias por meio de um laço de repetição (*loop*).
+
+#### `document.getElementById('modal')`
+
+O JavaScript utilizará esse identificador para encontrar o modal e alterar sua propriedade de exibição:
+
+- `display: none`: esconde o modal.
+- `display: block`: exibe o modal.
+
+#### `fecharModal()`
+
+Será uma função declarada no arquivo `script.js` para fechar o modal, retornando sua exibição para `display: none`.
+
+**Observação:** como o arquivo `script.js` ainda está em branco nesta etapa, a função `fecharModal()` ainda precisa ser implementada para que o botão de fechar funcione.
+
+---
+
+## 10. Guia Rápido de Memorização
+
+### Criar um calendário de 7 colunas
+
+```css
+.grade {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+```
+
+### Criar o fundo de um Modal
+
+```css
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+```
+
+### Vincular Label ao Input
+
+```html
+<label for="campo-id">Nome do campo:</label>
+<input id="campo-id">
+```
+
+### Botão de fechar Modal (símbolo X)
+
+```html
+<span class="close">&times;</span>
+```
+
+### Limpar margens globais
+
+```css
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+```
+
+---
+
+## 11. Resumo Relâmpago
+
+1. O projeto da Biblioteca Senac integra recursos semânticos do HTML5 com layouts modernos em CSS.
+2. O CSS Grid é ativado com `display: grid` e é o modelo utilizado para organizar a estrutura bidimensional do calendário.
+3. A regra `grid-template-columns: repeat(7, 1fr)` divide o contêiner em 7 colunas iguais para representar os dias da semana.
+4. Um Modal é uma estrutura sobreposta usada para exibir avisos e detalhes sem redirecionar o usuário.
+5. O Modal permanece oculto com `display: none` até ser exibido por uma ação do usuário ou pelo JavaScript.
+6. A propriedade `position: fixed` com `z-index: 1000` posiciona o modal acima dos elementos da página.
+7. A cortina escura do modal é criada usando a função de cor com transparência `rgba(0, 0, 0, 0.5)`.
+8. O atributo `for` do elemento `<label>` deve ser idêntico ao `id` do `<input>` correspondente para melhorar a associação entre o rótulo e o campo.
+9. A propriedade `justify-content: space-between`, no Flexbox, alinha a marca/logo de um lado e o menu do outro.
+10. O HTML e o CSS fornecem a estrutura e os identificadores (`id`) que serão manipulados dinamicamente pelo JavaScript.
+
+---
+
+## 12. O Que Precisa Ser Implementado na Próxima Etapa?
+
+O projeto já possui a estrutura HTML e a estilização CSS. Entretanto, algumas funcionalidades dependem do JavaScript:
+
+| Funcionalidade | O que falta implementar |
+|---|---|
+| **Calendário** | Criar os dias do mês dinamicamente dentro de `#calendar`. |
+| **Eventos** | Associar os eventos às datas correspondentes. |
+| **Abertura do Modal** | Exibir o modal quando o usuário clicar em uma data com evento. |
+| **Conteúdo do Modal** | Preencher título, data e descrição do evento. |
+| **Fechamento do Modal** | Implementar a função `fecharModal()`. |
+| **Indicação de Livros** | Capturar os dados do formulário e adicionar as indicações à lista. |
+
+**Conclusão:** nesta aula, o foco foi construir a estrutura visual do projeto. O HTML organiza o conteúdo, o CSS define a aparência e o JavaScript será responsável por adicionar as interações e funcionalidades dinâmicas.
