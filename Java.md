@@ -5847,3 +5847,990 @@ tela.setVisible(true);            // Exibe a janela
 - **`setLocationRelativeTo(null)`**: centraliza a janela.
 - **`setBorderPainted(false)`**: remove o desenho da borda padrão do botão.
 - **`addActionListener()`**: associa uma ação ao clique de um botão.
+
+---
+
+# Eventos de Interface, Integração com o Sistema Operacional, Formulário de Fornecedores e Padrão Model (Projeto BL-PDV)
+
+## 1. Visão Geral
+
+Nesta aula, avancei significativamente na interatividade da interface gráfica e na arquitetura do sistema **BL-PDV**.
+
+Aprimorei a janela `Sobre.java`, transformando uma interface estática em uma tela interativa. Aprendi a programar eventos de clique:
+
+- O botão `OK` encerra a janela utilizando o método `dispose()`.
+- O rótulo do GitHub funciona como um **hiperlink real**, utilizando a classe `java.awt.Desktop` para abrir o navegador padrão do sistema operacional diretamente na URL do meu repositório.
+
+Também integrei a janela `Sobre` à tela principal (`Main.java`), adicionando um evento de clique no botão "Sobre" do menu lateral.
+
+Na segunda metade da aula, iniciei o módulo de cadastros do sistema:
+
+1. Criei a nova janela de diálogo `FrmFornecedor.java`, utilizando `JDialog`, com campos de texto (`JTextField`) e rótulos (`JLabel`) para manipular dados de fornecedores.
+2. Criei o novo pacote `model` e a classe JavaBean `Fornecedor.java`, aplicando o conceito de **Padrão Model** para representar em memória os campos da tabela `fornecedores` do banco de dados MySQL.
+
+---
+
+## 2. Entendendo os Conceitos
+
+### 2.1. Programação Orientada a Eventos (Event-Driven Programming)
+
+Em interfaces gráficas, o código não roda de forma sequencial do início ao fim.
+
+O sistema permanece em estado de espera (*Event Loop*), aguardando uma ação do usuário, como:
+
+- Clique do mouse.
+- Digitação no teclado.
+- Movimento da janela.
+
+Quando o usuário interage com um componente, um **Evento** é disparado.
+
+Para responder a esse evento, registramos um **Listener** (ouvinte) no componente. Esse Listener executa um bloco de código específico quando o evento acontece.
+
+#### Principais ouvintes utilizados
+
+- **`ActionListener`:** usado principalmente para capturar cliques em botões (`JButton`).
+- **`MouseListener` / `MouseAdapter`:** utilizado para capturar interações do mouse, como clique, passagem do ponteiro e clique duplo, em componentes que não são botões padrão, como um `JLabel`.
+
+### 2.2. Integração com a Área de Trabalho (`java.awt.Desktop`)
+
+A classe `Desktop` do Java permite que a aplicação interaja diretamente com aplicativos nativos do sistema operacional do cliente.
+
+Exemplos:
+
+- Navegador web padrão.
+- Leitor de e-mail.
+- Gerenciador de arquivos.
+
+#### Analogia da Secretária
+
+Imagine que sua aplicação Java é um executivo em uma reunião.
+
+Quando ele precisa abrir uma página da web, não constrói um navegador dentro da própria sala. Ele apenas pede para a secretária (`Desktop.getDesktop()`) abrir o navegador que já está instalado no computador e acessar o endereço desejado (`browse(uri)`).
+
+### 2.3. A Camada Model no Padrão MVC
+
+O pacote `model` representa a camada de dados da aplicação.
+
+A classe `Fornecedor.java` é um **JavaBean** ou **DTO (Data Transfer Object)**.
+
+Ela não possui inteligência visual nem código de banco de dados. Sua função é servir como um contêiner de dados, utilizando atributos privados e métodos Getters e Setters para transportar as informações de um fornecedor entre a tela visual (`view`) e o banco de dados (`database`).
+
+#### Representação da comunicação entre View e Model
+
+```text
++------------------------------------+        +------------------------------------+
+|            CAMADA VIEW             |        |            CAMADA MODEL            |
+|       (FrmFornecedor.java)         |        |          (Fornecedor.java)         |
+|                                    |        |                                    |
+| [TextID]    -> "1"                 |        | private int idFornecedor = 1;      |
+| [TextNome]  -> "Empresa X"         | -----> | private String nome = "Empresa X"; |
+| [TextFone]  -> "11 9999-9999"      |        | private String fone = "...";       |
+|                                    |        | (Getters & Setters)                |
++------------------------------------+        +------------------------------------+
+```
+
+---
+
+## 3. Conceitos Fundamentais
+
+### 3.1. O Método `dispose()`
+
+Diferente de `System.exit(0)`, que encerra todo o programa Java e fecha todas as janelas, o método `dispose()` libera os recursos gráficos da janela atual e fecha **apenas a janela especificada**, mantendo as demais telas ativas.
+
+Exemplo:
+
+```java
+dispose();
+```
+
+**Atenção:** `dispose()` libera os recursos gráficos da janela. O objeto Java ainda poderá existir na memória enquanto houver alguma referência a ele.
+
+### 3.2. O Método `setLocationRelativeTo(null)`
+
+Quando inserido no construtor de uma janela (`JFrame` ou `JDialog`), esse comando instrui o Java a posicionar a janela no centro da tela.
+
+Exemplo:
+
+```java
+setLocationRelativeTo(null);
+```
+
+### 3.3. As Classes `java.awt.Desktop` e `java.net.URI`
+
+- **`URI` (Uniform Resource Identifier):** representa um identificador de recurso e permite analisar sua estrutura. No projeto, é utilizado para representar o endereço web.
+- **`Desktop.getDesktop().browse(uri)`:** solicita ao sistema operacional que abra o navegador padrão e carregue a URI informada.
+
+### 3.4. Campos Desabilitados em Formulários (`setEnabled(false)`)
+
+No formulário `FrmFornecedor`, o campo `textID` e seu rótulo foram configurados com `setEnabled(false)`.
+
+Isso impede que o operador digite um código manualmente, pois a chave primária (`idFornecedor`) será gerada automaticamente pelo banco de dados por meio de `AUTO_INCREMENT`.
+
+Exemplo:
+
+```java
+textID.setEnabled(false);
+```
+
+---
+
+## 4. Código / Exemplos Práticos
+
+### Exemplo 1: Janela de Diálogo Interativa (`Sobre.java`)
+
+```java
+package view;
+
+import java.awt.Desktop;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.net.URI;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+/**
+ * Janela de diálogo 'Sobre' com interatividade de links e modo escuro.
+ *
+ * @author Bruss Loza
+ */
+public class Sobre extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Execução de teste individual da janela Sobre.
+     */
+    public static void main(String[] args) {
+
+        // Ativa o visual escuro do FlatLaf para testes
+        FlatDarkLaf.setup();
+
+        try {
+            Sobre dialog = new Sobre();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Construtor da janela Sobre.
+     */
+    public Sobre() {
+
+        setTitle("Sobre");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+            Sobre.class.getResource("/img/sobre.png")
+        ));
+
+        setBounds(100, 100, 270, 370);
+
+        getContentPane().setLayout(null);
+
+        // Rótulos do Cabeçalho
+        JLabel lblBLPDV = new JLabel("BL-PDV");
+        lblBLPDV.setHorizontalAlignment(SwingConstants.CENTER);
+        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 15));
+        lblBLPDV.setBounds(74, 11, 90, 24);
+        getContentPane().add(lblBLPDV);
+
+        JLabel lblDescricao = new JLabel("Sistema para gestão de estoque e PDV");
+        lblDescricao.setFont(new Font("Arial", Font.BOLD, 12));
+        lblDescricao.setBounds(10, 46, 235, 14);
+        getContentPane().add(lblDescricao);
+
+        JLabel lblAutor = new JLabel("Autor: Bruss Loza");
+        lblAutor.setFont(new Font("Arial", Font.BOLD, 12));
+        lblAutor.setBounds(10, 71, 150, 14);
+        getContentPane().add(lblAutor);
+
+        JLabel lblVersao = new JLabel("Versão 1.0");
+        lblVersao.setFont(new Font("Arial", Font.BOLD, 14));
+        lblVersao.setBounds(10, 96, 100, 14);
+        getContentPane().add(lblVersao);
+
+        // Ícones de Licença e Repositório
+        JLabel lblMit = new JLabel("");
+        lblMit.setIcon(new ImageIcon(Sobre.class.getResource("/img/mit.png")));
+        lblMit.setBounds(10, 174, 32, 39);
+        getContentPane().add(lblMit);
+
+        JLabel lblGithub = new JLabel("");
+        lblGithub.setIcon(new ImageIcon(Sobre.class.getResource("/img/github.png")));
+        lblGithub.setBounds(10, 225, 32, 32);
+        getContentPane().add(lblGithub);
+
+        // Hiperlink do GitHub com Evento de Clique do Mouse
+        JLabel lblRepositorio = new JLabel("github.com/lbruss");
+        lblRepositorio.setFont(new Font("Tahoma", Font.PLAIN, 11));
+        lblRepositorio.setBounds(50, 233, 150, 17);
+
+        // Registra o evento de clique no rótulo
+        lblRepositorio.addMouseListener(new MouseAdapter() {
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                link("https://github.com/lbruss");
+            }
+        });
+
+        getContentPane().add(lblRepositorio);
+
+        // Botão OK com Evento de Fechamento da Tela
+        JButton btnOK = new JButton("OK");
+
+        btnOK.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                // Descarta e fecha apenas a janela atual (Sobre)
+                dispose();
+            }
+        });
+
+        btnOK.setBounds(85, 285, 89, 23);
+        getContentPane().add(btnOK);
+
+        // Centraliza a janela no centro da tela ao abrir
+        setLocationRelativeTo(null);
+    }
+
+    /**
+     * Método utilitário para abrir URLs externas no navegador padrão do SO.
+     *
+     * @param url Endereço web completo (ex: https://github.com/...)
+     */
+    private void link(String url) {
+
+        Desktop desktop = Desktop.getDesktop();
+
+        try {
+            URI uri = new URI(url);
+
+            desktop.browse(uri); // Abre a URI no navegador nativo
+
+        } catch (Exception e) {
+            System.err.println("Erro ao abrir o navegador: " + e.getMessage());
+        }
+    }
+}
+```
+
+### Exemplo 2: Atualização da Tela Principal com Evento (`Main.java`)
+
+```java
+package view;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+
+import com.formdev.flatlaf.FlatLightLaf;
+
+import database.Database;
+
+/**
+ * Janela Principal conectada às janelas secundárias através de eventos.
+ */
+public class Main extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    private JPanel contentPane;
+    private JLabel lblData;
+    private JButton btnSobre;
+
+    // Promovido a atributo para gerenciar propriedades
+    Database db = new Database();
+
+    public static void main(String[] args) {
+
+        FlatLightLaf.setup();
+
+        EventQueue.invokeLater(new Runnable() {
+
+            public void run() {
+
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    public Main() {
+
+        setTitle("BL-PDV");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+            Main.class.getResource("/img/blpvd.png")
+        ));
+
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+
+        contentPane = new JPanel();
+        contentPane.setForeground(Color.RED);
+
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        // Painel Lateral
+        JPanel panelLateral = new JPanel();
+        panelLateral.setBorder(null);
+        panelLateral.setBackground(new Color(72, 61, 139));
+        panelLateral.setBounds(0, 0, 196, 538);
+
+        contentPane.add(panelLateral);
+        panelLateral.setLayout(null);
+
+        JLabel lblLogo = new JLabel("");
+        lblLogo.setIcon(new ImageIcon(Main.class.getResource("/img/blpvd.png")));
+        lblLogo.setBounds(10, 11, 64, 54);
+        panelLateral.add(lblLogo);
+
+        JLabel lblBLPDV = new JLabel("BL-PDV");
+        lblBLPDV.setForeground(new Color(240, 248, 255));
+        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 25));
+        lblBLPDV.setBounds(85, 23, 101, 30);
+        panelLateral.add(lblBLPDV);
+
+        JLabel lblSistema = new JLabel("Sistema de PDV");
+        lblSistema.setForeground(new Color(255, 255, 255));
+        lblSistema.setBounds(84, 45, 100, 30);
+        panelLateral.add(lblSistema);
+
+        JButton btnFornecedores = new JButton("Fornecedores");
+        btnFornecedores.setBorderPainted(false);
+        btnFornecedores.setForeground(Color.BLACK);
+        btnFornecedores.setBackground(new Color(123, 104, 238));
+        btnFornecedores.setFont(new Font("Arial", Font.BOLD, 15));
+        btnFornecedores.setIcon(new ImageIcon(Main.class.getResource("/img/fornecedor.png")));
+        btnFornecedores.setBounds(10, 102, 176, 41);
+        panelLateral.add(btnFornecedores);
+
+        JLabel lblDivisor = new JLabel("-------------------------------------");
+        lblDivisor.setForeground(Color.WHITE);
+        lblDivisor.setBounds(18, 457, 168, 23);
+        panelLateral.add(lblDivisor);
+
+        // Botão Sobre com evento configurado
+        btnSobre = new JButton("Sobre");
+
+        btnSobre.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                // Instancia e abre a janela de diálogo Sobre
+                Sobre sobre = new Sobre();
+                sobre.setVisible(true);
+            }
+        });
+
+        btnSobre.setBackground(new Color(106, 90, 205));
+        btnSobre.setFont(new Font("Arial", Font.BOLD, 13));
+        btnSobre.setBorderPainted(false);
+        btnSobre.setHorizontalAlignment(SwingConstants.LEADING);
+        btnSobre.setIcon(new ImageIcon(Main.class.getResource("/img/sobre.png")));
+        btnSobre.setBounds(10, 479, 176, 48);
+
+        panelLateral.add(btnSobre);
+
+        // Rodapé de Status do Banco
+        JLabel lblDataBase = new JLabel("");
+
+        lblDataBase.setIcon(new ImageIcon(Main.class.getResource("/img/banco.png")));
+        lblDataBase.setBounds(206, 534, 20, 27);
+
+        contentPane.add(lblDataBase);
+
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setBounds(231, 534, 130, 27);
+
+        contentPane.add(lblMysql);
+
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setForeground(Color.RED);
+        lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblStatus.setBounds(365, 534, 20, 27);
+
+        contentPane.add(lblStatus);
+
+        // Cabeçalho de Data
+        JLabel lblCalendario = new JLabel("");
+
+        lblCalendario.setIcon(new ImageIcon(Main.class.getResource("/img/calendario.png")));
+        lblCalendario.setBounds(682, 0, 24, 36);
+
+        contentPane.add(lblCalendario);
+
+        lblData = new JLabel("");
+        lblData.setBounds(710, 0, 70, 36);
+
+        contentPane.add(lblData);
+
+        if (db.testarConexao()) {
+
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(Color.GREEN);
+
+        } else {
+
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);
+        }
+
+        atualizarData();
+    }
+
+    private void atualizarData() {
+
+        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String data = LocalDate.now().format(formatoData);
+
+        lblData.setText(data);
+    }
+}
+```
+
+### Exemplo 3: Formulário de Cadastro de Fornecedores (`FrmFornecedor.java`)
+
+```java
+package view;
+
+import java.awt.Font;
+import java.awt.Toolkit;
+
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+/**
+ * Interface gráfica (Formulário) para o Cadastro de Fornecedores.
+ */
+public class FrmFornecedor extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    // Componentes de entrada de texto declarados como atributos
+    private JTextField textID;
+    private JTextField textNome;
+    private JTextField textFone;
+    private JTextField textEmail;
+    private JTextField textSite;
+
+    public static void main(String[] args) {
+
+        FlatDarkLaf.setup();
+
+        try {
+            FrmFornecedor dialog = new FrmFornecedor();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public FrmFornecedor() {
+
+        setResizable(false);
+        setTitle("Fornecedores");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+            FrmFornecedor.class.getResource("/img/fornecedor.png")
+        ));
+
+        setBounds(100, 100, 680, 480);
+        getContentPane().setLayout(null);
+
+        setLocationRelativeTo(null); // Centraliza na tela
+
+        // Campo ID (Desabilitado)
+        JLabel lblID = new JLabel("ID");
+        lblID.setEnabled(false);
+        lblID.setFont(new Font("Arial", Font.BOLD, 14));
+        lblID.setBounds(10, 11, 30, 17);
+
+        getContentPane().add(lblID);
+
+        textID = new JTextField();
+        textID.setEnabled(false); // Impede edição direta do operador
+        textID.setBounds(57, 10, 96, 20);
+
+        getContentPane().add(textID);
+        textID.setColumns(10);
+
+        // Campo Nome
+        JLabel lblNome = new JLabel("Nome");
+        lblNome.setFont(new Font("Arial", Font.BOLD, 14));
+        lblNome.setBounds(10, 44, 48, 17);
+
+        getContentPane().add(lblNome);
+
+        textNome = new JTextField();
+        textNome.setColumns(10);
+        textNome.setBounds(57, 43, 281, 20);
+
+        getContentPane().add(textNome);
+
+        // Campo Fone
+        JLabel lblFone = new JLabel("Fone");
+        lblFone.setFont(new Font("Arial", Font.BOLD, 14));
+        lblFone.setBounds(10, 72, 48, 17);
+
+        getContentPane().add(lblFone);
+
+        textFone = new JTextField();
+        textFone.setColumns(10);
+        textFone.setBounds(57, 71, 150, 20);
+
+        getContentPane().add(textFone);
+
+        // Campo Email
+        JLabel lblEmail = new JLabel("Email");
+        lblEmail.setFont(new Font("Arial", Font.BOLD, 14));
+        lblEmail.setBounds(10, 103, 48, 17);
+
+        getContentPane().add(lblEmail);
+
+        textEmail = new JTextField();
+        textEmail.setColumns(10);
+        textEmail.setBounds(57, 102, 281, 20);
+
+        getContentPane().add(textEmail);
+
+        // Campo Site
+        JLabel lblSite = new JLabel("Site");
+        lblSite.setFont(new Font("Arial", Font.BOLD, 14));
+        lblSite.setBounds(10, 138, 32, 17);
+
+        getContentPane().add(lblSite);
+
+        textSite = new JTextField();
+        textSite.setColumns(10);
+        textSite.setBounds(57, 137, 281, 20);
+
+        getContentPane().add(textSite);
+    }
+}
+```
+
+### Exemplo 4: Classe de Modelo de Dados (`Fornecedor.java`)
+
+```java
+package model;
+
+/**
+ * JavaBean que representa o Modelo de Dados da tabela 'fornecedores'.
+ *
+ * @author Bruss Loza
+ */
+public class Fornecedor {
+
+    // Atributos privados correspondentes às colunas da tabela MySQL
+    private int idFornecedor;
+    private String nome;
+    private String fone;
+    private String email;
+    private String site;
+
+    // --- GETTERS E SETTERS ---
+
+    public int getIdFornecedor() {
+        return idFornecedor;
+    }
+
+    public void setIdFornecedor(int idFornecedor) {
+        this.idFornecedor = idFornecedor;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getFone() {
+        return fone;
+    }
+
+    public void setFone(String fone) {
+        this.fone = fone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getSite() {
+        return site;
+    }
+
+    public void setSite(String site) {
+        this.site = site;
+    }
+}
+```
+
+---
+
+## 5. Desmontando o Código
+
+### 5.1. Desmontando a Abertura de Link Web (`link(String url)`)
+
+Trecho principal:
+
+```java
+private void link(String url) {
+
+    Desktop desktop = Desktop.getDesktop();
+
+    try {
+        URI uri = new URI(url);
+
+        desktop.browse(uri);
+
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}
+```
+
+#### Explicação linha por linha
+
+1. **`Desktop desktop = Desktop.getDesktop();`**
+
+   Obtém uma instância da área de trabalho do sistema operacional atual.
+
+2. **`URI uri = new URI(url);`**
+
+   Analisa a String recebida e constrói um objeto do tipo `URI`, verificando se sua sintaxe é válida.
+
+3. **`desktop.browse(uri);`**
+
+   Solicita ao sistema operacional que inicie a aplicação associada ao protocolo `https://`, normalmente o navegador padrão.
+
+4. **`try-catch`**
+
+   Trata possíveis exceções, como problemas na sintaxe da URI ou falhas na abertura do navegador.
+
+   Entre as exceções que podem ocorrer estão `URISyntaxException` e `IOException`.
+
+### 5.2. Desmontando o Fechamento da Janela com `dispose()`
+
+Trecho principal:
+
+```java
+btnOK.addActionListener(new ActionListener() {
+
+    public void actionPerformed(ActionEvent e) {
+
+        dispose();
+    }
+});
+```
+
+#### Explicação linha por linha
+
+1. **`btnOK.addActionListener(...)`**
+
+   Anexa um Listener ao botão OK para capturar o evento de clique.
+
+2. **`actionPerformed(ActionEvent e)`**
+
+   É o método executado automaticamente quando o usuário clica no botão.
+
+3. **`dispose();`**
+
+   Fecha a janela atual e libera seus recursos gráficos, deixando a janela `Main` aberta em segundo plano.
+
+---
+
+## 6. Passo a Passo
+
+### Passo 1: Adicionando Evento de Mouse no Rótulo do GitHub no WindowBuilder
+
+1. Na aba **Design** do arquivo `Sobre.java`, selecione o rótulo `lblRepositorio`.
+2. Clique com o botão direito sobre ele.
+3. Acesse **Add event handler** → **mouse** → **mouseClicked**.
+4. O Eclipse criará o método `mouseClicked(MouseEvent e)` no código-fonte.
+5. Dentro do método gerado, insira a chamada:
+
+```java
+link("https://github.com/lbruss");
+```
+
+### Passo 2: Criando o Formulário `FrmFornecedor` no Eclipse
+
+1. Clique com o botão direito no pacote `view`.
+2. Acesse **New** → **Other...**.
+3. Selecione **WindowBuilder** → **Swing Designer** → **JDialog**.
+4. Defina o nome como `FrmFornecedor`, seguindo a convenção *PascalCase*.
+
+#### Na aba Design
+
+Configure as propriedades:
+
+- Defina as dimensões da janela para **680 x 480**.
+- Configure `resizable = false`.
+- Defina a imagem de ícone `fornecedor.png`.
+- Mude o layout do `getContentPane()` para **`absolute`**.
+
+#### Criando os campos do formulário
+
+- Adicione `lblID` e `textID`.
+- Selecione ambos e marque a propriedade `enabled` como `false`.
+- Adicione os pares de `JLabel` e `JTextField` para:
+  - Nome.
+  - Fone.
+  - Email.
+  - Site.
+
+### Passo 3: Criando a Camada Model (`Fornecedor.java`)
+
+1. No painel *Package Explorer*, clique com o botão direito na pasta `src`.
+2. Acesse **New** → **Package**.
+3. Nomeie o pacote como `model`.
+4. Clique com o botão direito no pacote `model`.
+5. Acesse **New** → **Class**.
+6. Nomeie a classe como `Fornecedor`.
+7. Declare os atributos privados com os mesmos nomes das colunas da tabela MySQL:
+   - `idFornecedor`
+   - `nome`
+   - `fone`
+   - `email`
+   - `site`
+8. Gere os métodos Getters e Setters:
+   - Clique com o botão direito no editor.
+   - Acesse **Source** → **Generate Getters and Setters**.
+
+---
+
+## 7. Tabelas Comparativas
+
+### Tabela 1: `ActionListener` vs. `MouseAdapter`
+
+| Recurso | `ActionListener` | `MouseAdapter` / `MouseListener` |
+|---|---|---|
+| **Foco de Uso** | Botões (`JButton`) e menus (`JMenuItem`). | Componentes genéricos (`JLabel`, `JPanel`, imagens). |
+| **Evento Principal** | Clique de ação padrão (`actionPerformed`). | Múltiplos eventos de mouse (`mouseClicked`, `mouseEntered`, `mouseExited`). |
+| **Uso Comum no PDV** | Disparar ações de botões como "Salvar" ou "OK". | Transformar textos e imagens em links clicáveis. |
+
+### Tabela 2: Ações de Encerramento de Janela
+
+| Comando | O que faz no Sistema? | Aplicação Ideal |
+|---|---|---|
+| **`dispose()`** | Fecha a janela atual e libera seus recursos gráficos, mantendo as demais abertas. | Janelas secundárias (`JDialog`), como "Sobre" e "Cadastro". |
+| **`setVisible(false)`** | Apenas oculta a janela, mas mantém o objeto e seus componentes na memória. | Janelas que precisam ser reaproveitadas rapidamente. |
+| **`System.exit(0)`** | Encerra totalmente a JVM e a aplicação inteira. | Botão de saída da tela principal (`JFrame`). |
+
+---
+
+## 8. Erros Comuns e Cuidados
+
+### 8.1. Nomenclatura de Classes Java (`frmFornecedor` vs. `FrmFornecedor`)
+
+Na convenção de nomenclatura do Java, os nomes das classes começam com letra maiúscula e utilizam o padrão *PascalCase*.
+
+**Incorreto, segundo a convenção:**
+
+```java
+public class frmFornecedor extends JDialog
+```
+
+**Correto:**
+
+```java
+public class FrmFornecedor extends JDialog
+```
+
+**Atenção:** começar o nome da classe com letra maiúscula é uma convenção de código, não uma exigência do compilador Java.
+
+### 8.2. Esquecer de Tratar Exceções ao Usar `Desktop.getDesktop()`
+
+Ao utilizar `URI` e `browse()`, é necessário tratar as exceções verificadas (*checked exceptions*) que esses métodos podem lançar.
+
+Exemplos:
+
+- `URISyntaxException`
+- `IOException`
+
+O uso de `try-catch` permite tratar essas situações sem deixar que o erro interrompa inesperadamente o fluxo da aplicação.
+
+---
+
+## 9. Conteúdo Complementar e Aprofundamento
+
+### Aprofundando a Arquitetura MVC (Model-View-Controller)
+
+Com a criação do pacote `model`, iniciamos a estruturação de um sistema profissional dividido em camadas.
+
+#### 1. `view` (Visão)
+
+Contém as janelas:
+
+- `Main.java`
+- `Sobre.java`
+- `FrmFornecedor.java`
+
+Responsável pela interface visual e pela interação com o usuário.
+
+#### 2. `model` (Modelo)
+
+Contém a classe:
+
+- `Fornecedor.java`
+
+Responsável pela representação dos dados na memória.
+
+#### 3. `database` (Persistência / DAO)
+
+Contém a classe:
+
+- `Database.java`
+
+Responsável por conversar diretamente com o servidor MySQL.
+
+#### Por que separar essas camadas?
+
+Essa separação impede que o código de banco de dados fique misturado com os botões da tela.
+
+Isso facilita modificações futuras e ajuda a manter a interface gráfica organizada.
+
+---
+
+## 10. Resumo Relâmpago
+
+1. O método `dispose()` fecha a janela atual e libera seus recursos gráficos sem encerrar o programa inteiro.
+2. O comando `setLocationRelativeTo(null)` centraliza a janela no meio da tela do monitor.
+3. Eventos de botões são capturados via `ActionListener`, através do método `actionPerformed()`.
+4. Eventos em componentes de texto ou imagem podem utilizar o `MouseAdapter` com o método `mouseClicked()`.
+5. A classe `java.awt.Desktop` permite solicitar a abertura do navegador padrão do sistema operacional a partir de uma `URI`.
+6. O botão "Sobre" na janela `Main` foi conectado para instanciar e exibir a janela `Sobre`.
+7. A janela `FrmFornecedor`, que utiliza `JDialog`, foi criada para receber os dados cadastrais de fornecedores.
+8. Campos de chave primária (`textID`) recebem `setEnabled(false)` porque seu valor será gerado automaticamente pelo banco de dados.
+9. O pacote `model` armazena as classes JavaBeans que representam os dados das tabelas da base de dados.
+10. A classe `Fornecedor.java` utiliza atributos privados com Getters e Setters para organizar o acesso e o transporte dos dados.
+
+---
+
+## 11. Guia Rápido de Memorização
+
+### Abrir URL Externa no Navegador
+
+```java
+Desktop.getDesktop().browse(new URI("https://github.com/lbruss"));
+```
+
+### Fechar Janela Secundária
+
+```java
+dispose();
+```
+
+### Centralizar Janela na Tela
+
+```java
+setLocationRelativeTo(null);
+```
+
+### Capturar Clique em Botão
+
+```java
+btnOK.addActionListener(new ActionListener() {
+
+    public void actionPerformed(ActionEvent e) {
+        dispose();
+    }
+});
+```
+
+### Capturar Clique em um JLabel
+
+```java
+lblRepositorio.addMouseListener(new MouseAdapter() {
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        link("https://github.com/lbruss");
+    }
+});
+```
+
+### Desabilitar Campo de Texto
+
+```java
+textID.setEnabled(false);
+```
+
+### Criar um Objeto Fornecedor
+
+```java
+Fornecedor fornecedor = new Fornecedor();
+
+fornecedor.setNome("Empresa X");
+fornecedor.setFone("11 99999-9999");
+fornecedor.setEmail("empresa@email.com");
+fornecedor.setSite("https://www.empresa.com");
+```
+
+---
+
+## 12. Resultado da Aula
+
+Nesta aula, o projeto BL-PDV avançou em duas áreas principais: **interatividade das janelas** e **organização da estrutura de dados**.
+
+| Funcionalidade | Resultado |
+|---|---|
+| **Janela Sobre** | Passou a responder aos cliques do usuário. |
+| **Botão OK** | Fecha apenas a janela Sobre usando `dispose()`. |
+| **Link do GitHub** | Abre o repositório no navegador padrão do sistema operacional. |
+| **Integração com Main** | O botão "Sobre" instancia e exibe a janela secundária. |
+| **Formulário de Fornecedores** | Foi criado com campos para ID, Nome, Fone, Email e Site. |
+| **Campo ID** | Foi desabilitado para impedir a edição manual. |
+| **Pacote model** | Foi criado para organizar as classes responsáveis por representar os dados. |
+| **Classe Fornecedor** | Foi criada com atributos privados, Getters e Setters. |
+
+**Conclusão:** nesta aula, aprendi a trabalhar com eventos de interface no Java Swing, integrar a aplicação aos recursos do sistema operacional e iniciar a separação das responsabilidades utilizando a arquitetura MVC. A criação da classe `Fornecedor.java` prepara o projeto para conectar o formulário de cadastro à camada de persistência do banco de dados MySQL.
