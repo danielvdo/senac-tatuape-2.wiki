@@ -7110,3 +7110,1246 @@ O HTML já contém os elementos e as chamadas das funções, mas a implementaç�
 **Observação:** esta aula apresenta a estrutura HTML e as chamadas das funções. O código completo de `style.css` e `main.js` não está incluído neste material.
 
 **Conclusão:** nesta aula, aprendi a organizar uma aplicação web de e-commerce com múltiplas páginas, componentes globais, vitrines temáticas e painéis administrativos. A estrutura criada prepara a StyleStore para receber funcionalidades dinâmicas, controlar dados entre páginas e oferecer uma experiência de navegação mais completa.
+
+---
+
+# Arquitetura CSS Avançada: Variáveis, Carrossel Animado, Glassmorphism, Grid Responsivo e Regras de Impressão
+
+## 1. Visão Geral da Aula
+
+Nesta aula, desenvolvemos a folha de estilos global (`style.css`) do projeto **StyleStore**.
+
+O objetivo foi aplicar uma identidade visual consistente às páginas HTML do projeto, utilizando recursos modernos do CSS.
+
+Os principais assuntos estudados foram:
+
+- **Variáveis CSS (`:root`)**: centralização das cores e dos valores usados no projeto.
+- **Glassmorphism**: efeito visual de vidro fosco.
+- **Carrossel de banners**: organização dos slides e animações horizontais.
+- **Flexbox**: organização de elementos em linhas e colunas.
+- **CSS Grid responsivo**: criação de uma vitrine de produtos que se adapta ao tamanho da tela.
+- **Modal do carrinho**: criação da janela flutuante de compras.
+- **Media Query de impressão (`@media print`)**: personalização dos relatórios impressos ou salvos em PDF.
+
+---
+
+## 2. Entendendo os Conceitos
+
+### 2.1. Variáveis CSS (`:root`)
+
+**Explicação simples:**
+
+Imagine uma paleta de tintas com nomes. Em vez de repetir o código de uma cor em várias partes do CSS, podemos criar uma variável para ela e reutilizar essa variável sempre que necessário.
+
+Assim, se quisermos mudar a cor principal do site, alteramos apenas um lugar.
+
+**Definição técnica:**
+
+São propriedades personalizadas (*Custom Properties*) declaradas com o prefixo `--`. Quando declaradas em `:root`, ficam disponíveis globalmente para os elementos da página.
+
+Para utilizar uma variável, usamos a função `var()`.
+
+Exemplo:
+
+```css
+:root {
+    --primary-color: #1a1a2e;
+    --accent-color: #e63946;
+}
+
+header {
+    background: var(--primary-color);
+}
+
+.btn-banner {
+    background: var(--accent-color);
+}
+
+.preco {
+    color: var(--accent-color);
+}
+```
+
+**Entendendo o funcionamento:**
+
+- `:root`: seleciona o elemento raiz do documento HTML.
+- `--primary-color`: armazena a cor principal.
+- `--accent-color`: armazena a cor de destaque.
+- `var()`: recupera o valor armazenado na variável.
+
+### 2.2. Glassmorphism (Efeito Vidro Fosco)
+
+É um estilo visual que faz um elemento parecer um vidro transparente ou fosco.
+
+Ele é criado principalmente pela combinação de:
+
+- `background: rgba(...)`: cria um fundo com transparência.
+- `backdrop-filter: blur(...)`: desfoca o conteúdo que está atrás do elemento.
+- `border`: cria uma borda fina e translúcida.
+- `box-shadow`: adiciona profundidade com uma sombra.
+
+Exemplo:
+
+```css
+.carrossel-overlay {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+```
+
+### 2.3. Media Query de Impressão (`@media print`)
+
+É uma regra condicional do CSS que aplica estilos específicos quando a página está sendo preparada para impressão.
+
+Ela também pode ser utilizada quando o usuário escolhe salvar a página como PDF na janela de impressão do navegador.
+
+Isso permite, por exemplo:
+
+- Ocultar menus e botões.
+- Esconder o cabeçalho do site.
+- Mostrar somente uma tabela de relatório.
+- Ajustar o posicionamento do conteúdo impresso.
+
+Exemplo:
+
+```css
+@media print {
+    .menu,
+    .botao {
+        display: none;
+    }
+}
+```
+
+---
+
+## 3. Conceitos Fundamentais
+
+### 3.1. Reset Global e `box-sizing: border-box`
+
+Cada navegador pode aplicar estilos padrão diferentes aos elementos HTML, como margens e espaçamentos.
+
+Para padronizar o comportamento, utilizamos um reset global:
+
+```css
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+```
+
+**Entendendo cada propriedade:**
+
+- `*`: seleciona todos os elementos HTML.
+- `margin: 0`: remove as margens externas padrão.
+- `padding: 0`: remove os espaçamentos internos padrão.
+- `box-sizing: border-box`: faz com que o `padding` e a `border` sejam incluídos na largura e na altura definidas para o elemento.
+
+**Exemplo:**
+
+Imagine uma caixa com `width: 200px`.
+
+Com o comportamento padrão (`content-box`), o preenchimento e a borda são adicionados aos 200 pixels.
+
+Com `border-box`, os 200 pixels já incluem o conteúdo, o preenchimento e a borda.
+
+Isso deixa o cálculo do layout mais previsível.
+
+### 3.2. Sticky Footer com Flexbox
+
+O *Sticky Footer* é uma técnica utilizada para manter o rodapé no final da janela, mesmo quando a página tem pouco conteúdo.
+
+Para isso, combinamos três configurações.
+
+**No `body`:**
+
+```css
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+```
+
+- `display: flex`: ativa o Flexbox.
+- `flex-direction: column`: organiza os elementos verticalmente.
+- `min-height: 100vh`: garante que o `body` tenha, no mínimo, a altura da janela.
+
+**No conteúdo principal (`.container`):**
+
+```css
+.container {
+    flex: 1;
+}
+```
+
+O `flex: 1` permite que o conteúdo principal cresça e ocupe o espaço livre.
+
+**Resultado:**
+
+O rodapé é empurrado para o final da janela quando existe pouco conteúdo. Quando existe muito conteúdo, ele aparece naturalmente depois do restante da página.
+
+### 3.3. Como Funciona o Carrossel Horizontal
+
+O carrossel permite exibir vários banners, mostrando um slide por vez.
+
+Ele utiliza três elementos principais:
+
+**`.carrossel-container`**
+
+É a janela que mostra o slide atual.
+
+- `overflow: hidden`: esconde os slides que estão fora da área visível.
+- `position: relative`: serve como referência para o posicionamento dos botões e indicadores.
+
+**`.carrossel-wrapper`**
+
+É o elemento que contém todos os slides.
+
+- `display: flex`: coloca os slides lado a lado.
+- `width: 100%`: ocupa a largura do contêiner.
+- `transition: transform 0.6s`: cria uma transição suave quando o JavaScript altera a posição horizontal.
+
+**`.carrossel-slide`**
+
+Representa cada banner.
+
+- `min-width: 100%`: garante que cada slide tenha, no mínimo, a largura completa do carrossel.
+- `height: 100%`: ocupa toda a altura disponível.
+
+O JavaScript controla a posição do wrapper por meio de `translateX()`.
+
+### 3.4. Grid de Produtos Responsivo
+
+Para organizar os produtos em colunas que se adaptam à largura da tela, utilizamos CSS Grid.
+
+Código:
+
+```css
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.8rem;
+}
+```
+
+**Entendendo a configuração:**
+
+- `display: grid`: ativa o CSS Grid.
+- `repeat()`: repete a configuração das colunas.
+- `auto-fill`: calcula quantas colunas cabem no espaço disponível.
+- `minmax(250px, 1fr)`: define a largura mínima e o espaço que cada coluna pode ocupar.
+- `gap: 1.8rem`: cria espaçamento entre os cartões.
+
+**O que significa `minmax(250px, 1fr)`?**
+
+- `250px`: largura mínima da coluna.
+- `1fr`: permite que a coluna cresça e ocupe uma parte do espaço disponível.
+
+**Resultado:**
+
+Em telas grandes, várias colunas podem aparecer lado a lado. Em telas menores, os cartões passam para as linhas seguintes.
+
+> Observação: em telas extremamente estreitas, uma coluna com largura mínima de `250px` pode ultrapassar o espaço disponível. Para projetos que precisam atender a telas muito pequenas, é possível adaptar o `minmax()`.
+
+### 3.5. Diferença entre `auto-fill` e `auto-fit`
+
+As duas opções calculam automaticamente a quantidade de colunas.
+
+- `auto-fill`: mantém os espaços das colunas que poderiam existir, mesmo quando não há cartões suficientes para preenchê-las.
+- `auto-fit`: permite que as colunas vazias sejam recolhidas, fazendo com que os cartões existentes possam ocupar mais espaço.
+
+---
+
+## 4. Código Completo: `css/style.css`
+
+O código abaixo reúne os estilos globais do projeto StyleStore.
+
+```css
+/* =================================================== */
+/* CONFIGURAÇÕES GERAIS E VARIÁVEIS                    */
+/* =================================================== */
+
+:root {
+    --primary-color: #1a1a2e;
+    --accent-color: #e63946;
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #2b2d42;
+    --border-color: #e0e0e0;
+    --success-color: #2a9d8f;
+}
+
+/* Reset global */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Configuração principal da página */
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    flex: 1;
+}
+
+/* =================================================== */
+/* CABEÇALHO E NAVEGAÇÃO                               */
+/* =================================================== */
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: #edf2f4;
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent-color);
+}
+
+/* =================================================== */
+/* BANNER CARROSSEL                                    */
+/* =================================================== */
+
+.carrossel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 380px;
+    margin-bottom: 2.5rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    background-color: var(--primary-color);
+}
+
+.carrossel-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carrossel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrossel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* Efeito Glassmorphism sobre o Banner */
+
+.carrossel-overlay {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    padding: 2.2rem 3rem;
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    max-width: 720px;
+    margin: 0 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.carrossel-overlay h2 {
+    font-size: 2.3rem;
+    margin-bottom: 0.8rem;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.carrossel-overlay p {
+    font-size: 1.15rem;
+    margin-bottom: 1.4rem;
+    opacity: 0.95;
+    line-height: 1.4;
+}
+
+.carrossel-overlay .btn-banner {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.75rem 1.8rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+}
+
+.carrossel-overlay .btn-banner:hover {
+    background-color: #ff4d5a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(230, 57, 70, 0.6);
+}
+
+/* Botões Laterais de Navegação do Carrossel */
+
+.carrossel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 1.4rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.carrossel-btn:hover {
+    background: var(--accent-color);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.btn-prev {
+    left: 15px;
+}
+
+.btn-next {
+    right: 15px;
+}
+
+/* Indicadores (Bullets/Dots) */
+
+.carrossel-indicadores {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active,
+.dot:hover {
+    background-color: var(--accent-color);
+    transform: scale(1.2);
+    width: 26px;
+    border-radius: 12px;
+}
+
+/* =================================================== */
+/* VITRINE DE PRODUTOS                                 */
+/* =================================================== */
+
+.titulo-secao {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 0.8rem;
+}
+
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.8rem;
+}
+
+.card-produto {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-produto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-produto img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background-color: #f0f0f0;
+}
+
+.card-info {
+    padding: 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-info .preco {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin: 0.8rem 0;
+}
+
+/* =================================================== */
+/* BOTÕES GLOBAIS                                      */
+/* =================================================== */
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+}
+
+.btn-secundario {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* =================================================== */
+/* CARRINHO FLUTUANTE E MODAL DE CHECKOUT              */
+/* =================================================== */
+
+.carrinho-flutuante {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 1rem 1.6rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    transition: transform 0.2s;
+}
+
+.carrinho-flutuante:hover {
+    transform: scale(1.05);
+}
+
+/* Fundo Escuro da Janela Modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 550px;
+    width: 90%;
+    max-height: 85vh;
+    margin: 5% auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.fechar {
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.carrinho-corpo {
+    flex: 1;
+    overflow-y: auto;
+    margin: 1rem 0;
+}
+
+.carrinho-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.carrinho-rodape {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* =================================================== */
+/* FORMULÁRIOS E PAINÉIS DE GESTÃO                     */
+/* =================================================== */
+
+.card-form {
+    max-width: 420px;
+    margin: 3rem auto;
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-form h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    display: block;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.painel-escondido {
+    display: none;
+}
+
+.topo-painel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.subtitulo-painel {
+    margin-bottom: 1rem;
+}
+
+/* =================================================== */
+/* TABELAS E RELATÓRIOS                                */
+/* =================================================== */
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+th,
+td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.card-relatorio {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.acoes-relatorio {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-relatorio {
+    padding: 0.8rem 1.4rem;
+    border-radius: 6px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-csv {
+    background-color: #2196F3;
+}
+
+.btn-excel {
+    background-color: #4CAF50;
+}
+
+.btn-pdf {
+    background-color: #E91E63;
+}
+
+.cabecalhos-relatorio-pdf {
+    display: none;
+}
+
+/* =================================================== */
+/* RODAPÉ                                              */
+/* =================================================== */
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}
+
+/* =================================================== */
+/* ESTILO EXCLUSIVO PARA IMPRESSÃO / EXPORTAÇÃO PDF    */
+/* =================================================== */
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #area-relatorio-impressao,
+    #area-relatorio-impressao * {
+        visibility: visible;
+    }
+
+    #area-relatorio-impressao {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    .cabecalhos-relatorio-pdf {
+        display: block;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+}
+```
+
+---
+
+## 5. Desmontando o Código
+
+### 5.1. Entendendo o `transform`
+
+A propriedade `transform` permite alterar a posição, o tamanho, a rotação ou a inclinação de um elemento.
+
+Nesta aula, utilizamos principalmente as funções `translateX()` e `translateY()`.
+
+**Centralização vertical dos botões:**
+
+```css
+.carrossel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+```
+
+Entendendo:
+
+- `top: 50%`: posiciona a borda superior do botão na metade da altura do contêiner.
+- `translateY(-50%)`: desloca o botão para cima em metade da sua própria altura.
+
+O resultado é a centralização vertical.
+
+**Centralização horizontal dos indicadores:**
+
+```css
+.carrossel-indicadores {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+```
+
+Entendendo:
+
+- `left: 50%`: posiciona o elemento na metade da largura do contêiner.
+- `translateX(-50%)`: desloca o elemento para a esquerda em metade da sua própria largura.
+
+O resultado é a centralização horizontal.
+
+### 5.2. Entendendo a Regra de Impressão (`@media print`)
+
+O objetivo é mostrar somente a área do relatório durante a impressão.
+
+**Primeira regra:**
+
+```css
+body * {
+    visibility: hidden;
+}
+```
+
+Esconde visualmente todos os elementos da página durante a impressão.
+
+Importante: `visibility: hidden` mantém o espaço ocupado pelos elementos no layout.
+
+**Segunda regra:**
+
+```css
+#area-relatorio-impressao,
+#area-relatorio-impressao * {
+    visibility: visible;
+}
+```
+
+Torna visível novamente a área do relatório e todos os seus elementos filhos.
+
+**Terceira regra:**
+
+```css
+#area-relatorio-impressao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+}
+```
+
+Posiciona a área do relatório no início da página impressa, evitando que ela fique distante do topo por causa dos espaços dos elementos ocultos.
+
+**Quarta regra:**
+
+```css
+.cabecalhos-relatorio-pdf {
+    display: block;
+    margin-bottom: 20px;
+    text-align: center;
+}
+```
+
+Exibe o cabeçalho especial do relatório e centraliza seu conteúdo.
+
+> Observação: essas regras não obrigam o navegador a utilizar papel A4. O tamanho e as margens da folha também dependem das configurações de impressão. É possível definir preferências adicionais com `@page`.
+
+---
+
+## 6. Passo a Passo: Vinculando e Validando os Estilos
+
+### 1. Criar o arquivo CSS
+
+Dentro da pasta `loja`, crie a subpasta `css/`, caso ainda não exista.
+
+Depois, crie o arquivo:
+
+`css/style.css`
+
+### 2. Definir as variáveis
+
+No início do arquivo, adicione o bloco `:root`.
+
+Ele centraliza as cores utilizadas nos cabeçalhos, botões, cartões e alertas.
+
+### 3. Configurar os layouts
+
+Utilize:
+
+- **Flexbox** para alinhamentos lineares, como cabeçalho, botões e itens do carrinho.
+- **CSS Grid** para organizar os cartões da vitrine de produtos.
+- **Position** para posicionar elementos específicos, como os botões do carrossel e o carrinho flutuante.
+
+### 4. Conferir a integração com o HTML
+
+Abra as páginas HTML no navegador usando a extensão Live Server.
+
+Exemplos:
+
+- `index.html`
+- `cliente.html`
+- `vendedor.html`
+
+Verifique se o cabeçalho, os cartões, os botões, o carrossel e os demais componentes estão recebendo os estilos corretamente.
+
+### 5. Conferir o caminho do CSS no HTML
+
+No `<head>` de cada página, o arquivo CSS precisa estar vinculado corretamente.
+
+Exemplo:
+
+```html
+<link rel="stylesheet" href="css/style.css">
+```
+
+Se a página HTML estiver dentro de outra pasta, o caminho pode precisar ser ajustado.
+
+---
+
+## 7. Tabelas Comparativas
+
+### Tabela 1: Funções de Transformação CSS
+
+| Função | Eixo de movimento | Comportamento | Exemplo de uso |
+|---|---|---|---|
+| `translate(x, y)` | Horizontal e vertical | Move o elemento nos dois eixos. | Deslocamentos compostos. |
+| `translateX(valor)` | Horizontal (X) | Valor positivo move para a direita; negativo, para a esquerda. | Centralizar indicadores. |
+| `translateY(valor)` | Vertical (Y) | Valor positivo move para baixo; negativo, para cima. | Elevar cartões com `translateY(-6px)`. |
+
+### Tabela 2: Unidades de Medida CSS
+
+| Unidade | Tipo | Base de cálculo | Onde foi utilizada? |
+|---|---|---|---|
+| `rem` | Relativa | Tamanho da fonte do elemento raiz (`html`). Normalmente, o padrão é `16px`. | Margens, espaçamentos e fontes. |
+| `vh` | Relativa | Altura da área visível da janela (*Viewport Height*). | Altura mínima do site (`100vh`) e limite do modal (`85vh`). |
+| `%` | Relativa | Depende da propriedade e do elemento de referência. | Larguras, alturas e posicionamentos. |
+| `px` | Unidade de referência CSS | Unidade de comprimento CSS, que não corresponde necessariamente a um pixel físico do monitor. | Bordas, sombras e largura mínima de colunas. |
+
+---
+
+## 8. Erros Comuns e Cuidados
+
+### Erro 1: Confundir `translate()` com `translateY()`
+
+**Incorreto:**
+
+```css
+transform: translate(-6px);
+```
+
+Quando `translate()` recebe apenas um parâmetro, ele representa o deslocamento horizontal.
+
+Portanto, o elemento será deslocado para a esquerda.
+
+**Correto para subir o elemento:**
+
+```css
+transform: translateY(-6px);
+```
+
+**Correto para mover horizontalmente:**
+
+```css
+transform: translateX(-6px);
+```
+
+### Erro 2: Incompatibilidade entre os nomes das classes no HTML e no CSS
+
+Os nomes das classes precisam ser exatamente iguais nos dois arquivos.
+
+Exemplo:
+
+HTML:
+
+```html
+<div class="grid-produtos"></div>
+```
+
+CSS:
+
+```css
+.grid-produtos {
+    display: grid;
+}
+```
+
+Se o HTML utilizar `grid-produtos`, mas o CSS estiver escrito como `.grid-produto`, a regra não será aplicada ao elemento.
+
+Outros exemplos de nomes utilizados no projeto:
+
+- `grid-produtos`
+- `card-relatorio`
+- `cabecalhos-relatorio-pdf`
+
+### Erro 3: Esquecer de estilizar a classe `.modal`
+
+No HTML, o carrinho utiliza uma estrutura semelhante a:
+
+```html
+<div id="modal-carrinho" class="modal">
+    <!-- Conteúdo do carrinho -->
+</div>
+```
+
+A classe `.modal` precisa controlar a janela inteira.
+
+Exemplo:
+
+```css
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+```
+
+Sem a regra `display: none`, o modal pode aparecer aberto assim que a página carregar.
+
+**Importante:** quando o JavaScript abrir a janela, ele também precisa alterar sua exibição para um valor compatível com o layout, como `display: flex`.
+
+### Erro 4: Esquecer de vincular o arquivo CSS
+
+Mesmo que o arquivo `style.css` esteja correto, os estilos não aparecerão se o HTML não estiver carregando esse arquivo.
+
+Confira:
+
+```html
+<link rel="stylesheet" href="css/style.css">
+```
+
+### Erro 5: Usar `backdrop-filter` sem entender o fundo
+
+O `backdrop-filter` desfoca o conteúdo que está atrás do elemento.
+
+Ele não desfoca diretamente o conteúdo interno do próprio elemento.
+
+Para que o efeito de vidro apareça, normalmente combinamos o desfoque com um fundo semitransparente.
+
+---
+
+## 9. Ajustes e Correções Realizados no Código
+
+Durante a organização do código, foram considerados os seguintes cuidados:
+
+### Adição da classe `.modal`
+
+A regra principal da janela modal é responsável por:
+
+- Manter o carrinho fechado inicialmente.
+- Posicionar a janela sobre a página.
+- Criar o fundo escuro.
+- Centralizar o conteúdo quando o JavaScript abrir a janela.
+
+### Suavização das sombras
+
+Sombras muito fortes podem deixar a interface visualmente pesada.
+
+Por isso, foram utilizados valores mais suaves, como:
+
+```css
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+```
+
+e:
+
+```css
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+```
+
+### Padronização do nome das variáveis
+
+Um nome escrito incorretamente, como:
+
+```css
+--prymary-color
+```
+
+pode funcionar, desde que seja utilizado exatamente da mesma forma em todas as referências.
+
+Entretanto, a escrita correta em inglês é:
+
+```css
+--primary-color
+```
+
+Manter nomes padronizados facilita a leitura e evita erros de digitação.
+
+---
+
+## 10. Acessibilidade e Foco no Teclado (`:focus-visible`)
+
+Além do `:hover`, que funciona quando o usuário passa o mouse sobre um elemento, podemos utilizar `:focus-visible`.
+
+Ele permite destacar elementos quando o usuário navega utilizando o teclado, principalmente com a tecla `Tab`.
+
+Exemplo:
+
+```css
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+```
+
+**Entendendo:**
+
+- `:focus-visible`: identifica quando o elemento está em foco e o navegador deve apresentar o indicador visual.
+- `outline`: cria um contorno ao redor do elemento.
+- `outline-offset`: define a distância entre o elemento e o contorno.
+
+Isso facilita a navegação para pessoas que não utilizam o mouse.
+
+---
+
+## 11. Guia Rápido de Memorização
+
+| Objetivo | Código |
+|---|---|
+| Declarar uma variável CSS | `:root { --nome-cor: #1a1a2e; }` |
+| Utilizar uma variável | `color: var(--nome-cor);` |
+| Criar Grid responsivo | `grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));` |
+| Aplicar Glassmorphism | `background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px);` |
+| Centralizar verticalmente | `top: 50%; transform: translateY(-50%);` |
+| Centralizar horizontalmente | `left: 50%; transform: translateX(-50%);` |
+| Ajustar imagem sem distorcer | `object-fit: cover;` |
+| Criar regras de impressão | `@media print { ... }` |
+| Remover margens e espaçamentos | `margin: 0; padding: 0;` |
+| Incluir bordas e preenchimentos no tamanho | `box-sizing: border-box;` |
+| Criar transição suave | `transition: transform 0.3s;` |
+| Ocultar um elemento | `display: none;` |
+
+---
+
+## 12. Resumo Relâmpago
+
+1. A pseudo-classe `:root` permite centralizar variáveis CSS globais, facilitando a manutenção das cores e do tema visual.
+
+2. O reset universal com `box-sizing: border-box`, `margin: 0` e `padding: 0` padroniza o cálculo dos elementos.
+
+3. Combinar `display: flex`, `flex-direction: column` e `min-height: 100vh` no `body` ajuda a manter o rodapé no final da página.
+
+4. O carrossel horizontal utiliza `overflow: hidden` no contêiner e `display: flex` no wrapper para organizar os slides lado a lado.
+
+5. O efeito Glassmorphism combina fundos translúcidos com o desfoque da propriedade `backdrop-filter: blur()`.
+
+6. As funções `translateX()` e `translateY()` controlam os deslocamentos horizontal e vertical.
+
+7. A configuração `grid-template-columns: repeat(auto-fill, minmax(250px, 1fr))` cria uma vitrine de produtos que se adapta à largura disponível.
+
+8. A propriedade `object-fit: cover` permite preencher o espaço de imagens sem distorcer suas proporções, podendo cortar partes da imagem.
+
+9. O bloco `@media print` permite ocultar elementos da página e exibir somente o conteúdo desejado durante a impressão.
+
+10. A correspondência entre os nomes das classes no HTML e no CSS é essencial para que os estilos sejam aplicados corretamente.
+
+11. A propriedade `:focus-visible` ajuda na acessibilidade, destacando os elementos navegados pelo teclado.
+
+12. O JavaScript e o CSS trabalham juntos no carrossel e no modal: o CSS define a aparência, enquanto o JavaScript controla as interações e mudanças de estado.
+
+---
+
+## 13. O Que Preciso Saber Desta Aula?
+
+O mais importante é entender a função de cada recurso:
+
+- **Variáveis CSS:** guardar valores para reutilizá-los.
+- **Flexbox:** organizar elementos em linhas ou colunas.
+- **CSS Grid:** organizar elementos em grades.
+- **Transform:** movimentar ou transformar elementos.
+- **Transition:** suavizar mudanças visuais.
+- **Glassmorphism:** criar aparência de vidro fosco.
+- **Position:** controlar o posicionamento dos elementos.
+- **Media Query:** aplicar estilos dependendo de uma condição, como o tipo de mídia.
+- **`:focus-visible`:** melhorar a navegação pelo teclado.
+
+**Ideia principal da aula:** o CSS não serve apenas para mudar cores e fontes. Ele também controla a estrutura visual, o posicionamento, as animações, a adaptação a diferentes telas e a aparência dos documentos impressos.
