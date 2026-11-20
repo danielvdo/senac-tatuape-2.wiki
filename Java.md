@@ -14954,3 +14954,1934 @@ Com as operações de Create, Read, Update e Delete, o cadastro de fornecedores 
 - Integração completa entre Java Swing, JDBC e MySQL.
 
 **Conclusão:** nesta sequência de aulas, aprendi a implementar o ciclo completo CRUD em Java Swing, utilizando a arquitetura MVC para separar a interface visual, a representação dos dados e as operações de banco. Também aprendi a pesquisar registros com `LIKE`, navegar pelos resultados com `ResultSet`, atualizar informações com `UPDATE` e excluir registros com segurança por meio de `DELETE`, `PreparedStatement` e confirmação visual com `JOptionPane`.
+
+---
+
+# BL-PDV — Cadastro de Produtos e Busca pelo Código de Barras
+
+## 1. Visão Geral da Aula
+
+Nesta etapa do projeto **BL-PDV**, começamos a implementar as funcionalidades de cadastro e consulta de produtos utilizando:
+
+- **Java Swing:** construção da interface gráfica.
+- **JDBC:** comunicação entre Java e MySQL.
+- **MySQL:** armazenamento dos produtos e fornecedores.
+- **CRUD:** operações de criação e consulta de registros.
+- **JOptionPane:** exibição de mensagens e janelas de confirmação.
+- **JTextField:** entrada e exibição de informações.
+- **JComboBox:** seleção de fornecedores.
+- **KeyEvent:** captura de teclas pressionadas, como Enter.
+
+O formulário `frmProduto` passa a permitir duas operações principais:
+
+1. **Cadastrar produtos:** validar os campos, converter os valores para os tipos corretos e salvar os dados no MySQL.
+2. **Consultar produtos pelo código de barras:** digitar ou ler o código de barras e pressionar Enter para localizar um produto já cadastrado e preencher automaticamente os campos.
+
+Essa etapa dá continuidade à implementação do CRUD na parte de produtos.
+
+---
+
+## 2. Adicionando os Componentes de Código de Barras no `frmProduto`
+
+Primeiro, abra a classe `frmProduto` no Eclipse e entre na aba **Design** do WindowBuilder.
+
+Adicione os seguintes componentes:
+
+| Componente | Variable | Configuração |
+|---|---|---|
+| `JTextField` | `textBarcode` | Campo para digitar o código de barras. |
+| `JLabel` | `lblLupa` | Ícone de busca. |
+| `JLabel` | `lblBarcode` | Ícone de leitor de código de barras. |
+
+### 2.1. Adicionando as imagens
+
+Procure imagens adequadas para representar:
+
+- Uma lupa de busca.
+- Um leitor de código de barras, preferencialmente com tamanho de 64 × 64 pixels.
+
+Salve as imagens na pasta `img` do projeto.
+
+Exemplo de organização:
+
+```text
+blpvd
+└── src
+    └── img
+        ├── buscar.jpg
+        ├── scanner.jpg
+        ├── produtos.jpg
+        ├── produtos2.jpg
+        └── addproduto.jpg
+```
+
+**Atenção:** os caminhos utilizados no código precisam corresponder exatamente aos nomes e à localização dos arquivos.
+
+---
+
+## 3. Implementando a Validação e o Cadastro de Produtos
+
+Agora vamos programar o botão de adicionar produto.
+
+No Eclipse:
+
+1. Abra `frmProduto`.
+2. Entre na aba Design.
+3. Dê dois cliques no botão `btnAdicionarProduto`.
+4. O Eclipse criará o evento `actionPerformed`.
+5. Coloque as validações dentro desse evento.
+
+### 3.1. Validando os campos obrigatórios
+
+Antes de cadastrar um produto, precisamos verificar se todos os campos necessários foram preenchidos.
+
+Código:
+
+```java
+// VALIDAÇÕES DOS CAMPOS OBRIGATÓRIOS
+
+if(textBarcode.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o código de barras");
+    textBarcode.requestFocus();
+
+}else if(textDescricao.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o nome do produto");
+    textDescricao.requestFocus();
+
+}else if(textCategoria.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha a categoria");
+    textCategoria.requestFocus();
+
+}else if(textPrecoCusto.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o preço de custo");
+    textPrecoCusto.requestFocus();
+
+}else if(textPrecoVenda.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha a venda");
+    textPrecoVenda.requestFocus();
+
+}else if(textQuantidade.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha a quantidade");
+    textQuantidade.requestFocus();
+
+}else if(textEstoqueMinimo.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o estoque mínimo");
+    textEstoqueMinimo.requestFocus();
+
+}else if(textIDFornecedor.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o fornecedor");
+    cboFornecedor.requestFocus();
+}
+```
+
+### 3.2. Como funciona a validação?
+
+A estrutura `if / else if` verifica as condições em sequência.
+
+O programa faz o seguinte:
+
+1. Verifica se o código de barras está vazio.
+2. Se estiver preenchido, verifica a descrição.
+3. Depois verifica a categoria.
+4. Continua verificando os preços, a quantidade e o estoque mínimo.
+5. Por último, verifica o fornecedor.
+
+Quando encontra um campo vazio, apresenta uma mensagem e direciona o cursor para esse campo.
+
+### 3.3. Entendendo `isBlank()`
+
+O método `isBlank()` verifica se uma String:
+
+- Está vazia.
+- Contém somente espaços em branco.
+
+Exemplo:
+
+```java
+String nome = "   ";
+
+if(nome.isBlank()) {
+    System.out.println("Campo vazio!");
+}
+```
+
+Mesmo que existam espaços, o método considera o conteúdo em branco.
+
+### 3.4. Entendendo `requestFocus()`
+
+O método `requestFocus()` direciona o foco do teclado para um componente.
+
+Exemplo:
+
+```java
+textDescricao.requestFocus();
+```
+
+Isso faz com que o cursor seja colocado no campo de descrição.
+
+### 3.5. Por que utilizar `else if`?
+
+Porque queremos identificar o primeiro campo inválido e interromper as verificações seguintes.
+
+Assim, o usuário corrige um problema de cada vez.
+
+---
+
+## 4. Transferindo os Dados para o Objeto `Produto`
+
+Depois que todas as validações forem aprovadas, os valores digitados serão transferidos para os atributos do objeto `produto`.
+
+Código:
+
+```java
+produto.setCodigoBarras(textBarcode.getText());
+produto.setDescricao(textDescricao.getText());
+produto.setCategoria(textCategoria.getText());
+
+// CONVERTER VÍRGULA PARA PONTO
+produto.setPrecoCusto(
+    Double.parseDouble(textPrecoCusto.getText().replace(",", "."))
+);
+
+produto.setPrecoVenda(
+    Double.parseDouble(textPrecoVenda.getText().replace(",", "."))
+);
+
+produto.setQuatidade(Integer.parseInt(textQuantidade.getText()));
+produto.setEstoqueMinimo(Integer.parseInt(textEstoqueMinimo.getText()));
+produto.setIdFornecedor(Integer.parseInt(textIDFornecedor.getText()));
+```
+
+### 4.1. Entendendo as conversões
+
+Os componentes `JTextField` armazenam os valores como texto (`String`).
+
+Entretanto, os atributos numéricos da classe `Produto` precisam receber números.
+
+Por isso, precisamos converter os valores antes de enviá-los ao objeto.
+
+| Método | Conversão |
+|---|---|
+| `getText()` | Obtém o conteúdo do campo como String. |
+| `Double.parseDouble()` | Converte String para double. |
+| `Integer.parseInt()` | Converte String para int. |
+| `replace(",", ".")` | Substitui vírgula por ponto. |
+
+### 4.2. Por que substituir a vírgula por ponto?
+
+No Brasil, normalmente utilizamos vírgula para representar casas decimais.
+
+Exemplo:
+
+```text
+15,90
+```
+
+Porém, o método `Double.parseDouble()` espera o ponto como separador decimal:
+
+```text
+15.90
+```
+
+Por isso, utilizamos:
+
+```java
+textPrecoCusto.getText().replace(",", ".")
+```
+
+O método `replace()` substitui as ocorrências da vírgula por ponto antes da conversão.
+
+Exemplo completo:
+
+```java
+String valor = "15,90";
+
+double preco = Double.parseDouble(valor.replace(",", "."));
+
+System.out.println(preco);
+```
+
+Resultado:
+
+```text
+15.9
+```
+
+O valor continua representando quinze reais e noventa centavos. A diferença está apenas na forma como o número é armazenado e exibido.
+
+### 4.3. Atenção aos valores numéricos
+
+A validação com `isBlank()` verifica se o campo está vazio, mas não verifica se o conteúdo é realmente um número.
+
+Por exemplo:
+
+```text
+Preço de custo: abc
+```
+
+Esse valor não está em branco, mas causará um erro ao executar `Double.parseDouble()`.
+
+Da mesma forma, `Integer.parseInt()` causará erro se a quantidade não for um número inteiro válido.
+
+Por isso, em uma versão mais completa, também precisamos tratar entradas numéricas inválidas com `try/catch` ou validações específicas.
+
+---
+
+## 5. Chamando o Método `adicionar()`
+
+Depois de transferir os dados para o objeto `produto`, chamamos o método `adicionar()` da classe `ProdutoController`.
+
+Código:
+
+```java
+boolean sucesso = controllerProduto.adicionar(produto);
+
+if(sucesso == true) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Produto adicionado com sucesso!"
+    );
+
+    limparCampos();
+
+}else {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Não foi possível adicionar o produto.\nCódigo de barras duplicado"
+    );
+
+    textBarcode.setText(null);
+    textBarcode.requestFocus();
+}
+```
+
+### 5.1. Entendendo o retorno `boolean`
+
+O método `adicionar()` retorna um valor do tipo `boolean`.
+
+Ele pode retornar apenas dois resultados:
+
+| Retorno | Significado |
+|---|---|
+| `true` | Operação realizada com sucesso. |
+| `false` | Ocorreu algum erro durante a operação. |
+
+A variável `sucesso` recebe o resultado do método.
+
+Se o cadastro funcionar:
+
+- Aparece uma mensagem de sucesso.
+- O formulário é limpo por meio de `limparCampos()`.
+
+Se ocorrer algum erro:
+
+- Aparece uma mensagem de erro.
+- O campo de código de barras é limpo.
+- O cursor volta para esse campo.
+
+**Observação importante:** o retorno `false` não significa necessariamente que o código de barras está duplicado. Pode indicar outros problemas, como falha de conexão, erro SQL ou violação de uma chave estrangeira.
+
+A mensagem exibida na interface é simplificada neste exercício.
+
+---
+
+## 6. Criando o Método `limparCampos()`
+
+Para evitar repetir comandos de limpeza em vários eventos, criamos um método específico.
+
+Código:
+
+```java
+void limparCampos() {
+
+    textBarcode.setText(null);
+    textDescricao.setText(null);
+    textCategoria.setText(null);
+    textPrecoCusto.setText(null);
+    textPrecoVenda.setText(null);
+    textQuantidade.setText(null);
+    textEstoqueMinimo.setText(null);
+    textIDFornecedor.setText(null);
+
+    cboFornecedor.setSelectedItem("Selecione");
+
+    textBarcode.requestFocus();
+
+    btnAdicionarProduto.setEnabled(true);
+}
+```
+
+### 6.1. Explicação dos comandos
+
+| Comando | Finalidade |
+|---|---|
+| `setText(null)` | Limpa o conteúdo do campo. |
+| `setSelectedItem("Selecione")` | Retorna o ComboBox para a opção padrão. |
+| `requestFocus()` | Posiciona o cursor no código de barras. |
+| `setEnabled(true)` | Habilita novamente o botão de adicionar. |
+
+### 6.2. Por que habilitar o botão novamente?
+
+Quando localizamos um produto existente, o botão de adicionar será desabilitado.
+
+Isso evita que o usuário tente cadastrar novamente o mesmo produto pela tela.
+
+Ao limpar o formulário, precisamos habilitar o botão novamente:
+
+```java
+btnAdicionarProduto.setEnabled(true);
+```
+
+**Boa prática:** centralizar operações repetidas em métodos facilita a manutenção do código e evita duplicações.
+
+---
+
+## 7. Código SQL — Criando a Tabela `produtos`
+
+Agora vamos preparar o banco de dados.
+
+Abra o MySQL Workbench e selecione o banco de dados `blpdv`.
+
+Execute o seguinte comando:
+
+```sql
+CREATE TABLE produtos (
+    idProduto INT AUTO_INCREMENT,
+    codigoBarras VARCHAR(20) UNIQUE,
+    descricao VARCHAR(100) NOT NULL,
+    categoria VARCHAR(50) NOT NULL,
+    precoCusto DECIMAL(10, 2) NOT NULL,
+    precoVenda DECIMAL(10, 2) NOT NULL,
+    quantidade INT NOT NULL DEFAULT 0,
+    estoqueMinimo INT NOT NULL DEFAULT 0,
+    idFornecedor INT NOT NULL,
+
+    PRIMARY KEY (idProduto),
+
+    CONSTRAINT fk_produtos_fornecedores
+    FOREIGN KEY (idFornecedor)
+    REFERENCES fornecedores(idFornecedor)
+
+) DEFAULT CHARSET = utf8;
+```
+
+### 7.1. Entendendo a estrutura da tabela
+
+| Campo | Tipo | Finalidade |
+|---|---|---|
+| `idProduto` | INT | Identificador do produto. |
+| `codigoBarras` | VARCHAR(20) | Código de barras do produto. |
+| `descricao` | VARCHAR(100) | Nome ou descrição. |
+| `categoria` | VARCHAR(50) | Categoria do produto. |
+| `precoCusto` | DECIMAL(10,2) | Valor pago na aquisição. |
+| `precoVenda` | DECIMAL(10,2) | Valor de venda. |
+| `quantidade` | INT | Quantidade disponível. |
+| `estoqueMinimo` | INT | Limite mínimo de estoque. |
+| `idFornecedor` | INT | Identificador do fornecedor. |
+
+### 7.2. Restrições importantes
+
+#### PRIMARY KEY
+
+```sql
+PRIMARY KEY (idProduto)
+```
+
+Define `idProduto` como chave primária.
+
+Cada produto terá um identificador único.
+
+#### AUTO_INCREMENT
+
+```sql
+idProduto INT AUTO_INCREMENT
+```
+
+Faz o MySQL gerar automaticamente o próximo identificador quando um produto for inserido.
+
+#### UNIQUE
+
+```sql
+codigoBarras VARCHAR(20) UNIQUE
+```
+
+Impede que dois produtos tenham o mesmo código de barras.
+
+#### NOT NULL
+
+Determina que o campo não pode receber `NULL`, ou seja, precisa possuir um valor.
+
+Exemplo:
+
+```sql
+descricao VARCHAR(100) NOT NULL
+```
+
+#### DEFAULT
+
+```sql
+quantidade INT NOT NULL DEFAULT 0
+```
+
+Define zero como valor padrão quando a inserção não informa uma quantidade.
+
+#### FOREIGN KEY
+
+```sql
+CONSTRAINT fk_produtos_fornecedores
+FOREIGN KEY(idFornecedor)
+REFERENCES fornecedores(idFornecedor)
+```
+
+Cria um relacionamento entre as tabelas `produtos` e `fornecedores`.
+
+Isso significa que cada produto precisa estar associado a um fornecedor que já exista na tabela `fornecedores`.
+
+### 7.3. Entendendo o relacionamento entre as tabelas
+
+A relação entre essas tabelas é de um para muitos (1:N).
+
+- Um fornecedor pode fornecer vários produtos.
+- Cada produto está associado a um fornecedor.
+- O campo `idFornecedor` da tabela `produtos` é uma chave estrangeira.
+- Essa chave estrangeira referencia a chave primária da tabela `fornecedores`.
+
+Representação:
+
+```text
+FORNECEDORES
+-------------------------
+idFornecedor (PK)
+nome
+endereco
+        |
+        | 1
+        |
+        | N
+        |
+PRODUTOS
+-------------------------
+idProduto (PK)
+codigoBarras
+descricao
+categoria
+precoCusto
+precoVenda
+quantidade
+estoqueMinimo
+idFornecedor (FK)
+```
+
+**PK:** chave primária (*Primary Key*).
+
+**FK:** chave estrangeira (*Foreign Key*).
+
+---
+
+## 8. Implementando o `ProdutoController` — CRUD Create
+
+Agora vamos abrir a classe `ProdutoController`.
+
+Ela será responsável por executar as operações relacionadas aos produtos no banco de dados.
+
+Nesta etapa, implementaremos o método de inserção.
+
+### 8.1. Imports necessários
+
+```java
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import database.Database;
+import model.Produto;
+```
+
+Essas classes permitem:
+
+| Classe | Finalidade |
+|---|---|
+| `Connection` | Estabelecer e representar uma conexão com o banco. |
+| `PreparedStatement` | Preparar e executar comandos SQL com parâmetros. |
+| `Database` | Utilizar a classe responsável pela conexão. |
+| `Produto` | Acessar os dados do produto. |
+
+### 8.2. Método `adicionar()`
+
+Código:
+
+```java
+// ADICIONAR PRODUTO - CRUD CREATE
+
+public boolean adicionar(Produto produto) {
+
+    try {
+
+        String sql = """
+            INSERT INTO produtos(
+                codigoBarras,
+                descricao,
+                categoria,
+                precoCusto,
+                precoVenda,
+                quantidade,
+                estoqueMinimo,
+                idFornecedor
+            )
+            VALUES(?,?,?,?,?,?,?,?)
+        """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        // VERIFICAR SE O CÓDIGO DE BARRAS ESTÁ VAZIO
+        if(produto.getCodigoBarras().isBlank()) {
+
+            stmt.setNull(1, java.sql.Types.VARCHAR);
+
+        } else {
+
+            stmt.setString(1, produto.getCodigoBarras());
+
+        }
+
+        stmt.setString(2, produto.getDescricao());
+        stmt.setString(3, produto.getCategoria());
+        stmt.setDouble(4, produto.getPrecoCusto());
+        stmt.setDouble(5, produto.getPrecoVenda());
+        stmt.setInt(6, produto.getQuatidade());
+        stmt.setInt(7, produto.getEstoqueMinimo());
+        stmt.setInt(8, produto.getIdFornecedor());
+
+        stmt.executeUpdate();
+
+        stmt.close();
+        con.close();
+
+        return true;
+
+    } catch (Exception e) {
+
+        System.out.println("Erro ao adicionar o produto: " + e);
+
+        return false;
+
+    }
+}
+```
+
+### 8.3. Entendendo o `PreparedStatement`
+
+Observe o comando SQL:
+
+```sql
+INSERT INTO produtos(
+    codigoBarras,
+    descricao,
+    categoria,
+    precoCusto,
+    precoVenda,
+    quantidade,
+    estoqueMinimo,
+    idFornecedor
+)
+VALUES(?,?,?,?,?,?,?,?)
+```
+
+Os pontos de interrogação (`?`) representam parâmetros que serão preenchidos posteriormente.
+
+Isso permite separar o comando SQL dos valores recebidos pelo programa.
+
+Depois, utilizamos métodos como:
+
+- `setString()`
+- `setDouble()`
+- `setInt()`
+
+Esses métodos preenchem os parâmetros do comando SQL.
+
+### 8.4. Ordem dos parâmetros
+
+| Posição | Método | Dado |
+|---|---|---|
+| 1 | `setString()` | Código de barras. |
+| 2 | `setString()` | Descrição. |
+| 3 | `setString()` | Categoria. |
+| 4 | `setDouble()` | Preço de custo. |
+| 5 | `setDouble()` | Preço de venda. |
+| 6 | `setInt()` | Quantidade. |
+| 7 | `setInt()` | Estoque mínimo. |
+| 8 | `setInt()` | ID do fornecedor. |
+
+**Atenção:** a numeração dos parâmetros começa em 1, não em 0.
+
+### 8.5. Verificando o código de barras
+
+Trecho:
+
+```java
+if(produto.getCodigoBarras().isBlank()) {
+
+    stmt.setNull(1, java.sql.Types.VARCHAR);
+
+} else {
+
+    stmt.setString(1, produto.getCodigoBarras());
+
+}
+```
+
+Esse trecho verifica se o código de barras está vazio.
+
+Se estiver vazio:
+
+```java
+stmt.setNull(1, java.sql.Types.VARCHAR);
+```
+
+O parâmetro recebe `NULL`.
+
+Se estiver preenchido:
+
+```java
+stmt.setString(1, produto.getCodigoBarras());
+```
+
+O parâmetro recebe o código informado.
+
+O método `setNull()` permite enviar um valor nulo ao banco de dados.
+
+**Observação importante:** no formulário desenvolvido nesta aula, o código de barras é obrigatório. Portanto, essa verificação funciona como uma proteção adicional no Controller.
+
+Além disso, o campo SQL permite `NULL` porque não possui a restrição `NOT NULL`.
+
+No MySQL, uma coluna com restrição `UNIQUE` pode aceitar mais de um `NULL`, pois os valores nulos não são tratados como códigos de barras iguais.
+
+### 8.6. Executando a inserção
+
+```java
+stmt.executeUpdate();
+```
+
+O método `executeUpdate()` executa comandos SQL que modificam os dados do banco, como:
+
+| Comando SQL | Finalidade |
+|---|---|
+| `INSERT` | Inserir registros. |
+| `UPDATE` | Atualizar registros. |
+| `DELETE` | Excluir registros. |
+
+Nesse caso, ele insere um novo produto.
+
+Se a operação terminar sem lançar uma exceção, o método retorna `true`.
+
+Se ocorrer algum erro, o `catch` captura a exceção e retorna `false`.
+
+---
+
+## 9. Testando o Cadastro de Produtos
+
+Com a tabela criada e o método `adicionar()` implementado:
+
+1. Execute o `main` do projeto.
+2. Acesse a tela de produtos.
+3. Preencha o código de barras.
+4. Informe a descrição e a categoria.
+5. Preencha os preços de custo e venda.
+6. Informe a quantidade e o estoque mínimo.
+7. Selecione um fornecedor.
+8. Clique no botão de adicionar.
+
+Se tudo estiver funcionando, o sistema deverá apresentar:
+
+```text
+Produto adicionado com sucesso!
+```
+
+Depois, os campos serão limpos automaticamente.
+
+Também é possível conferir os registros diretamente no MySQL Workbench:
+
+```sql
+SELECT * FROM produtos;
+```
+
+---
+
+## 10. Implementando a Busca pelo Código de Barras — CRUD Read
+
+Agora vamos implementar uma funcionalidade de consulta.
+
+A ideia é permitir que o usuário digite o código de barras no campo `textBarcode` e pressione Enter.
+
+O sistema pesquisará o produto no banco de dados.
+
+Existem duas possibilidades:
+
+**Produto encontrado:**
+
+- Os campos serão preenchidos automaticamente.
+- O fornecedor correspondente será selecionado.
+- O botão de adicionar será desabilitado.
+
+**Produto não encontrado:**
+
+- O sistema perguntará se o usuário deseja cadastrar o produto.
+- Se escolher Sim, poderá continuar o cadastro.
+- Se escolher Não, o formulário será limpo.
+
+Essa operação corresponde ao CRUD Read (leitura e consulta).
+
+### 10.1. Criando o evento `keyPressed`
+
+No Eclipse:
+
+1. Abra `frmProduto` na aba Design.
+2. Clique com o botão direito no campo `textBarcode`.
+3. Acesse `Add`.
+4. Selecione `Key`.
+5. Escolha `keyPressed`.
+
+O Eclipse criará um evento executado quando uma tecla for pressionada enquanto o campo estiver selecionado.
+
+Adicione as importações:
+
+```java
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+```
+
+### 10.2. Verificando se a tecla pressionada foi Enter
+
+Código:
+
+```java
+if(e.getKeyCode() == KeyEvent.VK_ENTER) {
+
+    // Código da consulta
+
+}
+```
+
+Entendendo:
+
+- `getKeyCode()`: identifica qual tecla foi pressionada.
+- `KeyEvent.VK_ENTER`: representa a tecla Enter.
+
+Portanto, o bloco só será executado quando o usuário pressionar Enter.
+
+### 10.3. Capturando o código de barras
+
+```java
+String barcode = textBarcode.getText();
+
+Produto produtoEncontrado =
+    controllerProduto.buscarCodigoBarras(barcode);
+```
+
+Primeiro, capturamos o conteúdo do campo `textBarcode`.
+
+Depois, enviamos esse valor para o método `buscarCodigoBarras()` do Controller.
+
+O resultado é armazenado em uma variável do tipo `Produto`.
+
+Essa variável poderá conter:
+
+- Um objeto `Produto`, se o registro for encontrado.
+- `null`, se nenhum produto corresponder ao código informado.
+
+**Boa prática:** utilizar o nome `produtoEncontrado` evita confusão com um possível atributo da classe chamado `produto`.
+
+### 10.4. Preenchendo os campos automaticamente
+
+Se o produto existir:
+
+```java
+if(produtoEncontrado != null) {
+
+    textIDProduto.setText(
+        String.valueOf(produtoEncontrado.getIdProduto())
+    );
+
+    textDescricao.setText(produtoEncontrado.getDescricao());
+
+    textCategoria.setText(produtoEncontrado.getCategoria());
+
+    textPrecoCusto.setText(
+        String.valueOf(produtoEncontrado.getPrecoCusto())
+    );
+
+    textPrecoVenda.setText(
+        String.valueOf(produtoEncontrado.getPrecoVenda())
+    );
+
+    textQuantidade.setText(
+        String.valueOf(produtoEncontrado.getQuatidade())
+    );
+
+    textEstoqueMinimo.setText(
+        String.valueOf(produtoEncontrado.getEstoqueMinimo())
+    );
+
+    textIDFornecedor.setText(
+        String.valueOf(produtoEncontrado.getIdFornecedor())
+    );
+
+}
+```
+
+O método `setText()` preenche os campos de texto.
+
+Já `String.valueOf()` converte valores numéricos para String, pois o `JTextField` trabalha com texto.
+
+Exemplo:
+
+```java
+int id = 10;
+
+textIDProduto.setText(String.valueOf(id));
+```
+
+O número `10` é convertido para `"10"` antes de ser colocado no campo.
+
+---
+
+## 11. Selecionando Automaticamente o Fornecedor
+
+Além de preencher os campos, precisamos localizar o fornecedor correspondente no `JComboBox`.
+
+Código:
+
+```java
+for(int i = 0; i < cboFornecedor.getItemCount(); i++) {
+
+    String item = cboFornecedor.getItemAt(i);
+
+    if(item.startsWith(produtoEncontrado.getIdFornecedor() + " - ")) {
+
+        cboFornecedor.setSelectedIndex(i);
+
+    }
+
+}
+```
+
+### 11.1. Entendendo o funcionamento
+
+#### `getItemCount()`
+
+Retorna a quantidade de itens existentes no ComboBox.
+
+```java
+cboFornecedor.getItemCount()
+```
+
+#### `getItemAt(i)`
+
+Obtém o item localizado na posição indicada.
+
+```java
+cboFornecedor.getItemAt(i)
+```
+
+#### `startsWith()`
+
+Verifica se uma String começa com determinado texto.
+
+Exemplo:
+
+```java
+String fornecedor = "2 - Fornecedor B";
+
+if(fornecedor.startsWith("2 - ")) {
+    System.out.println("Fornecedor encontrado!");
+}
+```
+
+#### `setSelectedIndex(i)`
+
+Seleciona o item que está na posição indicada.
+
+```java
+cboFornecedor.setSelectedIndex(i);
+```
+
+### 11.2. Exemplo de itens do ComboBox
+
+Imagine que o ComboBox esteja preenchido assim:
+
+```text
+Selecione
+1 - Fornecedor A
+2 - Fornecedor B
+3 - Fornecedor C
+```
+
+Se o produto estiver relacionado ao fornecedor de ID 2, o código procura um item que comece com:
+
+```text
+2 -
+```
+
+Quando encontra, seleciona automaticamente:
+
+```text
+2 - Fornecedor B
+```
+
+**Importante:** esse código depende do formato utilizado nos itens do ComboBox. O texto precisa começar com o ID do fornecedor seguido de `" - "`.
+
+---
+
+## 12. Desabilitando o Botão de Adicionar
+
+Quando um produto já existe, o botão de adicionar é desabilitado.
+
+Código:
+
+```java
+btnAdicionarProduto.setEnabled(false);
+```
+
+Isso evita que o usuário tente cadastrar novamente o mesmo produto pela tela.
+
+Para voltar a habilitá-lo, utilizamos o método `limparCampos()`:
+
+```java
+btnAdicionarProduto.setEnabled(true);
+```
+
+Assim, quando o formulário for limpo, o botão poderá ser utilizado novamente.
+
+---
+
+## 13. Quando o Produto Não Existe
+
+Se a consulta retornar `null`, significa que não foi encontrado nenhum produto com aquele código de barras.
+
+Nesse caso, usamos `JOptionPane.showConfirmDialog()`.
+
+Código:
+
+```java
+else {
+
+    int resposta = JOptionPane.showConfirmDialog(
+        null,
+        "Produto não cadastrado.\nDeseja cadastrar este produto?",
+        "Aviso!",
+        JOptionPane.YES_NO_OPTION
+    );
+
+    if(resposta == JOptionPane.NO_OPTION) {
+
+        limparCampos();
+
+    } else {
+
+        textDescricao.requestFocus();
+
+    }
+
+}
+```
+
+### 13.1. Entendendo o `showConfirmDialog()`
+
+O método `showConfirmDialog()` apresenta uma janela de confirmação com as opções Sim e Não.
+
+O resultado é armazenado na variável `resposta`.
+
+| Constante | Significado |
+|---|---|
+| `JOptionPane.NO_OPTION` | O usuário escolheu Não. |
+| `JOptionPane.YES_OPTION` | O usuário escolheu Sim. |
+
+Se escolher Não:
+
+```java
+limparCampos();
+```
+
+O formulário será limpo.
+
+Se escolher Sim:
+
+```java
+textDescricao.requestFocus();
+```
+
+O cursor será direcionado para o campo de descrição, permitindo continuar o cadastro.
+
+---
+
+## 14. Exemplo Completo do Fluxo de Busca no `frmProduto`
+
+Juntando as partes anteriores, temos uma versão organizada do evento de busca.
+
+O código abaixo representa a lógica do evento `keyPressed` do campo `textBarcode`.
+
+```java
+private void textBarcodeKeyPressed(KeyEvent e) {
+
+    if(e.getKeyCode() == KeyEvent.VK_ENTER) {
+
+        String barcode = textBarcode.getText();
+
+        Produto produtoEncontrado =
+            controllerProduto.buscarCodigoBarras(barcode);
+
+        if(produtoEncontrado != null) {
+
+            // PREENCHER OS CAMPOS
+            textIDProduto.setText(
+                String.valueOf(produtoEncontrado.getIdProduto())
+            );
+
+            textDescricao.setText(produtoEncontrado.getDescricao());
+
+            textCategoria.setText(produtoEncontrado.getCategoria());
+
+            textPrecoCusto.setText(
+                String.valueOf(produtoEncontrado.getPrecoCusto())
+            );
+
+            textPrecoVenda.setText(
+                String.valueOf(produtoEncontrado.getPrecoVenda())
+            );
+
+            textQuantidade.setText(
+                String.valueOf(produtoEncontrado.getQuatidade())
+            );
+
+            textEstoqueMinimo.setText(
+                String.valueOf(produtoEncontrado.getEstoqueMinimo())
+            );
+
+            textIDFornecedor.setText(
+                String.valueOf(produtoEncontrado.getIdFornecedor())
+            );
+
+            // LOCALIZAR O FORNECEDOR NO COMBOBOX
+            for(int i = 0; i < cboFornecedor.getItemCount(); i++) {
+
+                String item = cboFornecedor.getItemAt(i);
+
+                if(item.startsWith(
+                    produtoEncontrado.getIdFornecedor() + " - "
+                )) {
+
+                    cboFornecedor.setSelectedIndex(i);
+
+                    break;
+
+                }
+
+            }
+
+            // DESABILITAR O BOTÃO DE ADICIONAR
+            btnAdicionarProduto.setEnabled(false);
+
+        } else {
+
+            int resposta = JOptionPane.showConfirmDialog(
+                null,
+                "Produto não cadastrado.\nDeseja cadastrar este produto?",
+                "Aviso!",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if(resposta == JOptionPane.NO_OPTION) {
+
+                limparCampos();
+
+            } else {
+
+                textDescricao.requestFocus();
+
+            }
+
+        }
+
+    }
+
+}
+```
+
+**Observação:** o nome `textBarcodeKeyPressed` é ilustrativo. Utilize o nome do método de evento gerado pelo Eclipse no seu projeto.
+
+---
+
+## 15. Implementando o Método `buscarCodigoBarras()` no `ProdutoController`
+
+Agora precisamos criar o método que realmente consulta o banco de dados.
+
+Abra a classe `ProdutoController`.
+
+### 15.1. Adicionando o import
+
+```java
+import java.sql.ResultSet;
+```
+
+O `ResultSet` representa o conjunto de resultados retornado por uma consulta SQL.
+
+Ele permite percorrer e recuperar os registros encontrados.
+
+### 15.2. Criando o método de consulta
+
+Código:
+
+```java
+public Produto buscarCodigoBarras(String codigoBarras) {
+
+    try {
+
+        String sql = """
+            SELECT idProduto, descricao, categoria, precoCusto,
+                   precoVenda, quantidade, estoqueMinimo, idFornecedor
+            FROM produtos
+            WHERE codigoBarras = ?
+        """;
+
+        Produto produto = null;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setString(1, codigoBarras);
+
+        ResultSet rs = stmt.executeQuery();
+
+        // SE EXISTIR UM PRODUTO CADASTRADO
+        if(rs.next()) {
+
+            produto = new Produto();
+
+            produto.setIdProduto(rs.getInt("idProduto"));
+            produto.setDescricao(rs.getString("descricao"));
+            produto.setCategoria(rs.getString("categoria"));
+            produto.setPrecoCusto(rs.getDouble("precoCusto"));
+            produto.setPrecoVenda(rs.getDouble("precoVenda"));
+            produto.setQuatidade(rs.getInt("quantidade"));
+            produto.setEstoqueMinimo(rs.getInt("estoqueMinimo"));
+            produto.setIdFornecedor(rs.getInt("idFornecedor"));
+
+        }
+
+        rs.close();
+        stmt.close();
+        con.close();
+
+        return produto;
+
+    } catch (Exception e) {
+
+        System.out.println("Erro ao buscar o produto: " + e);
+
+        return null;
+
+    }
+}
+```
+
+### 15.3. Entendendo a consulta SQL
+
+Observe o comando:
+
+```sql
+SELECT idProduto, descricao, categoria, precoCusto,
+       precoVenda, quantidade, estoqueMinimo, idFornecedor
+FROM produtos
+WHERE codigoBarras = ?
+```
+
+Esse comando solicita ao MySQL os dados de um produto específico.
+
+A cláusula `WHERE` filtra os registros:
+
+```sql
+WHERE codigoBarras = ?
+```
+
+O ponto de interrogação será substituído pelo código de barras informado pelo usuário.
+
+Depois, utilizamos:
+
+```java
+stmt.setString(1, codigoBarras);
+```
+
+Assim, o banco procura um registro cujo código de barras seja igual ao valor recebido.
+
+### 15.4. Por que não utilizamos `SELECT *`?
+
+Porque podemos selecionar somente as colunas necessárias para a operação.
+
+Isso deixa a consulta mais explícita e facilita a manutenção.
+
+### 15.5. Entendendo o `ResultSet`
+
+```java
+ResultSet rs = stmt.executeQuery();
+```
+
+O método `executeQuery()` executa uma consulta SQL e retorna um `ResultSet`.
+
+Em seguida:
+
+```java
+if(rs.next()) {
+```
+
+O método `next()` avança para o próximo registro do resultado.
+
+Ele pode retornar:
+
+- `true`: existe um registro.
+- `false`: não existe um registro.
+
+Como o código de barras foi definido como `UNIQUE`, a consulta deverá encontrar no máximo um produto.
+
+### 15.6. Criando e preenchendo o objeto
+
+```java
+produto = new Produto();
+```
+
+Se o registro existir, criamos um novo objeto da classe `Produto`.
+
+Depois, recuperamos cada coluna do banco e transferimos seu valor para o atributo correspondente.
+
+Exemplo:
+
+```java
+produto.setDescricao(rs.getString("descricao"));
+```
+
+Nesse caso:
+
+1. `rs.getString("descricao")` recupera a descrição do banco.
+2. `setDescricao()` armazena o valor no atributo do objeto.
+
+O mesmo processo é utilizado para os demais campos.
+
+### 15.7. Retornando o resultado
+
+```java
+return produto;
+```
+
+Ao final, o método retorna o objeto preenchido.
+
+Se nenhum registro for encontrado, a variável continuará com o valor inicial:
+
+```java
+Produto produto = null;
+```
+
+Portanto, retornará `null`.
+
+Essa é a informação que permite ao formulário identificar se o produto já está cadastrado.
+
+---
+
+## 16. Código Completo Atualizado do `ProdutoController`
+
+Depois das implementações, a classe `ProdutoController` ficará assim:
+
+**Arquivo: `ProdutoController.java`**
+
+```java
+package controller;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+import database.Database;
+import model.Produto;
+
+public class ProdutoController {
+
+    Database database = new Database();
+
+    // ===============================
+    // ADICIONAR PRODUTO - CRUD CREATE
+    // ===============================
+
+    public boolean adicionar(Produto produto) {
+
+        try {
+
+            String sql = """
+                INSERT INTO produtos(
+                    codigoBarras, descricao, categoria,
+                    precoCusto, precoVenda, quantidade,
+                    estoqueMinimo, idFornecedor
+                )
+                VALUES(?,?,?,?,?,?,?,?)
+            """;
+
+            Connection con = database.conectar();
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // VERIFICAR SE O CÓDIGO DE BARRAS ESTÁ VAZIO
+            if(produto.getCodigoBarras().isBlank()) {
+
+                stmt.setNull(1, java.sql.Types.VARCHAR);
+
+            } else {
+
+                stmt.setString(1, produto.getCodigoBarras());
+
+            }
+
+            stmt.setString(2, produto.getDescricao());
+            stmt.setString(3, produto.getCategoria());
+            stmt.setDouble(4, produto.getPrecoCusto());
+            stmt.setDouble(5, produto.getPrecoVenda());
+            stmt.setInt(6, produto.getQuatidade());
+            stmt.setInt(7, produto.getEstoqueMinimo());
+            stmt.setInt(8, produto.getIdFornecedor());
+
+            stmt.executeUpdate();
+
+            stmt.close();
+            con.close();
+
+            return true;
+
+        } catch (Exception e) {
+
+            System.out.println("Erro ao adicionar o produto: " + e);
+
+            return false;
+
+        }
+
+    }
+
+    // ==================================================
+    // BUSCAR PRODUTO PELO CÓDIGO DE BARRAS - CRUD READ
+    // ==================================================
+
+    public Produto buscarCodigoBarras(String codigoBarras) {
+
+        try {
+
+            String sql = """
+                SELECT idProduto, descricao, categoria, precoCusto,
+                       precoVenda, quantidade, estoqueMinimo, idFornecedor
+                FROM produtos
+                WHERE codigoBarras = ?
+            """;
+
+            Produto produto = null;
+
+            Connection con = database.conectar();
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            stmt.setString(1, codigoBarras);
+
+            ResultSet rs = stmt.executeQuery();
+
+            // SE EXISTIR UM PRODUTO CADASTRADO
+            if(rs.next()) {
+
+                produto = new Produto();
+
+                produto.setIdProduto(rs.getInt("idProduto"));
+                produto.setDescricao(rs.getString("descricao"));
+                produto.setCategoria(rs.getString("categoria"));
+                produto.setPrecoCusto(rs.getDouble("precoCusto"));
+                produto.setPrecoVenda(rs.getDouble("precoVenda"));
+                produto.setQuatidade(rs.getInt("quantidade"));
+                produto.setEstoqueMinimo(rs.getInt("estoqueMinimo"));
+                produto.setIdFornecedor(rs.getInt("idFornecedor"));
+
+            }
+
+            rs.close();
+            stmt.close();
+            con.close();
+
+            return produto;
+
+        } catch (Exception e) {
+
+            System.out.println("Erro ao buscar o produto: " + e);
+
+            return null;
+
+        }
+
+    }
+
+}
+```
+
+---
+
+## 17. Entendendo o Fluxo Completo da Busca e do Cadastro
+
+Veja como as classes trabalham juntas:
+
+```text
+USUÁRIO
+   |
+   | Digita o código de barras e pressiona Enter
+   v
+frmProduto
+   |
+   | Chama buscarCodigoBarras(barcode)
+   v
+ProdutoController
+   |
+   | Executa SELECT no MySQL
+   v
+BANCO DE DADOS
+   |
+   | Retorna o resultado da consulta
+   v
+ProdutoController
+   |
+   | Cria e retorna um objeto Produto
+   v
+frmProduto
+   |
+   +---- Produto encontrado
+   |        |
+   |        v
+   |    Preenche os campos automaticamente
+   |    Seleciona o fornecedor
+   |    Desabilita o botão Adicionar
+   |
+   +---- Produto não encontrado
+            |
+            v
+         Pergunta se deseja cadastrar
+            |
+            +---- Sim: direciona para a descrição
+            |
+            +---- Não: limpa o formulário
+```
+
+### 17.1. Separação de responsabilidades
+
+Essa separação é importante para manter o projeto organizado.
+
+| Parte | Classe | Responsabilidade |
+|---|---|---|
+| View | `frmProduto` | Apresenta a interface e recebe as ações do usuário. |
+| Controller | `ProdutoController` | Executa as operações e consultas no banco. |
+| Model | `Produto` | Representa os dados do produto. |
+| Conexão | `Database` | Estabelece a conexão com o MySQL. |
+
+---
+
+## 18. Testando a Busca pelo Código de Barras
+
+Agora execute o `main` do projeto.
+
+### Teste 1 — Produto já cadastrado
+
+1. Abra a tela de produtos.
+2. Digite o código de barras completo de um produto já cadastrado.
+3. Pressione Enter.
+4. Observe se os campos são preenchidos automaticamente.
+5. Confira se o fornecedor correspondente também é selecionado.
+
+**Resultado esperado:**
+
+- Os dados do produto aparecem nos campos.
+- O fornecedor correspondente é selecionado.
+- O botão Adicionar fica desabilitado.
+
+### Teste 2 — Produto não cadastrado
+
+1. Digite um código de barras que ainda não esteja cadastrado.
+2. Pressione Enter.
+3. Aguarde a janela de confirmação.
+
+**Resultado esperado:**
+
+O sistema deverá perguntar:
+
+```text
+Produto não cadastrado.
+Deseja cadastrar este produto?
+```
+
+Se escolher Sim, o cursor vai para o campo de descrição.
+
+Se escolher Não, o formulário é limpo.
+
+### Teste 3 — Código de barras duplicado
+
+1. Tente cadastrar um produto utilizando um código de barras que já existe.
+2. Clique em Adicionar.
+
+**Resultado esperado:**
+
+O MySQL deverá impedir a inserção devido à restrição `UNIQUE`.
+
+---
+
+## 19. Problemas que Podem Aparecer
+
+| Problema | Possível causa |
+|---|---|
+| Produto não encontrado | Código de barras digitado incorretamente. |
+| Erro ao inserir | Código de barras duplicado ou outro erro SQL. |
+| Erro de chave estrangeira | Fornecedor inexistente. |
+| Campos não preenchidos | Falha na consulta ou nos nomes das colunas. |
+| ComboBox não seleciona fornecedor | ID do fornecedor não corresponde aos itens carregados. |
+| Erro de conexão | MySQL desligado ou configuração incorreta no `Database.java`. |
+| Erro ao converter preço | Valor digitado não é um número válido. |
+| Erro ao converter quantidade | Valor informado não é um número inteiro válido. |
+
+---
+
+## 20. Observações Técnicas e Melhorias Importantes
+
+### 20.1. Corrigindo a comparação do ComboBox
+
+No código da aula aparece:
+
+```java
+if(selecionado != null && !selecionado.equals("Selecionado")) {
+```
+
+Mas a opção padrão cadastrada no ComboBox é:
+
+```java
+cboFornecedor.addItem("Selecione");
+```
+
+Portanto, a comparação correta é:
+
+```java
+if(selecionado != null && !selecionado.equals("Selecione")) {
+```
+
+Caso contrário, o programa poderá tentar interpretar `"Selecione"` como se fosse um ID de fornecedor.
+
+### 20.2. Corrigindo o nome do método no comentário
+
+No código da aula, o método de busca foi identificado como:
+
+```java
+// BUSCAR PRODUTO PELO CÓDIGO DE BARRAS - CRUD CREATE
+```
+
+O correto é:
+
+```java
+// BUSCAR PRODUTO PELO CÓDIGO DE BARRAS - CRUD READ
+```
+
+Isso porque:
+
+| Operação | Significado |
+|---|---|
+| CREATE | Criação de registros. |
+| READ | Leitura e consulta de registros. |
+| UPDATE | Atualização de registros. |
+| DELETE | Exclusão de registros. |
+
+A busca é uma operação READ, não CREATE.
+
+### 20.3. Cuidado com o objeto `Produto` dentro do evento
+
+Na classe `frmProduto`, já existe um atributo:
+
+```java
+Produto produto = new Produto();
+```
+
+Entretanto, dentro do evento `keyPressed`, a aula declara novamente:
+
+```java
+Produto produto = controllerProduto.buscarCodigoBarras(barcode);
+```
+
+Essa segunda declaração cria uma variável local com o mesmo nome, que oculta temporariamente o atributo da classe dentro daquele bloco.
+
+O Java permite isso em determinados escopos, mas pode gerar confusão durante a manutenção.
+
+Uma alternativa mais clara é utilizar outro nome:
+
+```java
+Produto produtoEncontrado =
+    controllerProduto.buscarCodigoBarras(barcode);
+```
+
+Assim, fica mais fácil identificar que estamos trabalhando com o produto localizado na busca.
+
+### 20.4. Melhorando o fechamento da conexão
+
+Na aula, os recursos são fechados manualmente:
+
+```java
+rs.close();
+stmt.close();
+con.close();
+```
+
+Isso funciona quando o fluxo chega normalmente até esses comandos.
+
+Porém, se ocorrer uma exceção antes, algum recurso poderá permanecer aberto.
+
+#### Aprofundamento — try-with-resources
+
+Em projetos Java, uma alternativa mais segura é utilizar `try-with-resources`, que fecha automaticamente os recursos:
+
+```java
+try (
+    Connection con = database.conectar();
+    PreparedStatement stmt = con.prepareStatement(sql)
+) {
+
+    // Operação com o banco de dados
+
+}
+```
+
+Quando houver um `ResultSet`, ele também poderá ser incluído nos recursos gerenciados:
+
+```java
+try (
+    Connection con = database.conectar();
+    PreparedStatement stmt = con.prepareStatement(sql)
+) {
+
+    stmt.setString(1, codigoBarras);
+
+    try (ResultSet rs = stmt.executeQuery()) {
+
+        if(rs.next()) {
+
+            // Recuperar os dados
+
+        }
+
+    }
+
+}
+```
+
+Essa melhoria pode ser aplicada posteriormente ao Controller.
+
+### 20.5. Atenção ao tratamento de erros
+
+O método `adicionar()` retorna `false` para qualquer exceção.
+
+Isso significa que o formulário não consegue distinguir se houve:
+
+- Código de barras duplicado.
+- Falha de conexão.
+- Violação de chave estrangeira.
+- Erro de sintaxe SQL.
+- Outro problema no banco.
+
+A mensagem de código de barras duplicado é uma simplificação da aula.
+
+Em uma versão mais completa, podemos identificar especificamente a violação da restrição `UNIQUE` e apresentar mensagens diferentes para cada situação.
+
+### 20.6. Atenção ao campo preço
+
+O projeto utiliza `double` para representar os preços:
+
+```java
+produto.setPrecoCusto(
+    Double.parseDouble(textPrecoCusto.getText().replace(",", "."))
+);
+```
+
+Para aplicações comerciais e financeiras, a recomendação é utilizar `BigDecimal`, pois ele oferece maior precisão no tratamento de valores decimais.
+
+O MySQL já utiliza:
+
+```sql
+DECIMAL(10, 2)
+```
+
+Esse tipo é apropriado para armazenar valores monetários.
+
+A conversão para `BigDecimal` pode ser uma melhoria futura na classe `Produto` e no Controller.
+
+### 20.7. Atenção ao nome `getQuatidade()`
+
+Nos códigos desta aula aparece o método:
+
+```java
+produto.getQuatidade()
+```
+
+A palavra quantidade normalmente é escrita como `getQuantidade()`.
+
+Entretanto, se a classe `Produto` foi criada com o nome `getQuatidade()`, todas as referências precisam utilizar esse mesmo nome até que ele seja corrigido na classe Model e nos demais arquivos.
+
+O ideal é padronizar o nome para evitar erros de escrita.
+
+---
+
+## 21. Tabela: Principais Métodos Utilizados
+
+| Método | Finalidade |
+|---|---|
+| `isBlank()` | Verifica se uma String está vazia ou contém apenas espaços. |
+| `requestFocus()` | Direciona o foco para um componente. |
+| `getText()` | Obtém o texto de um campo. |
+| `setText()` | Define o conteúdo de um campo. |
+| `setSelectedItem()` | Seleciona um item do ComboBox. |
+| `setSelectedIndex()` | Seleciona um item pela posição. |
+| `setEnabled()` | Habilita ou desabilita um componente. |
+| `getKeyCode()` | Identifica a tecla pressionada. |
+| `KeyEvent.VK_ENTER` | Representa a tecla Enter. |
+| `String.valueOf()` | Converte um valor para String. |
+| `startsWith()` | Verifica se uma String começa com determinado texto. |
+| `getItemCount()` | Retorna a quantidade de itens do ComboBox. |
+| `getItemAt()` | Recupera um item do ComboBox pela posição. |
+| `showMessageDialog()` | Exibe uma mensagem. |
+| `showConfirmDialog()` | Exibe uma janela de confirmação. |
+| `executeUpdate()` | Executa comandos SQL de alteração de dados. |
+| `executeQuery()` | Executa uma consulta SQL. |
+| `rs.next()` | Avança para o próximo registro do resultado. |
+| `setNull()` | Define um parâmetro SQL como NULL. |
+
+---
+
+## 22. Tabela: Diferenças entre CRUD Create e Read
+
+| Operação | Nome | Objetivo | Método utilizado |
+|---|---|---|---|
+| CREATE | Criar | Cadastrar um novo produto. | `adicionar()` |
+| READ | Ler | Consultar um produto pelo código de barras. | `buscarCodigoBarras()` |
+| UPDATE | Atualizar | Modificar os dados de um produto existente. | Ainda não implementado nesta etapa. |
+| DELETE | Excluir | Remover um produto do banco de dados. | Ainda não implementado nesta etapa. |
+
+### 22.1. Exemplo dos comandos SQL
+
+**CREATE:**
+
+```sql
+INSERT INTO produtos(descricao, categoria)
+VALUES('Mouse', 'Periféricos');
+```
+
+**READ:**
+
+```sql
+SELECT * FROM produtos;
+```
+
+**UPDATE:**
+
+```sql
+UPDATE produtos
+SET descricao = 'Mouse Gamer'
+WHERE idProduto = 1;
+```
+
+**DELETE:**
+
+```sql
+DELETE FROM produtos
+WHERE idProduto = 1;
+```
+
+---
+
+## 23. Resumo do Que Foi Implementado Nesta Aula
+
+| Funcionalidade | Classe ou local | Operação |
+|---|---|---|
+| Validação dos campos | `frmProduto` | Verificação de dados. |
+| Conversão de valores | `frmProduto` | String para números. |
+| Limpeza do formulário | `frmProduto` | Reutilização de método. |
+| Cadastro de produtos | `ProdutoController` | CRUD Create. |
+| Criação da tabela | MySQL Workbench | Estrutura do banco. |
+| Relacionamento com fornecedor | MySQL Workbench | Chave estrangeira. |
+| Evento da tecla Enter | `frmProduto` | Captura de teclado. |
+| Busca por código de barras | `ProdutoController` | CRUD Read. |
+| Preenchimento automático | `frmProduto` | Exibição dos dados. |
+| Seleção do fornecedor | `JComboBox` | Localização pelo ID. |
+
+---
+
+## 24. Guia Rápido de Memorização
+
+| Objetivo | Código |
+|---|---|
+| Verificar campo vazio | `campo.getText().isBlank()` |
+| Direcionar o cursor | `campo.requestFocus()` |
+| Obter texto | `campo.getText()` |
+| Limpar campo | `campo.setText(null)` |
+| Converter String para double | `Double.parseDouble(valor)` |
+| Converter String para int | `Integer.parseInt(valor)` |
+| Trocar vírgula por ponto | `valor.replace(",", ".")` |
+| Converter número para String | `String.valueOf(valor)` |
+| Desabilitar botão | `botao.setEnabled(false)` |
+| Habilitar botão | `botao.setEnabled(true)` |
+| Identificar Enter | `e.getKeyCode() == KeyEvent.VK_ENTER` |
+| Executar INSERT | `stmt.executeUpdate()` |
+| Executar SELECT | `stmt.executeQuery()` |
+| Verificar resultado | `rs.next()` |
+| Retornar objeto não encontrado | `return null` |
+| Retornar operação bem-sucedida | `return true` |
+| Retornar operação com erro | `return false` |
+
+---
+
+## 25. Resumo Relâmpago
+
+1. O campo `textBarcode` recebe o código de barras do produto.
+
+2. Os campos obrigatórios são verificados com `isBlank()`.
+
+3. O método `requestFocus()` direciona o cursor para o campo que precisa ser preenchido.
+
+4. Os valores são transferidos para o objeto `Produto` por meio dos setters.
+
+5. `Double.parseDouble()` e `Integer.parseInt()` convertem textos em números.
+
+6. O método `replace(",", ".")` permite converter preços digitados com vírgula.
+
+7. O método `adicionar()` utiliza `PreparedStatement` para inserir os dados no MySQL.
+
+8. A tabela `produtos` possui uma chave estrangeira que referencia `fornecedores`.
+
+9. O método `limparCampos()` limpa o formulário e habilita novamente o botão de adicionar.
+
+10. O evento `keyPressed` identifica quando a tecla Enter é pressionada.
+
+11. O método `buscarCodigoBarras()` realiza uma consulta SQL e retorna um objeto `Produto` ou `null`.
+
+12. Se o produto existir, os campos são preenchidos automaticamente.
+
+13. O `JComboBox` seleciona o fornecedor correspondente utilizando o ID.
+
+14. Se o produto não existir, o sistema oferece a opção de cadastrá-lo.
+
+15. O CRUD Create realiza a inserção, enquanto o CRUD Read realiza a consulta.
+
+---
+
+## 26. O Que Preciso Saber Desta Aula?
+
+O mais importante é compreender como as partes do sistema trabalham juntas:
+
+- **Model (`Produto`):** representa os dados do produto.
+- **View (`frmProduto`):** apresenta os campos, botões e recebe as ações do usuário.
+- **Controller (`ProdutoController`):** executa as operações no banco de dados.
+- **Database:** realiza a conexão com o MySQL.
+- **JDBC:** permite que o Java converse com o banco.
+- **PreparedStatement:** prepara comandos SQL e recebe os parâmetros.
+- **ResultSet:** permite ler os resultados de uma consulta.
+- **JOptionPane:** mostra mensagens e solicita confirmações.
+- **KeyEvent:** identifica teclas pressionadas.
+
+**Ideia principal da aula:** o usuário consegue cadastrar um produto no banco de dados e consultar um produto existente utilizando o código de barras. Quando o produto é encontrado, o sistema recupera suas informações e preenche o formulário automaticamente.
