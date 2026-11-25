@@ -16808,80 +16808,1595 @@ WHERE idProduto = 1;
 | Evento da tecla Enter | `frmProduto` | Captura de teclado. |
 | Busca por código de barras | `ProdutoController` | CRUD Read. |
 | Preenchimento automático | `frmProduto` | Exibição dos dados. |
-| Seleção do fornecedor | `JComboBox` | Localização pelo ID. |
+| Seleção do fornecedor | `JComboBox` | L
 
 ---
 
-## 24. Guia Rápido de Memorização
+# BL-PDV — Cadastro de Produtos: Editar, Excluir e Buscar
 
-| Objetivo | Código |
+## 1. Visão Geral da Aula
+
+Nesta etapa do projeto **BL-PDV**, vamos ampliar o formulário `frmProduto` e o controlador `ProdutoController`.
+
+Até aqui, já conseguimos cadastrar produtos e pesquisar pelo código de barras. Agora, vamos implementar mais três funcionalidades:
+
+- **Editar produtos:** modificar informações de um produto que já está cadastrado.
+- **Excluir produtos:** remover um produto do banco de dados.
+- **Buscar pela descrição:** localizar produtos utilizando o nome ou a descrição.
+
+Essas operações completam as quatro ações básicas do CRUD.
+
+### 1.1. Entendendo o CRUD
+
+CRUD é uma sigla formada por quatro operações utilizadas para manipular informações em um banco de dados.
+
+| Operação | Significado | Finalidade | Método no projeto |
+|---|---|---|---|
+| Create | Criar | Cadastrar um produto. | `adicionar()` |
+| Read | Ler | Consultar um produto. | `buscarCodigoBarras()` e `buscarProduto()` |
+| Update | Atualizar | Editar um produto existente. | `editar()` |
+| Delete | Excluir | Remover um produto. | `deletar()` |
+
+**Exemplo simples:**
+
+Imagine que temos um produto chamado Mouse.
+
+- Create: cadastrar o Mouse.
+- Read: pesquisar o Mouse.
+- Update: alterar o preço do Mouse.
+- Delete: excluir o Mouse.
+
+---
+
+## 2. Adicionando os Botões Editar e Deletar
+
+Primeiro, precisamos adicionar os botões responsáveis pelas operações de edição e exclusão.
+
+No Eclipse:
+
+1. Abra o formulário `frmProduto`.
+2. Entre na aba **Design** do WindowBuilder.
+3. Adicione dois componentes `JButton`.
+4. Configure suas propriedades.
+
+### 2.1. Configuração dos botões
+
+| Propriedade | Botão Editar | Botão Deletar |
+|---|---|---|
+| Component | `JButton` | `JButton` |
+| Variable | `btnUpdate` | `btnDelete` |
+| Text | Vazio | Vazio |
+| Icon | Ícone de editar | Ícone de deletar |
+
+Os ícones serão utilizados para identificar visualmente a função de cada botão.
+
+No código da classe, o WindowBuilder cria as variáveis:
+
+```java
+private JButton btnUpdate;
+private JButton btnDelete;
+```
+
+### 2.2. Por que utilizar ícones?
+
+Os ícones ajudam o usuário a identificar rapidamente as ações disponíveis.
+
+Isso deixa a interface mais intuitiva e reduz a quantidade de texto nos botões.
+
+---
+
+# PARTE 1 — UPDATE: EDITANDO PRODUTOS
+
+## 3. Implementando a Edição de Produtos no Formulário
+
+A edição permite modificar as informações de um produto que já está cadastrado no banco de dados.
+
+Para isso, precisamos:
+
+1. Localizar o produto.
+2. Recuperar seus dados.
+3. Alterar as informações no formulário.
+4. Transferir os novos valores para o objeto `Produto`.
+5. Enviar o objeto ao `ProdutoController`.
+6. Atualizar o registro no MySQL.
+
+No botão `btnUpdate`, adicione um evento `ActionListener`.
+
+### 3.1. Validando os campos obrigatórios
+
+Antes de atualizar o produto, precisamos verificar se os campos necessários foram preenchidos.
+
+Código:
+
+```java
+// VALIDAÇÕES DOS CAMPOS OBRIGATÓRIOS
+
+if(textBarcode.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha o código de barras"
+    );
+
+    textBarcode.requestFocus();
+
+}else if(textDescricao.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha o nome do produto"
+    );
+
+    textDescricao.requestFocus();
+
+}else if(textCategoria.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha a categoria"
+    );
+
+    textCategoria.requestFocus();
+
+}else if(textPrecoCusto.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha o preço de custo"
+    );
+
+    textPrecoCusto.requestFocus();
+
+}else if(textPrecoVenda.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha a venda"
+    );
+
+    textPrecoVenda.requestFocus();
+
+}else if(textQuantidade.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha a quantidade"
+    );
+
+    textQuantidade.requestFocus();
+
+}else if(textEstoqueMinimo.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha o estoque mínimo"
+    );
+
+    textEstoqueMinimo.requestFocus();
+
+}else if(textIDFornecedor.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha o fornecedor"
+    );
+
+    cboFornecedor.requestFocus();
+
+}else {
+
+    // Atualização do produto
+
+}
+```
+
+### 3.2. Como funciona a validação?
+
+Cada condição verifica se um campo está vazio.
+
+Caso esteja vazio:
+
+- O sistema exibe uma mensagem.
+- O cursor é direcionado para o campo que precisa ser preenchido.
+- As demais verificações não são executadas naquele momento.
+
+O `else` final é executado somente quando todas as validações são aprovadas.
+
+### 3.3. Transferindo os dados para o objeto `Produto`
+
+Dentro do último `else`, precisamos atualizar os atributos do objeto `produto` com as informações digitadas no formulário.
+
+Código:
+
+```java
+produto.setIdProduto(
+    Integer.parseInt(textIDProduto.getText())
+);
+
+produto.setCodigoBarras(textBarcode.getText());
+
+produto.setDescricao(textDescricao.getText());
+
+produto.setCategoria(textCategoria.getText());
+
+// Converter vírgula para ponto antes de transformar em Double
+produto.setPrecoCusto(
+    Double.parseDouble(
+        textPrecoCusto.getText().replace(",", ".")
+    )
+);
+
+produto.setPrecoVenda(
+    Double.parseDouble(
+        textPrecoVenda.getText().replace(",", ".")
+    )
+);
+
+produto.setQuatidade(
+    Integer.parseInt(textQuantidade.getText())
+);
+
+produto.setEstoqueMinimo(
+    Integer.parseInt(textEstoqueMinimo.getText())
+);
+
+produto.setIdFornecedor(
+    Integer.parseInt(textIDFornecedor.getText())
+);
+```
+
+### 3.4. Entendendo os principais comandos
+
+| Método | Finalidade |
 |---|---|
-| Verificar campo vazio | `campo.getText().isBlank()` |
-| Direcionar o cursor | `campo.requestFocus()` |
-| Obter texto | `campo.getText()` |
-| Limpar campo | `campo.setText(null)` |
-| Converter String para double | `Double.parseDouble(valor)` |
-| Converter String para int | `Integer.parseInt(valor)` |
-| Trocar vírgula por ponto | `valor.replace(",", ".")` |
-| Converter número para String | `String.valueOf(valor)` |
-| Desabilitar botão | `botao.setEnabled(false)` |
-| Habilitar botão | `botao.setEnabled(true)` |
-| Identificar Enter | `e.getKeyCode() == KeyEvent.VK_ENTER` |
-| Executar INSERT | `stmt.executeUpdate()` |
-| Executar SELECT | `stmt.executeQuery()` |
-| Verificar resultado | `rs.next()` |
-| Retornar objeto não encontrado | `return null` |
-| Retornar operação bem-sucedida | `return true` |
-| Retornar operação com erro | `return false` |
+| `setIdProduto()` | Informa qual produto será atualizado. |
+| `setCodigoBarras()` | Atualiza o código de barras. |
+| `setDescricao()` | Atualiza o nome ou a descrição do produto. |
+| `setCategoria()` | Atualiza a categoria. |
+| `setPrecoCusto()` | Define o novo preço de custo. |
+| `setPrecoVenda()` | Define o novo preço de venda. |
+| `setQuatidade()` | Atualiza a quantidade disponível. |
+| `setEstoqueMinimo()` | Atualiza o limite mínimo de estoque. |
+| `setIdFornecedor()` | Informa o fornecedor relacionado ao produto. |
+
+**Por que o ID é importante?**
+
+O `idProduto` identifica exatamente qual registro será atualizado.
+
+Sem ele, o sistema não saberia qual produto precisa receber as alterações.
+
+### 3.5. Chamando o método de edição
+
+Depois de preencher o objeto, chamamos o método `editar()` do controlador:
+
+```java
+boolean sucesso = controllerProduto.editar(produto);
+
+if(sucesso == true) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Produto editado com sucesso!"
+    );
+
+    limparCampos();
+
+}else {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Não foi possível editar o produto.\nCódigo de barras duplicado"
+    );
+
+    textBarcode.requestFocus();
+
+}
+```
+
+O método retorna um valor booleano:
+
+| Retorno | Significado |
+|---|---|
+| `true` | A operação foi executada sem lançar uma exceção. |
+| `false` | Ocorreu algum erro durante a operação. |
+
+Se a edição for bem-sucedida:
+
+- O sistema apresenta uma mensagem.
+- O formulário é limpo.
+
+Caso contrário, apresenta uma mensagem de erro.
+
+**Observação importante:** a mensagem menciona código de barras duplicado, mas nem todo erro de edição será causado por isso. Também pode ocorrer uma falha de conexão ou outro problema no banco de dados.
+
+Em uma versão mais completa, seria melhor identificar e apresentar cada erro separadamente.
 
 ---
 
-## 25. Resumo Relâmpago
+## 4. Implementando o Método `editar()` no `ProdutoController`
 
-1. O campo `textBarcode` recebe o código de barras do produto.
+Agora precisamos criar o método responsável por atualizar os dados diretamente no MySQL.
 
-2. Os campos obrigatórios são verificados com `isBlank()`.
+Abra `ProdutoController.java` e adicione o método:
 
-3. O método `requestFocus()` direciona o cursor para o campo que precisa ser preenchido.
+```java
+// ===============================
+// EDITAR PRODUTO - CRUD UPDATE
+// ===============================
 
-4. Os valores são transferidos para o objeto `Produto` por meio dos setters.
+public boolean editar(Produto produto) {
 
-5. `Double.parseDouble()` e `Integer.parseInt()` convertem textos em números.
+    try {
 
-6. O método `replace(",", ".")` permite converter preços digitados com vírgula.
+        String sql = """
+            UPDATE produtos
+            SET codigoBarras = ?,
+                descricao = ?,
+                categoria = ?,
+                precoCusto = ?,
+                precoVenda = ?,
+                quantidade = ?,
+                estoqueMinimo = ?,
+                idFornecedor = ?
+            WHERE idProduto = ?
+        """;
 
-7. O método `adicionar()` utiliza `PreparedStatement` para inserir os dados no MySQL.
+        Connection con = database.conectar();
 
-8. A tabela `produtos` possui uma chave estrangeira que referencia `fornecedores`.
+        PreparedStatement stmt = con.prepareStatement(sql);
 
-9. O método `limparCampos()` limpa o formulário e habilita novamente o botão de adicionar.
+        // Verificar se o código de barras está vazio
+        if(produto.getCodigoBarras().isBlank()) {
 
-10. O evento `keyPressed` identifica quando a tecla Enter é pressionada.
+            stmt.setNull(1, java.sql.Types.VARCHAR);
 
-11. O método `buscarCodigoBarras()` realiza uma consulta SQL e retorna um objeto `Produto` ou `null`.
+        }else {
 
-12. Se o produto existir, os campos são preenchidos automaticamente.
+            stmt.setString(1, produto.getCodigoBarras());
 
-13. O `JComboBox` seleciona o fornecedor correspondente utilizando o ID.
+        }
 
-14. Se o produto não existir, o sistema oferece a opção de cadastrá-lo.
+        stmt.setString(2, produto.getDescricao());
+        stmt.setString(3, produto.getCategoria());
+        stmt.setDouble(4, produto.getPrecoCusto());
+        stmt.setDouble(5, produto.getPrecoVenda());
+        stmt.setInt(6, produto.getQuatidade());
+        stmt.setInt(7, produto.getEstoqueMinimo());
+        stmt.setInt(8, produto.getIdFornecedor());
+        stmt.setInt(9, produto.getIdProduto());
 
-15. O CRUD Create realiza a inserção, enquanto o CRUD Read realiza a consulta.
+        stmt.executeUpdate();
+
+        stmt.close();
+        con.close();
+
+        return true;
+
+    } catch (Exception e) {
+
+        System.out.println("Erro ao editar o produto: " + e);
+
+        return false;
+
+    }
+
+}
+```
+
+### 4.1. Entendendo o comando SQL `UPDATE`
+
+O comando utilizado é:
+
+```sql
+UPDATE produtos
+SET codigoBarras = ?,
+    descricao = ?,
+    categoria = ?,
+    precoCusto = ?,
+    precoVenda = ?,
+    quantidade = ?,
+    estoqueMinimo = ?,
+    idFornecedor = ?
+WHERE idProduto = ?;
+```
+
+O `UPDATE` modifica informações de um registro que já existe.
+
+| Parte | Finalidade |
+|---|---|
+| `UPDATE produtos` | Informa qual tabela será modificada. |
+| `SET` | Define quais colunas receberão novos valores. |
+| `WHERE idProduto = ?` | Identifica exatamente qual produto será atualizado. |
+
+### 4.2. Atenção ao `WHERE`
+
+A condição `WHERE` é essencial.
+
+Imagine que temos três produtos:
+
+| ID | Produto |
+|---|---|
+| 1 | Mouse |
+| 2 | Teclado |
+| 3 | Monitor |
+
+Queremos alterar apenas o preço do Mouse.
+
+Utilizamos:
+
+```sql
+UPDATE produtos
+SET precoVenda = 80.00
+WHERE idProduto = 1;
+```
+
+Assim, somente o produto com ID 1 será atualizado.
+
+**Cuidado:** sem o `WHERE`, o comando poderia atualizar todos os produtos da tabela.
+
+### 4.3. Entendendo os parâmetros do `PreparedStatement`
+
+Os pontos de interrogação são parâmetros que recebem valores por meio dos métodos `setString()`, `setDouble()`, `setInt()` e `setNull()`.
+
+| Parâmetro | Informação | Método |
+|---|---|---|
+| 1 | Código de barras | `setString()` ou `setNull()` |
+| 2 | Descrição | `setString()` |
+| 3 | Categoria | `setString()` |
+| 4 | Preço de custo | `setDouble()` |
+| 5 | Preço de venda | `setDouble()` |
+| 6 | Quantidade | `setInt()` |
+| 7 | Estoque mínimo | `setInt()` |
+| 8 | ID do fornecedor | `setInt()` |
+| 9 | ID do produto | `setInt()` |
+
+O ID do produto ocupa o nono parâmetro porque é utilizado na condição `WHERE`.
+
+### 4.4. Por que utilizar `setNull()`?
+
+```java
+stmt.setNull(1, java.sql.Types.VARCHAR);
+```
+
+Esse comando informa ao banco de dados que o valor do primeiro parâmetro deve ser `NULL`.
+
+Já:
+
+```java
+stmt.setString(1, produto.getCodigoBarras());
+```
+
+Envia o código de barras normalmente.
+
+Isso é importante porque a coluna `codigoBarras` foi criada permitindo valores nulos.
+
+**Observação:** o formulário exige o preenchimento do código de barras. Portanto, a possibilidade de enviar `NULL` funciona como uma proteção adicional no Controller.
 
 ---
 
-## 26. O Que Preciso Saber Desta Aula?
+# PARTE 2 — DELETE: EXCLUINDO PRODUTOS
 
-O mais importante é compreender como as partes do sistema trabalham juntas:
+## 5. Implementando a Exclusão de Produtos
 
-- **Model (`Produto`):** representa os dados do produto.
-- **View (`frmProduto`):** apresenta os campos, botões e recebe as ações do usuário.
-- **Controller (`ProdutoController`):** executa as operações no banco de dados.
-- **Database:** realiza a conexão com o MySQL.
-- **JDBC:** permite que o Java converse com o banco.
-- **PreparedStatement:** prepara comandos SQL e recebe os parâmetros.
-- **ResultSet:** permite ler os resultados de uma consulta.
-- **JOptionPane:** mostra mensagens e solicita confirmações.
-- **KeyEvent:** identifica teclas pressionadas.
+O método `deletar()` também pertence ao `ProdutoController`.
 
-**Ideia principal da aula:** o usuário consegue cadastrar um produto no banco de dados e consultar um produto existente utilizando o código de barras. Quando o produto é encontrado, o sistema recupera suas informações e preenche o formulário automaticamente.
+Ele recebe o ID do produto e utiliza esse identificador para excluir o registro correspondente.
+
+Código:
+
+```java
+// ===============================
+// DELETAR PRODUTO - CRUD DELETE
+// ===============================
+
+public boolean deletar(int idProduto) {
+
+    try {
+
+        String sql = """
+            DELETE FROM produtos
+            WHERE idProduto = ?
+        """;
+
+        Connection con = database.conectar();
+
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setInt(1, idProduto);
+
+        stmt.executeUpdate();
+
+        stmt.close();
+        con.close();
+
+        return true;
+
+    } catch (Exception e) {
+
+        System.out.println("Erro ao deletar o produto: " + e);
+
+        return false;
+
+    }
+
+}
+```
+
+### 5.1. Entendendo o comando SQL `DELETE`
+
+```sql
+DELETE FROM produtos
+WHERE idProduto = ?;
+```
+
+| Parte | Finalidade |
+|---|---|
+| `DELETE FROM produtos` | Indica que queremos excluir um registro da tabela `produtos`. |
+| `WHERE idProduto = ?` | Identifica qual registro será excluído. |
+
+Assim como no `UPDATE`, a condição `WHERE` é essencial.
+
+Sem ela, todos os registros da tabela poderiam ser excluídos.
+
+### 5.2. Entendendo o parâmetro do método
+
+```java
+public boolean deletar(int idProduto)
+```
+
+O método recebe um número inteiro, que representa o identificador do produto.
+
+Por exemplo:
+
+```java
+controllerProduto.deletar(5);
+```
+
+Esse comando solicita a exclusão do produto cujo `idProduto` é `5`.
+
+### 5.3. Criando o evento do botão `btnDelete`
+
+O código da aula apresenta o método `deletar()` no Controller, mas também precisamos programar o evento do botão `btnDelete` para concluir a exclusão pela interface.
+
+Uma implementação possível é:
+
+```java
+btnDelete.addActionListener(new ActionListener() {
+
+    public void actionPerformed(ActionEvent e) {
+
+        if(textIDProduto.getText().isBlank()) {
+
+            JOptionPane.showMessageDialog(
+                null,
+                "Busque um produto antes de excluir"
+            );
+
+            textDescricao.requestFocus();
+
+        }else {
+
+            int resposta = JOptionPane.showConfirmDialog(
+                null,
+                "Deseja realmente excluir este produto?",
+                "Confirmar exclusão",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if(resposta == JOptionPane.YES_OPTION) {
+
+                int id = Integer.parseInt(
+                    textIDProduto.getText()
+                );
+
+                boolean sucesso = controllerProduto.deletar(id);
+
+                if(sucesso) {
+
+                    JOptionPane.showMessageDialog(
+                        null,
+                        "Produto excluído com sucesso!"
+                    );
+
+                    limparCampos();
+
+                }else {
+
+                    JOptionPane.showMessageDialog(
+                        null,
+                        "Não foi possível excluir o produto."
+                    );
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+```
+
+### 5.4. Entendendo o funcionamento do botão
+
+O evento segue esta sequência:
+
+1. Verifica se o campo `textIDProduto` está preenchido.
+2. Se estiver vazio, informa que é necessário buscar um produto antes de excluir.
+3. Se estiver preenchido, apresenta uma janela de confirmação.
+4. Se o usuário escolher Sim, recupera o ID do produto.
+5. Chama o método `deletar(id)`.
+6. Verifica se a operação foi executada.
+7. Se funcionar, exibe uma mensagem e limpa o formulário.
+
+### 5.5. Por que pedir confirmação?
+
+A exclusão remove um registro do banco de dados.
+
+Por isso, é importante perguntar ao usuário antes de executar a operação.
+
+O método `showConfirmDialog()` permite apresentar essa confirmação.
+
+A comparação:
+
+```java
+if(resposta == JOptionPane.YES_OPTION)
+```
+
+garante que a exclusão só seja solicitada quando o usuário escolher Sim.
+
+Se escolher Não ou cancelar a janela, o código não executará a exclusão.
+
+---
+
+# PARTE 3 — READ: BUSCANDO PRODUTOS PELA DESCRIÇÃO
+
+## 6. Implementando a Busca de Produtos pela Descrição
+
+Além da pesquisa pelo código de barras, vamos adicionar uma segunda maneira de localizar produtos: pela descrição.
+
+No `frmProduto`, abra a aba **Design** e adicione um `JButton`.
+
+Configure suas propriedades:
+
+| Propriedade | Valor |
+|---|---|
+| Component | `JButton` |
+| Variable | `btnBuscar` |
+| Text | `Buscar` |
+| Icon | Ícone de busca |
+
+Depois, clique duas vezes no botão para criar seu evento `actionPerformed`.
+
+### 6.1. Validando a descrição
+
+Primeiro, verificamos se o campo de descrição foi preenchido:
+
+```java
+if(textDescricao.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Preencha o nome do produto"
+    );
+
+    textDescricao.requestFocus();
+
+}else {
+
+    // Realizar a busca
+
+}
+```
+
+A busca só será executada quando o usuário informar uma descrição.
+
+### 6.2. Chamando o controlador
+
+Dentro do `else`, capturamos o texto digitado e chamamos o método `buscarProduto()`:
+
+```java
+String descricao = textDescricao.getText();
+
+Produto produto = controllerProduto.buscarProduto(descricao);
+```
+
+O método recebe a descrição e retorna um objeto `Produto`, caso encontre um registro correspondente.
+
+O resultado poderá ser:
+
+- Um objeto `Produto`, se encontrar um registro.
+- `null`, se não encontrar nenhum produto.
+
+### 6.3. Preenchendo os campos automaticamente
+
+Se o produto existir, o sistema utiliza os métodos `setText()` para preencher os campos do formulário:
+
+```java
+if(produto != null) {
+
+    textIDProduto.setText(
+        String.valueOf(produto.getIdProduto())
+    );
+
+    textBarcode.setText(produto.getCodigoBarras());
+
+    textDescricao.setText(produto.getDescricao());
+
+    textCategoria.setText(produto.getCategoria());
+
+    textPrecoCusto.setText(
+        String.valueOf(produto.getPrecoCusto())
+    );
+
+    textPrecoVenda.setText(
+        String.valueOf(produto.getPrecoVenda())
+    );
+
+    textQuantidade.setText(
+        String.valueOf(produto.getQuatidade())
+    );
+
+    textEstoqueMinimo.setText(
+        String.valueOf(produto.getEstoqueMinimo())
+    );
+
+    textIDFornecedor.setText(
+        String.valueOf(produto.getIdFornecedor())
+    );
+
+    // Localizar e selecionar o fornecedor a partir do ID
+    for(int i = 0; i < cboFornecedor.getItemCount(); i++) {
+
+        String item = cboFornecedor.getItemAt(i);
+
+        if(item.startsWith(produto.getIdFornecedor() + " - ")) {
+
+            cboFornecedor.setSelectedIndex(i);
+
+        }
+
+    }
+
+    // Desabilitar Adicionar e habilitar Editar/Deletar
+    btnAdicionarProduto.setEnabled(false);
+
+    btnUpdate.setEnabled(true);
+
+    btnDelete.setEnabled(true);
+
+}else {
+
+    JOptionPane.showMessageDialog(
+        null,
+        "Produto não cadastrado"
+    );
+
+    textDescricao.requestFocus();
+
+}
+```
+
+### 6.4. Entendendo os comandos utilizados
+
+#### `String.valueOf()`
+
+Transforma um valor em texto.
+
+Exemplo:
+
+```java
+int id = 10;
+
+textIDProduto.setText(String.valueOf(id));
+```
+
+O método `setText()` recebe uma `String`.
+
+Por isso, quando o valor original é um número, utilizamos `String.valueOf()` para convertê-lo.
+
+#### `produto != null`
+
+Verifica se o controlador encontrou um produto.
+
+Se o resultado for diferente de `null`, significa que o objeto foi encontrado e pode ser utilizado.
+
+Exemplo:
+
+```java
+if(produto != null) {
+
+    // Produto encontrado
+
+}
+```
+
+#### `for`
+
+Percorre os itens existentes no `JComboBox`:
+
+```java
+for(int i = 0; i < cboFornecedor.getItemCount(); i++)
+```
+
+Entendendo as partes:
+
+- `int i = 0`: começa pelo primeiro item.
+- `i < cboFornecedor.getItemCount()`: continua enquanto houver itens.
+- `i++`: avança para o próximo item.
+
+#### `startsWith()`
+
+Verifica se um texto começa com determinado conteúdo:
+
+```java
+item.startsWith(produto.getIdFornecedor() + " - ")
+```
+
+Como os fornecedores são apresentados no formato `ID - Nome`, esse comando permite localizar o fornecedor pelo ID.
+
+#### `setSelectedIndex(i)`
+
+Seleciona o fornecedor encontrado no `JComboBox`.
+
+```java
+cboFornecedor.setSelectedIndex(i);
+```
+
+---
+
+## 7. Controle dos Botões
+
+Depois de encontrar um produto, precisamos impedir que o usuário tente cadastrá-lo novamente e liberar as opções de edição e exclusão.
+
+Código:
+
+```java
+btnAdicionarProduto.setEnabled(false);
+
+btnUpdate.setEnabled(true);
+
+btnDelete.setEnabled(true);
+```
+
+O método `setEnabled()` controla se um componente pode ser utilizado.
+
+| Valor | Comportamento |
+|---|---|
+| `false` | Desabilita o botão. |
+| `true` | Habilita o botão. |
+
+### 7.1. Por que desabilitar o botão Adicionar?
+
+Quando o produto já existe, não precisamos cadastrá-lo novamente.
+
+Por isso, desabilitamos o botão Adicionar e liberamos os botões Editar e Deletar.
+
+Depois de uma operação bem-sucedida, o método `limparCampos()` prepara o formulário para uma nova operação.
+
+---
+
+## 8. Criando o Método `buscarProduto()` no `ProdutoController`
+
+Agora precisamos implementar a consulta no banco de dados.
+
+Adicione o seguinte método ao `ProdutoController`:
+
+```java
+// ===========================================
+// BUSCAR PRODUTO PELA DESCRIÇÃO - CRUD READ
+// ===========================================
+
+public Produto buscarProduto(String descricao) {
+
+    try {
+
+        String sql = """
+            SELECT idProduto, codigoBarras, descricao, categoria,
+                   precoCusto, precoVenda, quantidade, estoqueMinimo,
+                   idFornecedor
+            FROM produtos
+            WHERE descricao = ?
+        """;
+
+        Produto produto = null;
+
+        Connection con = database.conectar();
+
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setString(1, descricao);
+
+        ResultSet rs = stmt.executeQuery();
+
+        // SE EXISTIR UM PRODUTO CADASTRADO
+        if(rs.next()) {
+
+            produto = new Produto();
+
+            produto.setIdProduto(rs.getInt("idProduto"));
+
+            produto.setCodigoBarras(rs.getString("codigoBarras"));
+
+            produto.setDescricao(rs.getString("descricao"));
+
+            produto.setCategoria(rs.getString("categoria"));
+
+            produto.setPrecoCusto(rs.getDouble("precoCusto"));
+
+            produto.setPrecoVenda(rs.getDouble("precoVenda"));
+
+            produto.setQuatidade(rs.getInt("quantidade"));
+
+            produto.setEstoqueMinimo(rs.getInt("estoqueMinimo"));
+
+            produto.setIdFornecedor(rs.getInt("idFornecedor"));
+
+        }
+
+        rs.close();
+
+        stmt.close();
+
+        con.close();
+
+        return produto;
+
+    } catch (Exception e) {
+
+        System.out.println("Erro ao buscar o produto: " + e);
+
+        return null;
+
+    }
+
+}
+```
+
+### 8.1. Entendendo o `SELECT`
+
+O comando utilizado é:
+
+```sql
+SELECT idProduto, codigoBarras, descricao, categoria,
+       precoCusto, precoVenda, quantidade, estoqueMinimo,
+       idFornecedor
+FROM produtos
+WHERE descricao = ?;
+```
+
+Esse comando consulta a tabela `produtos` e retorna as informações do registro cuja descrição corresponde ao valor informado.
+
+O:
+
+```sql
+WHERE descricao = ?
+```
+
+Limita a busca à descrição recebida pelo método.
+
+### 8.2. Entendendo o `ResultSet`
+
+```java
+ResultSet rs = stmt.executeQuery();
+```
+
+O `ResultSet` armazena o resultado de uma consulta `SELECT`.
+
+Para verificar se existe algum registro:
+
+```java
+if(rs.next()) {
+```
+
+O método `next()` avança para a próxima linha do resultado.
+
+- Se existir uma linha, retorna `true`.
+- Se não existir, retorna `false`.
+
+Quando encontra um registro, criamos um novo objeto:
+
+```java
+produto = new Produto();
+```
+
+Depois, transferimos os dados do banco para os atributos desse objeto.
+
+Exemplo:
+
+```java
+produto.setDescricao(rs.getString("descricao"));
+```
+
+Esse comando:
+
+1. Lê o valor da coluna `descricao` no banco.
+2. Coloca essa informação no atributo `descricao` do objeto `produto`.
+
+Ao final:
+
+```java
+return produto;
+```
+
+Retornamos o objeto preenchido.
+
+Se nenhum produto for encontrado, o valor continua sendo `null`.
+
+---
+
+## 9. Diferença Entre Buscar pelo Código de Barras e pela Descrição
+
+O projeto agora possui dois métodos de consulta.
+
+| Método | Campo utilizado na busca | Objetivo |
+|---|---|---|
+| `buscarCodigoBarras()` | `codigoBarras` | Localizar pelo código de barras. |
+| `buscarProduto()` | `descricao` | Localizar pela descrição. |
+
+Ambos utilizam:
+
+- `SELECT`
+- `PreparedStatement`
+- `ResultSet`
+
+A principal diferença está na coluna utilizada na condição `WHERE`.
+
+### 9.1. Busca exata pela descrição
+
+A consulta apresentada utiliza:
+
+```sql
+WHERE descricao = ?
+```
+
+Isso significa que o banco exige uma descrição correspondente ao valor pesquisado.
+
+Por exemplo, se o produto estiver cadastrado como:
+
+```text
+Café em pó
+```
+
+Uma pesquisa por:
+
+```text
+Café
+```
+
+não encontrará esse registro usando igualdade.
+
+### 9.2. Busca parcial utilizando `LIKE`
+
+Se quisermos encontrar produtos mesmo digitando apenas parte do nome, podemos utilizar:
+
+```sql
+WHERE descricao LIKE ?
+```
+
+E no Java:
+
+```java
+stmt.setString(1, "%" + descricao + "%");
+```
+
+Por exemplo, uma pesquisa por:
+
+```text
+café
+```
+
+poderia encontrar:
+
+```text
+Café em pó
+Café solúvel
+Café especial
+```
+
+**Diferença importante:**
+
+| Operador | Comportamento |
+|---|---|
+| `=` | Procura uma correspondência exata. |
+| `LIKE` | Permite procurar padrões de texto. |
+
+O símbolo `%` representa uma quantidade variável de caracteres.
+
+---
+
+# PARTE 4 — INTEGRAÇÃO DAS FUNCIONALIDADES
+
+## 10. Fluxo de Funcionamento do Cadastro de Produtos
+
+Com as novas funcionalidades, o fluxo do formulário fica assim:
+
+1. O usuário informa o código de barras ou a descrição.
+2. O sistema consulta o banco de dados.
+3. Se encontrar o produto, preenche os campos automaticamente.
+4. O sistema desabilita o botão Adicionar.
+5. Os botões Editar e Deletar ficam disponíveis.
+6. Se o usuário editar, o método `editar()` atualiza o registro.
+7. Se o usuário excluir e confirmar, o método `deletar()` remove o registro.
+8. Depois de uma operação bem-sucedida, `limparCampos()` prepara o formulário para uma nova operação.
+
+### 10.1. Representação do fluxo
+
+```text
+                       USUÁRIO
+                          |
+                          v
+              Pesquisa um produto
+                          |
+             +------------+------------+
+             |                         |
+             v                         v
+       Código de barras             Descrição
+             |                         |
+             v                         v
+    buscarCodigoBarras()         buscarProduto()
+             |                         |
+             +------------+------------+
+                          |
+                          v
+                 Produto encontrado?
+                          |
+                 +--------+--------+
+                 |                 |
+                SIM               NÃO
+                 |                 |
+                 v                 v
+        Preencher campos     Exibir mensagem
+        Selecionar fornecedor    de não encontrado
+                 |
+                 v
+        Desabilitar Adicionar
+        Habilitar Editar/Deletar
+                 |
+          +------+------+
+          |             |
+          v             v
+        EDITAR        DELETAR
+          |             |
+          v             v
+       UPDATE      Confirmar exclusão
+          |             |
+          v             v
+       MySQL          DELETE
+          |             |
+          +------+------+
+                 |
+                 v
+          Operação concluída
+                 |
+                 v
+           limparCampos()
+```
+
+---
+
+## 11. Testes Práticos
+
+Depois de implementar os métodos, execute o projeto e faça os seguintes testes.
+
+### Teste 1 — Cadastro
+
+1. Cadastre um produto.
+2. Confira se ele aparece no banco de dados.
+
+### Teste 2 — Busca pelo código de barras
+
+1. Pesquise o produto pelo código de barras.
+2. Pressione Enter.
+3. Verifique se os campos são preenchidos automaticamente.
+
+### Teste 3 — Busca pela descrição
+
+1. Pesquise o produto pela descrição utilizando o botão Buscar.
+2. Verifique se os campos são preenchidos.
+3. Confira se o fornecedor correto é selecionado no `JComboBox`.
+
+### Teste 4 — Edição
+
+1. Localize um produto.
+2. Altere o preço de venda.
+3. Clique no botão Editar.
+4. Confira se a alteração foi salva no banco.
+
+### Teste 5 — Código de barras duplicado
+
+1. Localize um produto.
+2. Tente editar seu código de barras para um código já utilizado por outro produto.
+3. Confirme se o MySQL impede a alteração.
+
+### Teste 6 — Exclusão
+
+1. Localize um produto.
+2. Clique no botão Deletar.
+3. Confirme a exclusão.
+4. Confira se o registro foi removido do banco de dados.
+
+### Teste 7 — Cancelamento da exclusão
+
+1. Localize um produto.
+2. Clique em Deletar.
+3. Escolha Não na janela de confirmação.
+4. Confira se o produto continua cadastrado.
+
+---
+
+## 12. Observações Técnicas e Melhorias Importantes
+
+### 12.1. Cuidado com a mensagem de erro da edição
+
+O método `editar()` retorna `false` para qualquer exceção.
+
+Portanto, a falha pode ter sido causada por:
+
+- Código de barras duplicado.
+- Falha de conexão.
+- Fornecedor inexistente.
+- Erro no comando SQL.
+- Outro problema no banco de dados.
+
+A mensagem de código duplicado é uma simplificação do exercício.
+
+Em uma aplicação mais completa, seria interessante identificar o motivo específico da falha.
+
+### 12.2. O `executeUpdate()` pode retornar zero
+
+No código da aula, a operação é considerada bem-sucedida quando `executeUpdate()` termina sem lançar uma exceção.
+
+Entretanto, o método também retorna a quantidade de registros afetados.
+
+Exemplo:
+
+```java
+int linhasAfetadas = stmt.executeUpdate();
+```
+
+Se o resultado for:
+
+- `1`: um registro foi afetado.
+- `0`: nenhum registro foi afetado.
+
+Isso permite verificar se o ID informado realmente corresponde a um registro existente.
+
+Uma melhoria possível é:
+
+```java
+int linhasAfetadas = stmt.executeUpdate();
+
+return linhasAfetadas > 0;
+```
+
+Essa alteração pode ser aplicada tanto ao método `editar()` quanto ao método `deletar()`.
+
+### 12.3. Cuidado com o `WHERE`
+
+O `WHERE` determina qual registro será alterado ou excluído.
+
+**Exemplo seguro:**
+
+```sql
+DELETE FROM produtos
+WHERE idProduto = 5;
+```
+
+**Exemplo perigoso:**
+
+```sql
+DELETE FROM produtos;
+```
+
+O segundo comando pode excluir todos os registros da tabela.
+
+Sempre confira a condição `WHERE` antes de executar um `UPDATE` ou `DELETE`.
+
+### 12.4. Melhorando o fechamento da conexão
+
+Na aula, os recursos são fechados manualmente:
+
+```java
+rs.close();
+stmt.close();
+con.close();
+```
+
+Isso funciona quando o programa chega normalmente até esses comandos.
+
+Porém, se acontecer uma exceção antes, algum recurso poderá permanecer aberto.
+
+Uma alternativa mais segura é utilizar `try-with-resources`, que fecha os recursos automaticamente.
+
+Exemplo:
+
+```java
+try (
+    Connection con = database.conectar();
+    PreparedStatement stmt = con.prepareStatement(sql)
+) {
+
+    // Operação com o banco de dados
+
+}
+```
+
+Quando houver um `ResultSet`, ele também poderá ser incluído nos recursos gerenciados:
+
+```java
+try (
+    Connection con = database.conectar();
+    PreparedStatement stmt = con.prepareStatement(sql)
+) {
+
+    stmt.setString(1, descricao);
+
+    try (ResultSet rs = stmt.executeQuery()) {
+
+        if(rs.next()) {
+
+            // Recuperar os dados
+
+        }
+
+    }
+
+}
+```
+
+### 12.5. Cuidado com a busca pela descrição
+
+O método apresentado utiliza:
+
+```sql
+WHERE descricao = ?
+```
+
+Isso procura uma correspondência exata.
+
+Se houver produtos com descrições semelhantes, mas não idênticas, eles não serão encontrados por essa consulta.
+
+Para permitir pesquisas parciais, podemos utilizar `LIKE`.
+
+### 12.6. Cuidado com descrições repetidas
+
+O método `buscarProduto()` utiliza:
+
+```java
+if(rs.next()) {
+```
+
+Isso significa que ele recupera somente o primeiro registro retornado pela consulta.
+
+Se houver dois produtos com a mesma descrição, o método não apresentará uma lista com todos eles.
+
+Para pesquisar vários produtos com o mesmo nome, seria necessário percorrer o `ResultSet` com um laço e armazenar os resultados em uma lista, como `ArrayList<Produto>`.
+
+### 12.7. Atenção ao campo preço
+
+O projeto utiliza `double` para representar os preços.
+
+Para aplicações comerciais e financeiras, a recomendação é utilizar `BigDecimal`, pois ele oferece maior precisão no tratamento de valores decimais.
+
+O MySQL utiliza:
+
+```sql
+DECIMAL(10, 2)
+```
+
+Esse tipo é apropriado para armazenar valores monetários.
+
+A conversão para `BigDecimal` pode ser uma melhoria futura na classe `Produto` e no Controller.
+
+### 12.8. Atenção ao nome `getQuatidade()`
+
+Nos códigos desta etapa aparece:
+
+```java
+produto.getQuatidade()
+```
+
+A palavra quantidade normalmente é escrita como `getQuantidade()`.
+
+Entretanto, se a classe `Produto` foi criada com o nome `getQuatidade()`, todas as referências precisam utilizar esse mesmo nome até que ele seja corrigido na classe Model e nos demais arquivos.
+
+O ideal é padronizar o nome para evitar erros de escrita.
+
+### 12.9. Atenção às chaves estrangeiras ao excluir produtos
+
+A tabela `produtos` possui relacionamento com `fornecedores`.
+
+Nesse relacionamento, o produto utiliza `idFornecedor` como chave estrangeira.
+
+A exclusão de um produto pode ser impedida caso outro registro dependa dele por meio de uma chave estrangeira.
+
+No modelo apresentado nesta aula, a atenção principal é verificar se a exclusão do produto não viola alguma restrição do banco de dados.
+
+---
+
+## 13. Tabela: Principais Comandos SQL
+
+| Comando | Função |
+|---|---|
+| `INSERT` | Insere novos registros. |
+| `SELECT` | Consulta informações. |
+| `UPDATE` | Atualiza registros existentes. |
+| `DELETE` | Exclui registros. |
+| `SET` | Define os novos valores das colunas em um UPDATE. |
+| `WHERE` | Determina qual registro será localizado, alterado ou excluído. |
+| `LIKE` | Permite pesquisar padrões de texto. |
+| `UNIQUE` | Impede valores duplicados em uma coluna ou combinação de colunas. |
+
+### 13.1. Exemplos dos comandos
+
+**CREATE — Cadastrar um produto:**
+
+```sql
+INSERT INTO produtos(descricao, categoria)
+VALUES('Mouse', 'Periféricos');
+```
+
+**READ — Consultar produtos:**
+
+```sql
+SELECT * FROM produtos;
+```
+
+**UPDATE — Atualizar um produto:**
+
+```sql
+UPDATE produtos
+SET descricao = 'Mouse Gamer'
+WHERE idProduto = 1;
+```
+
+**DELETE — Excluir um produto:**
+
+```sql
+DELETE FROM produtos
+WHERE idProduto = 1;
+```
+
+**LIKE — Buscar parte de uma descrição:**
+
+```sql
+SELECT *
+FROM produtos
+WHERE descricao LIKE '%Mouse%';
+```
+
+---
+
+## 14. Tabela: Principais Métodos Java Utilizados
+
+| Método | Função |
+|---|---|
+| `isBlank()` | Verifica se uma String está vazia ou contém apenas espaços. |
+| `requestFocus()` | Direciona o foco para um componente. |
+| `getText()` | Obtém o texto de um campo. |
+| `setText()` | Define o conteúdo de um campo. |
+| `setSelectedItem()` | Seleciona um item do ComboBox. |
+| `setSelectedIndex()` | Seleciona um item pela posição. |
+| `setEnabled()` | Habilita ou desabilita um componente. |
+| `String.valueOf()` | Converte valores para texto. |
+| `startsWith()` | Verifica o início de uma String. |
+| `getItemCount()` | Retorna a quantidade de itens do ComboBox. |
+| `getItemAt()` | Recupera um item do ComboBox pela posição. |
+| `showMessageDialog()` | Exibe uma mensagem. |
+| `showConfirmDialog()` | Exibe uma janela de confirmação. |
+| `executeUpdate()` | Executa INSERT, UPDATE e DELETE. |
+| `executeQuery()` | Executa consultas SELECT. |
+| `rs.next()` | Avança para a próxima linha do resultado. |
+| `setString()` | Define um parâmetro SQL do tipo texto. |
+| `setInt()` | Define um parâmetro SQL do tipo inteiro. |
+| `setDouble()` | Define um parâmetro SQL do tipo decimal. |
+| `setNull()` | Define um parâmetro SQL como NULL. |
+
+---
+
+## 15. Diferenças entre as Operações CRUD
+
+| Operação | Nome | Objetivo | Método utilizado |
+|---|---|---|---|
+| CREATE | Criar | Cadastrar um novo produto. | `adicionar()` |
+| READ | Ler | Consultar um produto existente. | `buscarCodigoBarras()` e `buscarProduto()` |
+| UPDATE | Atualizar | Modificar um produto existente. | `editar()` |
+| DELETE | Excluir | Remover um produto. | `deletar()` |
+
+### 15.1. Entendendo cada operação
+
+**CREATE**
+
+Adiciona um novo registro ao banco de dados.
+
+**READ**
+
+Consulta registros existentes sem modificar seus dados.
+
+**UPDATE**
+
+Modifica informações de registros existentes.
+
+**DELETE**
+
+Remove registros do banco de dados.
+
+---
+
+## 16. Guia Rápido de Memorização
+
+| Comando | Função |
+|---|---|
+| `UPDATE` | Atualiza registros existentes. |
+| `SET` | Define os novos valores das colunas. |
+| `WHERE` | Determina qual registro será alterado ou excluído. |
+| `DELETE` | Exclui registros. |
+| `SELECT` | Consulta informações. |
+| `LIKE` | Pesquisa padrões de texto. |
+| `PreparedStatement` | Prepara comandos SQL com parâmetros. |
+| `executeUpdate()` | Executa INSERT, UPDATE e DELETE. |
+| `executeQuery()` | Executa consultas SELECT. |
+| `ResultSet` | Armazena os resultados de uma consulta. |
+| `rs.next()` | Avança para a próxima linha do resultado. |
+| `setEnabled()` | Habilita ou desabilita componentes. |
+| `String.valueOf()` | Converte valores para texto. |
+| `startsWith()` | Verifica o início de uma String. |
+| `setSelectedIndex()` | Seleciona um item do JComboBox. |
+| `showConfirmDialog()` | Solicita uma confirmação ao usuário. |
+
+---
+
+## 17. Resumo Relâmpago
+
+1. O CRUD é formado por Create, Read, Update e Delete.
+
+2. `adicionar()` cadastra novos produtos no banco de dados.
+
+3. `buscarCodigoBarras()` localiza produtos pelo código de barras.
+
+4. `buscarProduto()` localiza produtos pela descrição.
+
+5. `editar()` utiliza UPDATE para modificar informações existentes.
+
+6. `deletar()` utiliza DELETE para excluir um produto.
+
+7. O `WHERE` identifica qual registro será alterado ou excluído.
+
+8. O `PreparedStatement` envia os parâmetros para os comandos SQL.
+
+9. O `ResultSet` permite acessar os dados retornados pelo SELECT.
+
+10. O `executeUpdate()` executa comandos que modificam os dados.
+
+11. O `executeQuery()` executa consultas SELECT.
+
+12. O `showConfirmDialog()` solicita a confirmação antes de excluir um produto.
+
+13. O `setEnabled()` controla quais botões podem ser utilizados.
+
+14. A busca por descrição apresentada nesta aula utiliza correspondência exata com `=`.
+
+15. O operador `LIKE` permite procurar produtos utilizando apenas parte da descrição.
+
+16. O formulário utiliza o `ProdutoController` para realizar as operações no banco de dados.
+
+---
+
+## 18. O Que Preciso Saber Desta Aula?
+
+O mais importante é entender a função de cada operação:
+
+- **Create:** cadastrar produtos.
+- **Read:** consultar produtos.
+- **Update:** editar produtos.
+- **Delete:** excluir produtos.
+- **PreparedStatement:** preparar e executar comandos SQL com parâmetros.
+- **ResultSet:** acessar os resultados de uma consulta.
+- **WHERE:** identificar qual registro será alterado ou excluído.
+- **JOptionPane:** apresentar mensagens e solicitar confirmações.
+- **JComboBox:** selecionar o fornecedor relacionado ao produto.
+- **setEnabled():** controlar a disponibilidade dos botões.
+
+**Ideia principal da aula:** o sistema BL-PDV passa a permitir o gerenciamento completo dos produtos. O usuário consegue cadastrar, localizar, editar e excluir registros, enquanto o `ProdutoController` executa as operações necessárias no MySQL.
